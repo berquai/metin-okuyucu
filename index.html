@@ -268,6 +268,17 @@
   .seg button.sel { border-color:var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--btn-bg)); font-weight:600; }
   .grow { flex:1 1 180px; min-width:0; }
   .grow input, .grow select { width:100%; }
+  /* Alan etiketleri: başlık üstte, denetim altta */
+  label.grow { display:flex; flex-direction:column; align-items:stretch; gap:6px; flex:1 1 180px; }
+  .stack > label.grow, .box > label.grow, .view > label.grow { flex:0 0 auto; }
+  /* Onay kutuları: kutu solda, metin yanında hizalı */
+  .view label:has(> input[type=checkbox]) { display:flex; flex-wrap:nowrap; align-items:flex-start; gap:10px; line-height:1.5; color:var(--text); }
+  .view label:has(> input[type=checkbox]) > input { margin-top:2px; }
+  /* Kaydırıcılar: iki eşit sütun, ad solda, değer sağda, çubuk altta tam genişlik */
+  .view .row:has(> label > input[type=range]) { display:grid; grid-template-columns:1fr 1fr; gap:12px 24px; }
+  .view label:has(> input[type=range]) { display:grid; grid-template-columns:1fr auto; align-items:center; gap:4px 8px; }
+  .view label:has(> input[type=range]) > span { color:var(--text); font-variant-numeric:tabular-nums; }
+  .view label:has(> input[type=range]) > input[type=range] { grid-column:1 / -1; width:100%; margin:0; }
   #dictText {
     width:100%; min-height:240px; resize:vertical; color:var(--text); background:var(--bg);
     border:1px solid var(--line); border-radius:10px; padding:10px;
@@ -287,11 +298,12 @@
   .hist-item .acts { grid-row:1 / span 2; grid-column:2; display:flex; gap:6px; }
   .hist-item .acts button { min-height:34px; padding:4px 10px; font-size:13px; }
   .swatch-group { display:flex; flex-direction:column; gap:8px; }
-  .swatches { display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:8px; }
+  .swatches { display:grid; grid-template-columns:repeat(auto-fill, minmax(110px, 1fr)); gap:8px; }
   .swatch {
-    display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:4px; min-height:0;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:6px; height:58px; min-height:0;
     padding:8px 10px; border-radius:10px; font-size:12px; text-align:left; line-height:1.25; white-space:normal;
   }
+  .swatch > span:first-child { width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:600; }
   .swatch .dots { display:flex; gap:4px; }
   .swatch .dots i { width:12px; height:12px; border-radius:50%; display:inline-block; border:1px solid rgba(127,127,127,.4); }
   .swatch.sel { outline:2px solid var(--accent); outline-offset:1px; }
@@ -358,11 +370,6 @@
   .about-ver { color:var(--muted); font-size:13px; margin-top:2px; }
   .about-lead { font-size:15px; line-height:1.6; margin:0; }
   .about-quote { border-left:3px solid var(--accent); background:var(--sent-bg); padding:10px 14px; border-radius:0 10px 10px 0; font-size:14px; line-height:1.6; margin:0; }
-  .about-dua { margin:0; display:grid; grid-template-columns:minmax(0, 220px) minmax(0, 1fr); gap:16px; align-items:center;
-    border:1px solid var(--line); border-radius:14px; padding:12px; background:color-mix(in srgb, var(--accent) 6%, transparent); }
-  .about-dua img { width:100%; height:auto; display:block; border-radius:10px; }
-  .about-dua figcaption { font-size:14px; line-height:1.6; }
-  .about-dua .dua { font-family:var(--brand-font); font-style:italic; font-size:21px; color:var(--accent); display:block; margin-bottom:4px; }
   .about-grid { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; font-size:14px; margin:0; }
   .about-grid dt { color:var(--muted); }
   .about-grid dd { margin:0; }
@@ -440,9 +447,7 @@
     .about-top { gap:14px; }
     .about-logo { width:72px; height:72px; }
     .about-grid { grid-template-columns:1fr; gap:2px; }
-    .about-dua { grid-template-columns:1fr; }
-    .about-grid dd { margin-bottom:6px; }
-    .modal { padding:8px; }
+      .modal { padding:8px; }
     .modal-box.wide { height:calc(100dvh - 16px); }
   }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
@@ -491,7 +496,7 @@
       <h1 class="brand-word" aria-label="Seslioku"><span class="sr-only">Seslioku</span></h1>
     </div>
     <div class="actions">
-      <button id="openBtn" type="button" class="primary" title="Dosya aç (Ctrl+O). Dosyayı sayfaya sürükleyip bırakabilirsin."><svg class="ic"><use href="#i-folder"/></svg><span class="lbl">Dosya aç</span></button>
+      <button id="openBtn" type="button" class="primary" title="Dosya aç (Ctrl+O). Dosyalar sayfaya sürüklenip bırakılabilir."><svg class="ic"><use href="#i-folder"/></svg><span class="lbl">Dosya aç</span></button>
       <button id="helpBtn" type="button" class="desk-only" title="Yardım (F1)"><svg class="ic"><use href="#i-help"/></svg><span class="lbl">Yardım</span></button>
       <button id="aboutBtn" type="button" class="desk-only" title="Hakkında"><svg class="ic"><use href="#i-info"/></svg><span class="lbl">Hakkında</span></button>
       <button id="menuBtn" type="button" class="compact-only" title="Ayarlar ve listeler" aria-controls="drawer" aria-expanded="false"><svg class="ic"><use href="#i-sliders"/></svg><span class="lbl">Ayarlar</span></button>
@@ -512,13 +517,13 @@
   <main class="main" id="main">
     <div class="controls card" role="toolbar" aria-label="Sesli okuma kontrolleri">
       <div class="ctl-row tools" aria-label="Okuma araçları">
-        <button id="readFromCaretBtn" type="button" aria-label="İmleçten oku" title="İmleçten oku: düzenleyicide imlecin bulunduğu cümleden başlar"><svg class="ic"><use href="#i-caret"/></svg><span class="lbl">İmleçten oku</span></button>
+        <button id="readFromCaretBtn" type="button" aria-label="İmleçten oku" title="İmlecin bulunduğu cümleden okumaya başlar"><svg class="ic"><use href="#i-caret"/></svg><span class="lbl">İmleçten oku</span></button>
         <button id="readSelectionBtn" type="button" aria-label="Seçili metni oku" title="Seçili metni oku"><svg class="ic"><use href="#i-select"/></svg><span class="lbl">Seçili metni oku</span></button>
-        <button id="markBtn" type="button" aria-label="İşaretle" title="İşaretle: cümleyi gözden geçirmek üzere işaretler (M)"><svg class="ic"><use href="#i-star"/></svg><span class="lbl">İşaretle</span></button>
-        <button id="stopBtn" type="button" aria-label="Durdur" title="Durdur ve düzenleme moduna dön (Esc)"><svg class="ic"><use href="#i-stop"/></svg><span class="lbl">Durdur</span></button>
+        <button id="markBtn" type="button" aria-label="İşaretle" title="Cümleyi daha sonra gözden geçirmek üzere işaretler (M)"><svg class="ic"><use href="#i-star"/></svg><span class="lbl">İşaretle</span></button>
+        <button id="stopBtn" type="button" aria-label="Durdur" title="Okumayı durdurur ve düzenleme görünümüne geçer (Esc)"><svg class="ic"><use href="#i-stop"/></svg><span class="lbl">Durdur</span></button>
       </div>
       <div class="ctl-row play" aria-label="Oynatma">
-        <button id="readFromStartBtn" type="button" aria-label="Baştan oku" title="Tümünü en baştan oku (A)"><svg class="ic"><use href="#i-first"/></svg><span class="lbl">Baştan</span></button>
+        <button id="readFromStartBtn" type="button" aria-label="Baştan oku" title="Metni baştan okur (A)"><svg class="ic"><use href="#i-first"/></svg><span class="lbl">Baştan</span></button>
         <button id="prevBtn" type="button" aria-label="Önceki cümle" title="Önceki cümle (Sol ok)"><svg class="ic"><use href="#i-prev"/></svg><span class="lbl">Önceki</span></button>
         <button id="toggleBtn" class="primary" type="button" aria-label="Oku" title="Oku / Duraklat / Devam et (Boşluk)"><svg class="ic"><use href="#i-play"/></svg><span class="lbl">Oku</span></button>
         <button id="nextBtn" type="button" aria-label="Sonraki cümle" title="Sonraki cümle (Sağ ok)"><span class="lbl">Sonraki</span><svg class="ic"><use href="#i-next"/></svg></button>
@@ -528,12 +533,12 @@
 
     <div class="current card">
       <div class="current-label">Okunacak / okunan cümle</div>
-      <div id="currentSentence" aria-live="off">Metin eklediğinde cümle burada görünür.</div>
+      <div id="currentSentence" aria-live="off">Eklenen metin burada görüntülenir.</div>
       <button id="copySentenceBtn" type="button" title="Bu cümleyi kopyala (C)" aria-label="Cümleyi kopyala"><svg class="ic"><use href="#i-copy"/></svg><span class="lbl">Kopyala</span></button>
     </div>
 
     <div class="text-wrap">
-    <textarea id="editor" class="editor" spellcheck="false" aria-label="Yazılabilir metin alanı" placeholder="Metnini buraya yaz ya da yapıştır… Dosyayı da bu alana sürükleyip bırakabilirsin (PDF, Word, EPUB, ODT, RTF, TXT, HTML, Markdown)."></textarea>
+    <textarea id="editor" class="editor" spellcheck="false" aria-label="Yazılabilir metin alanı" placeholder="Metni buraya yazın ya da yapıştırın. Dosyalar da bu alana sürüklenip bırakılabilir (PDF, Word, EPUB, ODT, RTF, TXT, HTML, Markdown)."></textarea>
     <div id="readerView" class="reader-view" aria-label="Okuma görünümü"></div>
     </div>
 
@@ -543,8 +548,8 @@
         <div class="status"><span id="saveStatus"></span><button id="undoBtn" type="button" hidden><svg class="ic"><use href="#i-undo"/></svg>Geri al</button></div>
       </div>
       <div class="text-actions">
-        <button id="viewBtn" type="button" title="Metni değiştir / kaydet (Esc)"><svg class="ic"><use href="#i-pen"/></svg><span class="lbl">Metni değiştir</span></button>
-        <button id="clearBtn" type="button" title="Tüm metni sil (E). Geri alınabilir."><svg class="ic"><use href="#i-trash"/></svg><span class="lbl">Tümünü sil</span></button>
+        <button id="viewBtn" type="button" title="Metni düzenle / kaydet (Esc)"><svg class="ic"><use href="#i-pen"/></svg><span class="lbl">Metni değiştir</span></button>
+        <button id="clearBtn" type="button" title="Metnin tamamını siler (E). İşlem geri alınabilir."><svg class="ic"><use href="#i-trash"/></svg><span class="lbl">Tümünü sil</span></button>
       </div>
     </div>
   </main>
@@ -578,7 +583,7 @@
           <p class="note" id="voiceNote"></p>
         </div>
         <div class="box" id="azBox" hidden>
-          <p class="note">Edge'deki Ahmet, Emel ve çok dilli sesler Microsoft'un <b>Azure Konuşma</b> hizmetinden gelir. Ücretsiz bir Azure anahtarı girersen bu sesleri <b>telefonda ve her tarayıcıda</b> dinleyebilirsin. Ücretsiz katman ayda 500.000 karakter içerir (aşağı yukarı 70.000 kelime). Nasıl alınacağı Yardım › Telefonda kullanım bölümünde.</p>
+          <p class="note">Edge'deki Ahmet, Emel ve çok dilli sesler Microsoft'un <b>Azure Konuşma</b> hizmetine aittir. Ücretsiz bir Azure anahtarı girildiğinde bu sesler <b>telefonda ve tüm tarayıcılarda</b> kullanılabilir. Ücretsiz katman ayda 500.000 karakter (yaklaşık 70.000 kelime) içerir. Anahtarın nasıl alınacağı Yardım › Telefonda kullanım bölümünde açıklanmıştır.</p>
           <div class="row">
             <label class="grow">Bölge <input id="azRegion" type="text" list="azRegions" placeholder="westeurope" autocomplete="off" spellcheck="false"></label>
             <datalist id="azRegions"><option value="westeurope"><option value="northeurope"><option value="germanywestcentral"><option value="francecentral"><option value="uksouth"><option value="swedencentral"><option value="eastus"><option value="westus2"></datalist>
@@ -586,7 +591,7 @@
           </div>
           <label class="grow">Ses <select id="azVoice" aria-label="Azure sesi"></select></label>
           <div class="row"><button id="azTestBtn" type="button">Bağlantıyı sına</button><span class="note" id="azStatus"></span></div>
-          <p class="note">☁ Bu kipte okunan cümleler seslendirme için Microsoft Azure'a gönderilir. Anahtar yalnızca bu cihazda, tarayıcının yerel hafızasında saklanır ve yedek dosyasına yazılmaz.</p>
+          <p class="note">☁ Bu kipte okunan cümleler seslendirme için Microsoft Azure'a gönderilir. Anahtar yalnızca bu cihazda, tarayıcının yerel belleğinde saklanır ve yedek dosyasına yazılmaz.</p>
         </div>
         <div class="row">
           <label>Hız <span id="rateValue">1,0×</span>
@@ -601,10 +606,10 @@
             <input id="paraPause" type="range" min="0" max="3000" step="100" value="600"></label>
         </div>
         <div class="sub">Telefonda</div>
-        <label><input id="optBg" type="checkbox" checked> Ekran kilitlenince ya da başka uygulamaya geçince okumaya devam etmeyi dene (kilit ekranında oynat/duraklat/ileri/geri düğmeleri görünür)</label>
+        <label><input id="optBg" type="checkbox" checked> Ekran kilitlendiğinde ya da başka bir uygulamaya geçildiğinde okumayı sürdür (kilit ekranında oynatma denetimleri gösterilir)</label>
         <div class="sub">Okunuş</div>
         <label><input id="optRoman" type="checkbox" checked> Roma rakamlarını sıra sayısı olarak oku (XX. → yirminci)</label>
-        <label><input id="optAbbr" type="checkbox" checked> Kısaltmaları açarak oku (sözlükten)</label>
+        <label><input id="optAbbr" type="checkbox" checked> Kısaltmaları sözlükteki karşılıklarıyla oku</label>
         <div class="row">
           <label><input id="optLong" type="checkbox" checked> Uzun cümleleri işaretle</label>
           <label>Eşik <input id="longMax" type="number" min="10" max="200" step="1" value="40"> kelime</label>
@@ -622,7 +627,7 @@
           <label>Vurgu <input id="accentColor" type="color" aria-label="Vurgu rengi"></label>
           <label>Okunan kelime <input id="wordColor" type="color" aria-label="Okunan kelime rengi"></label>
         </div>
-        <p class="note">Bir rengi değiştirdiğinde seçili tema “Özel” temaya dönüşür; diğer tonlar (panel, çizgi, düğme) seçtiğin renklerden otomatik türetilir.</p>
+        <p class="note">Renklerden biri değiştirildiğinde tema “Özel” olarak kaydedilir; panel, çizgi ve düğme tonları seçilen renklerden otomatik olarak oluşturulur.</p>
 
         <div class="sub">Yazı</div>
         <div class="row">
@@ -672,12 +677,12 @@
           <label><input id="optIcons" type="checkbox"> Okuma düğmelerinde yalnızca simge göster</label>
         </div>
         <div class="row"><button id="resetAppearanceBtn" type="button">Görünümü sıfırla</button></div>
-        <p class="note">Arayüz pencere boyutuna göre kendiliğinden ölçeklenir; hangi ekranda olursan ol bütün düğmeler kaydırmadan görünür.</p>
+        <p class="note">Arayüz pencere boyutuna göre otomatik olarak ölçeklenir; tüm düğmeler kaydırmaya gerek kalmadan görünür.</p>
       </div>
 
       <div class="view" data-view="dict">
         <h3>Kısaltma sözlüğü</h3>
-        <p class="note">Her satıra <code>kısaltma = okunuşu</code> yaz. Büyük/küçük harfe duyarlıdır. Uzun kısaltmalar önce eşleşir. Sözlükteki noktalı kısaltmalar cümle bölmede de dikkate alınır: “s. 45” iki cümleye ayrılmaz.</p>
+        <p class="note">Her satıra <code>kısaltma = okunuşu</code> biçiminde bir kayıt yazılır. Sözlük büyük/küçük harfe duyarlıdır ve uzun kısaltmalar önce eşleşir. Noktalı kısaltmalar cümle bölmede de dikkate alınır: “s. 45” iki cümleye ayrılmaz.</p>
         <textarea id="dictText" spellcheck="false" aria-label="Kısaltma sözlüğü"></textarea>
         <div class="row">
           <button id="dictSaveBtn" type="button" class="primary">Sözlüğü kaydet</button>
@@ -687,7 +692,7 @@
 
       <div class="view" data-view="marks">
         <h3>İşaretli cümleler</h3>
-        <p class="note" id="marksEmpty">Henüz işaretli cümle yok. Dinlerken sorunlu bir cümlede <b>★ İşaretle</b> düğmesine ya da <b>M</b> tuşuna bas.</p>
+        <p class="note" id="marksEmpty">Henüz işaretli cümle bulunmuyor. Okuma sırasında bir cümleyi işaretlemek için <b>★ İşaretle</b> düğmesine ya da <b>M</b> tuşuna basınız.</p>
         <ol class="marks-list" id="marksList"></ol>
         <div class="row">
           <button id="marksCopyBtn" type="button"><svg class="ic"><use href="#i-copy"/></svg>Listeyi kopyala</button>
@@ -697,12 +702,12 @@
 
       <div class="view" data-view="history">
         <h3>Okuma geçmişi</h3>
-        <p class="note">Son açtığın metinler ve kaldığın yer. Bir metne dönünce okuma kaldığın cümleden sürer. Geçmiş yalnızca bu tarayıcıda tutulur.</p>
-        <p class="note" id="historyEmpty">Henüz kayıt yok. Bir dosya açtığında ya da metin yapıştırdığında burada görünür.</p>
+        <p class="note">Son açılan metinler ve okumanın kaldığı yer. Bir metin yeniden açıldığında okuma kalınan cümleden sürer. Geçmiş yalnızca bu tarayıcıda tutulur.</p>
+        <p class="note" id="historyEmpty">Henüz kayıt bulunmuyor. Açılan dosyalar ve yapıştırılan metinler burada listelenir.</p>
         <ul class="hist-list" id="historyList"></ul>
         <div class="row"><button id="historyClearBtn" type="button"><svg class="ic"><use href="#i-trash"/></svg>Geçmişi temizle</button></div>
         <div class="sub">Yedekleme</div>
-        <p class="note">Ayarlarını, sözlüğünü, işaretlerini, geçmişini ve açık metni tek bir dosyaya kaydedip başka bir tarayıcıya ya da cihaza taşıyabilirsin.</p>
+        <p class="note">Ayarlar, sözlük, işaretler, okuma geçmişi ve açık metin tek bir dosyaya kaydedilerek başka bir tarayıcıya ya da cihaza aktarılabilir.</p>
         <div class="row">
           <button id="exportBtn" type="button"><svg class="ic"><use href="#i-download"/></svg>Yedeği indir</button>
           <button id="importBtn" type="button"><svg class="ic"><use href="#i-upload"/></svg>Yedekten geri yükle</button>
@@ -725,8 +730,8 @@
 <div class="drop-zone" id="dropZone" hidden>
   <div class="drop-card">
     <svg class="ic"><use href="#i-file"/></svg>
-    <h2>Dosyayı buraya bırak</h2>
-    <p>PDF, Word (.docx), EPUB, ODT, RTF, TXT, HTML ve Markdown dosyaları okunur.<br>Metin, eskisinin yerine geçer; istersen geri alabilirsin.</p>
+    <h2>Dosyayı buraya bırakın</h2>
+    <p>PDF, Word (.docx), EPUB, ODT, RTF, TXT, HTML ve Markdown dosyaları desteklenir.<br>Yeni metin mevcut metnin yerine geçer; işlem geri alınabilir.</p>
   </div>
 </div>
 
@@ -751,127 +756,127 @@
 
 <section data-title="1. Başlarken">
 <h3>Başlarken</h3>
-<p>Seslioku, uzun metinleri <b>cümle cümle</b> sesli okuyan bir okuma ve redaksiyon aracıdır. Okunan cümlenin altı çizilir, okunan kelime renkle vurgulanır. Amaç, yazdığın metni kulakla gözden geçirmek: göz atladığı bir tekrar, aksayan bir cümle ya da eksik bir ek, sesli okununca hemen fark edilir.</p>
-<h4>Üç adımda kullanım</h4>
+<p>Seslioku, uzun metinleri <b>cümle cümle</b> sesli okuyan bir okuma ve redaksiyon aracıdır. Okunan cümlenin altı çizilir, okunan kelime renkle vurgulanır. Metni dinleyerek gözden geçirmek; tekrarları, düşük ekleri ve aksayan cümleleri fark etmeyi kolaylaştırır.</p>
+<h4>Temel kullanım</h4>
 <ol>
-<li>Metnini yapıştır (<kbd>V</kbd>) ya da bir dosyayı sayfaya <b>sürükleyip bırak</b>.</li>
-<li><b>▶ Oku</b> düğmesine ya da <kbd>Boşluk</kbd> tuşuna bas.</li>
-<li>Sorunlu bir cümle duyduğunda <kbd>M</kbd> ile işaretle; okuma bitince işaretli cümleleri liste olarak kopyala.</li>
+<li>Metni yapıştırın (<kbd>V</kbd>) ya da bir dosyayı sayfaya sürükleyip bırakın.</li>
+<li><b>▶ Oku</b> düğmesine ya da <kbd>Boşluk</kbd> tuşuna basın.</li>
+<li>Düzeltilmesi gereken bir cümleyi <kbd>M</kbd> tuşuyla işaretleyin. Okuma bittiğinde işaretli cümleleri liste hâlinde kopyalayabilirsiniz.</li>
 </ol>
 <h4>Ekranın bölümleri</h4>
 <ul>
-<li><b>Üstte</b>: dosya açma, okuma/düzenleme görünümü, temizleme, yardım, hakkında ve ayarlar.</li>
-<li><b>Solda</b> (geniş ekranda): işaretli cümleler, okuma geçmişi, kısaltma sözlüğü, ses ve görünüm ayarları. Dar ekranda ve telefonda bunlar <b>Ayarlar</b> düğmesinin altındadır.</li>
-<li><b>Okuma düğmeleri</b>: en sık kullanılan <b>Oku / Duraklat</b> ortada ve büyüktür; iki yanında önceki/sonraki cümle, baştan oku ve cümleyi yinele bulunur. Üst sırada imleçten oku, seçili metni oku, işaretle ve durdur yer alır. Telefonda bu düğmeler başparmağın kolayca eriştiği alta iner.</li>
-<li><b>Okunan cümle kutusu</b>: o an okunan cümle burada da görünür; <b>Kopyala</b> ile tek tıkla alırsın.</li>
-<li><b>Metin alanı</b>: düzenleme ve okuma görünümleri arasında <kbd>Esc</kbd> ile geçilir.</li>
+<li><b>Üst çubuk</b>: Dosya açma, Yardım ve Hakkında.</li>
+<li><b>Sol menü</b> (geniş ekranda): İşaretli cümleler, Okuma geçmişi, Kısaltma sözlüğü ve en altta Ayarlar. Dar ekranda ve telefonda bu bölümlere üst çubuktaki <b>Ayarlar</b> düğmesinden ulaşılır.</li>
+<li><b>Okuma düğmeleri</b>: Sık kullanılan <b>Oku / Duraklat</b> düğmesi ortadadır. Yanlarında önceki ve sonraki cümle, baştan okuma ve cümleyi yineleme düğmeleri bulunur. Üst sırada imleçten okuma, seçili metni okuma, işaretleme ve durdurma yer alır. Telefonda bu düğmeler ekranın altındadır.</li>
+<li><b>Okunan cümle</b>: O anda okunan cümle burada da gösterilir ve <b>Kopyala</b> düğmesiyle panoya alınabilir.</li>
+<li><b>Metin alanı</b>: Altındaki <b>Metni değiştir</b> düğmesi düzenlemeyi açar, <b>Kaydet</b> düğmesi okuma görünümüne döner. <b>Tümünü sil</b> metni temizler; işlem geri alınabilir.</li>
 </ul>
-<div class="tip">Kaldığın yer, metnin ve bütün ayarların bu tarayıcıda kendiliğinden saklanır. Sayfayı kapatıp açtığında aynı cümleden devam edersin.</div>
+<div class="tip">Metin, okumanın kaldığı yer ve tüm ayarlar bu tarayıcıda otomatik olarak saklanır. Sayfa yeniden açıldığında okuma aynı cümleden sürer.</div>
 </section>
 
 <section data-title="2. Metin ve dosya yükleme">
 <h3>Metin ve dosya yükleme</h3>
-<p>Metin dört yoldan gelir:</p>
+<p>Metin şu yollarla eklenebilir:</p>
 <ul>
-<li><b>Yapıştırmak</b>: metin alanına <kbd>Ctrl+V</kbd>; ya da metin alanı dışındayken <kbd>V</kbd> tuşu panodaki metni doğrudan yükler.</li>
+<li><b>Yapıştırma</b>: Metin alanında <kbd>Ctrl+V</kbd>. Metin alanı dışındayken <kbd>V</kbd> tuşu panodaki metni doğrudan yükler.</li>
 <li><b>Dosya aç</b> düğmesi ya da <kbd>Ctrl+O</kbd>.</li>
-<li><b>Sürükle-bırak</b>: dosyayı Gezgin'den sayfanın herhangi bir yerine bırak. Birden çok dosya bırakırsan sırayla arka arkaya eklenir.</li>
-<li>Başka bir programda seçtiğin metni sürükleyip bırakmak da olur.</li>
+<li><b>Sürükleyip bırakma</b>: Dosya, sayfanın herhangi bir yerine bırakılabilir. Birden fazla dosya bırakıldığında sırayla art arda eklenir.</li>
+<li>Başka bir programda seçilen metin de sürüklenip bırakılabilir.</li>
 </ul>
 <h4>Desteklenen biçimler</h4>
 <table>
-<tr><th>Biçim</th><th>Notlar</th></tr>
-<tr><td>PDF</td><td>Seçilebilir metin içeren PDF'ler. Satır sonundaki tirelemeler birleştirilir, tek başına duran sayfa numaraları atlanır, paragraflar korunur. Taranmış (görüntü) PDF'lerde metin yoktur. PDF okuyucusu ilk PDF'te bir kez internetten yüklenir.</td></tr>
-<tr><td>Word (.docx)</td><td>Paragraflar, başlıklar ve tablolar. Silinmiş izlenen değişiklikler okunmaz. Dipnotlar istersen metnin sonuna eklenir (Ses ve okuma ayarları).</td></tr>
-<tr><td>EPUB</td><td>Bölümler kitaptaki okuma sırasıyla.</td></tr>
-<tr><td>ODT (LibreOffice)</td><td>Paragraflar ve başlıklar; dipnotlar isteğe bağlı.</td></tr>
-<tr><td>RTF</td><td>Biçimsiz metin olarak.</td></tr>
-<tr><td>TXT, Markdown, HTML, CSV, SRT</td><td>Türkçe karakterler UTF-8 ya da eski Windows Türkçe (1254) kodlamasında otomatik tanınır.</td></tr>
+<tr><th>Biçim</th><th>Açıklama</th></tr>
+<tr><td>PDF</td><td>Seçilebilir metin içeren PDF dosyaları. Satır sonu tirelemeleri birleştirilir, tek başına duran sayfa numaraları atlanır, paragraflar korunur. Taranmış (görüntü) PDF dosyalarında metin bulunmaz. PDF okuyucusu ilk PDF açılışında bir kez internetten yüklenir.</td></tr>
+<tr><td>Word (.docx)</td><td>Paragraflar, başlıklar ve tablolar. Silinmiş izlenen değişiklikler okunmaz. Dipnotlar, Ayarlar › Ses ve okuma bölümünden metnin sonuna eklenebilir.</td></tr>
+<tr><td>EPUB</td><td>Bölümler kitaptaki sırayla okunur.</td></tr>
+<tr><td>ODT (LibreOffice)</td><td>Paragraflar ve başlıklar; dipnotlar isteğe bağlıdır.</td></tr>
+<tr><td>RTF</td><td>Biçimsiz metin olarak açılır.</td></tr>
+<tr><td>TXT, Markdown, HTML, CSV, SRT</td><td>Türkçe karakterler UTF-8 ve Windows Türkçe (1254) kodlamalarında otomatik olarak tanınır.</td></tr>
 </table>
-<p>Eski Word biçimi (.doc) desteklenmez; dosyayı Word'de açıp <b>.docx</b> olarak kaydetmen yeterli.</p>
-<div class="tip">Yeni metin yüklediğinde ya da metni temizlediğinde eski metin kaybolmaz: alttaki <b>Geri al</b> düğmesi bir önceki metni geri getirir. Daha eski metinlere <b>Okuma geçmişi</b>nden dönebilirsin.</div>
+<p>Eski Word biçimi (.doc) desteklenmez. Dosyayı Word'de açıp <b>.docx</b> olarak kaydetmeniz yeterlidir.</p>
+<div class="tip">Yeni bir metin yüklendiğinde ya da metin silindiğinde önceki metin kaybolmaz: Alttaki <b>Geri al</b> düğmesi önceki metni geri getirir. Daha eski metinlere <b>Okuma geçmişi</b> bölümünden ulaşılabilir.</div>
 </section>
 
 <section data-title="3. Okuma ve gezinme">
 <h3>Okuma ve gezinme</h3>
 <ul>
-<li><b>▶ Oku / ⏸ Duraklat / ▶ Devam et</b>: <kbd>Boşluk</kbd>. Duraklatınca son okunan kelimeden devam eder.</li>
-<li><b>Baştan</b>: metnin tamamını ilk cümleden okur (<kbd>A</kbd>).</li>
-<li><b>Önceki / Sonraki</b> cümle: <kbd>←</kbd> / <kbd>→</kbd>. Okuma sürerken basarsan okuma yeni cümleden kesintisiz devam eder.</li>
-<li><b>Yinele</b>: <kbd>R</kbd>. Okunan cümleyi baştan okur; Tökezlediğin cümleyi bir daha dinlemek için.</li>
-<li><b>Bir cümleye çift tıklamak</b> (telefonda çift dokunmak) okumayı o cümleden başlatır.</li>
-<li><b>İmleçten oku</b>: düzenleme görünümünde imlecin bulunduğu cümleden başlar.</li>
-<li><b>Seçili metni oku</b>: yalnızca seçtiğin bölümü okur.</li>
-<li><b>Durdur</b>: <kbd>Esc</kbd>. Okumayı bitirir ve imleci okunan cümleye koyarak düzenleme görünümüne döner; düzeltmeyi hemen yaparsın.</li>
+<li><b>Oku / Duraklat / Devam et</b>: <kbd>Boşluk</kbd>. Duraklatılan okuma, son okunan kelimeden sürer.</li>
+<li><b>Baştan</b>: Metnin tamamını ilk cümleden okur (<kbd>A</kbd>).</li>
+<li><b>Önceki / Sonraki</b> cümle: <kbd>←</kbd> / <kbd>→</kbd>. Okuma sırasında kullanıldığında okuma yeni cümleden kesintisiz devam eder.</li>
+<li><b>Yinele</b>: <kbd>R</kbd>. Okunan cümleyi baştan okur.</li>
+<li><b>Bir cümleye çift tıklama</b> (telefonda çift dokunma) okumayı o cümleden başlatır.</li>
+<li><b>İmleçten oku</b>: Düzenleme görünümünde imlecin bulunduğu cümleden başlar.</li>
+<li><b>Seçili metni oku</b>: Yalnızca seçilen bölümü okur.</li>
+<li><b>Durdur</b>: <kbd>Esc</kbd>. Okumayı bitirir, imleci okunan cümleye yerleştirir ve düzenleme görünümüne geçer.</li>
 </ul>
 <h4>Duraklamalar</h4>
-<p><b>Ses ve okuma</b> ayarlarından cümle arası ve paragraf arası bekleme sürelerini ayarlayabilirsin. Paragraf arasına biraz daha uzun bir es koymak, metnin yapısını kulakla izlemeyi kolaylaştırır.</p>
-<p>Metin alanının altındaki satır kaçıncı cümlede olduğunu, toplam kelime sayısını ve seçili hıza göre <b>kalan tahmini süreyi</b> gösterir.</p>
+<p>Cümle ve paragraf aralarındaki bekleme süreleri Ayarlar › Ses ve okuma bölümünden ayarlanır. Paragraf aralarında biraz daha uzun bir bekleme, metnin yapısını izlemeyi kolaylaştırır.</p>
+<p>Metin alanının altındaki satırda okunan cümlenin sırası, toplam kelime sayısı ve seçili hıza göre <b>tahmini kalan süre</b> gösterilir.</p>
 <h4>Okuma geçmişi</h4>
-<p>Açtığın son metinler, kaldığın cümle ve ilerleme çubuğuyla birlikte <b>Okuma geçmişi</b>nde listelenir. <b>Aç</b> düğmesi metni kaldığın yerden geri getirir. Çok büyük metinlerin yalnızca adı ve konumu saklanır.</p>
+<p>Son açılan metinler, kalınan cümle ve ilerleme durumuyla birlikte <b>Okuma geçmişi</b> bölümünde listelenir. <b>Aç</b> düğmesi metni kalınan yerden geri getirir. Çok büyük metinlerin yalnızca adı ve konumu saklanır.</p>
 </section>
 
 <section data-title="4. Sesler">
 <h3>Sesler</h3>
-<p>Seslioku iki ses kaynağı kullanabilir: <b>tarayıcının kendi sesleri</b> (varsayılan, ücretsiz, ek ayar istemez) ve isteğe bağlı <b>Azure doğal sesleri</b> (kendi ücretsiz anahtarınla).</p>
-<h4>Bilgisayarda önerilen: Microsoft Edge</h4>
-<p>Edge, ücretsiz ve çok doğal sinir ağı sesleri sunar. Liste şu sırayla dizilir:</p>
+<p>Seslioku iki ses kaynağı kullanabilir: <b>tarayıcının kendi sesleri</b> (varsayılan, ücretsiz, ek ayar gerektirmez) ve isteğe bağlı <b>Azure doğal sesleri</b> (kullanıcının kendi ücretsiz anahtarıyla).</p>
+<h4>Bilgisayarda önerilen tarayıcı: Microsoft Edge</h4>
+<p>Edge, ücretsiz ve doğal sinir ağı sesleri sunar. Ses listesi şu sırayla düzenlenir:</p>
 <ol>
 <li><b>Türkçe doğal sesler</b>: Ahmet ve Emel.</li>
-<li><b>Çok dilli doğal sesler</b>: Brian, Andrew, Florian, Emma, Ava ve diğerleri. Bu sesler Türkçeyi de okur; üstelik metindeki İngilizce özetleri ya da alıntıları aynı sesle, doğru İngilizce telaffuzla seslendirir. Aksanı kulakla değerlendir.</li>
+<li><b>Çok dilli doğal sesler</b>: Brian, Andrew, Florian, Emma, Ava ve diğerleri. Bu sesler Türkçe metni de okur; metindeki İngilizce özet ve alıntıları doğru telaffuzla seslendirir.</li>
 <li>Diğer Türkçe sesler ve diğer diller.</li>
 </ol>
-<h4>Bulut sesi mi, cihaz sesi mi?</h4>
-<p>Ses seçiminin yanında bir etiket görünür:</p>
+<h4>Bulut sesi ve cihaz sesi</h4>
+<p>Ses seçiminin altında sesin türünü belirten bir etiket bulunur:</p>
 <ul>
-<li><b>☁ Bulut sesi</b>: Seslendirme, tarayıcı üreticisinin sunucusunda yapılır. Okunan cümleler bu sunucuya gönderilir (Edge'de Microsoft, Chrome'da Google). Ses kalitesi yüksektir, internet gerekir.</li>
-<li><b>💻 Cihaz sesi</b>: Seslendirme cihazında yapılır; metin cihazdan çıkmaz.</li>
+<li><b>☁ Bulut sesi</b>: Seslendirme tarayıcı üreticisinin sunucusunda yapılır; okunan cümleler bu sunucuya gönderilir (Edge'de Microsoft, Chrome'da Google). Ses kalitesi yüksektir, internet bağlantısı gerekir.</li>
+<li><b>💻 Cihaz sesi</b>: Seslendirme cihazın kendisinde yapılır; metin cihazdan çıkmaz.</li>
 </ul>
-<div class="tip">Yayımlanmamış bir metni dinlerken bu ayrımı bilmekte yarar var. Tamamen yerel çalışmak istersen listeden 💻 etiketli bir ses seç.</div>
+<div class="tip">Yayımlanmamış metinlerde bu ayrım önemlidir. Tamamen yerel çalışmak için listeden 💻 işaretli bir ses seçiniz.</div>
 <h4>Hız ve perde</h4>
-<p>Hız 0,5× ile 2× arasında, perde 0,7 ile 1,3 arasında ayarlanır. Okuma sürerken değiştirirsen değişiklik son okunan kelimeden itibaren hemen uygulanır.</p>
+<p>Hız 0,5× ile 2× arasında, perde 0,7 ile 1,3 arasında ayarlanır. Okuma sırasında yapılan değişiklik, son okunan kelimeden itibaren hemen uygulanır.</p>
 </section>
 
 <section data-title="5. Telefonda kullanım">
 <h3>Telefonda kullanım</h3>
-<h4>Ana ekrana ekle</h4>
+<h4>Ana ekrana ekleme</h4>
 <ul>
-<li><b>Android (Chrome, Edge)</b>: menüden <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>.</li>
+<li><b>Android (Chrome, Edge)</b>: Tarayıcı menüsünden <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>.</li>
 <li><b>iPhone, iPad (Safari)</b>: Paylaş düğmesi › <b>Ana Ekrana Ekle</b>.</li>
 </ul>
-<p>Seslioku böylece kendi simgesiyle, adres çubuğu olmadan tam ekran açılır. Sayfa bir kez açıldıktan sonra internet olmadan da çalışır.</p>
+<p>Bu şekilde Seslioku kendi simgesiyle, adres çubuğu olmadan tam ekran açılır. Sayfa bir kez açıldıktan sonra internet bağlantısı olmadan da çalışır.</p>
 <h4>Ekran kilitliyken okuma</h4>
-<p><b>Ses ve okuma</b> ayarlarındaki “Ekran kilitlenince okumaya devam etmeyi dene” açıkken Seslioku, okuma sürerken duyulmayacak kadar alçak bir arka plan sesi çalar. Telefon bu sayede sayfayı “ses çalan uygulama” sayar, okumayı arkada sürdürür ve <b>kilit ekranında oynat/duraklat/ileri/geri</b> düğmelerini gösterir.</p>
-<p>Tarayıcının kendi sesleriyle bu yöntem her telefonda çalışmayabilir; bazı Android sürümleri ve iPhone, ekran kilitlenince tarayıcının seslendirme motorunu yine durdurur. <b>En güvenilir yol Azure doğal sesleridir</b>: bu kipte okuma gerçek bir ses dosyası olarak çalındığı için ekran kilitliyken de, başka uygulamaya geçince de kesintisiz sürer.</p>
-<h4>Edge'in doğal sesleri telefonda neden yok?</h4>
-<p>Edge, Ahmet, Emel ve çok dilli sesleri yalnızca bilgisayar sürümünde web sayfalarına açar. Telefondaki Edge ve Chrome, telefonun kendi seslendirme motorunu (çoğunlukla Google) kullanır. Aynı sesleri telefonda dinlemenin resmî yolu, bu seslerin kaynağı olan <b>Azure Konuşma</b> hizmetidir.</p>
-<h4>Ücretsiz Azure anahtarı almak (bir kez, yaklaşık 10 dakika)</h4>
+<p>Ayarlar › Ses ve okuma bölümündeki “Ekran kilitlendiğinde okumayı sürdür” seçeneği açıkken Seslioku, okuma sırasında duyulmayacak düzeyde bir arka plan sesi çalar. Böylece telefon sayfayı ses çalan bir uygulama olarak değerlendirir, okumayı arka planda sürdürür ve <b>kilit ekranında oynatma denetimlerini</b> gösterir.</p>
+<p>Tarayıcının kendi sesleriyle bu yöntem her telefonda çalışmayabilir; bazı Android sürümleri ve iPhone, ekran kilitlendiğinde tarayıcının seslendirme motorunu durdurur. <b>En güvenilir yöntem Azure doğal sesleridir</b>: Bu kipte okuma gerçek bir ses dosyası olarak çalındığından ekran kilitliyken ve başka bir uygulamaya geçildiğinde de kesintisiz sürer.</p>
+<h4>Edge'in doğal sesleri telefonda neden bulunmuyor?</h4>
+<p>Edge; Ahmet, Emel ve çok dilli sesleri yalnızca bilgisayar sürümünde web sayfalarına sunar. Telefondaki Edge ve Chrome, cihazın kendi seslendirme motorunu (çoğunlukla Google) kullanır. Aynı sesleri telefonda kullanmanın resmî yolu, bu seslerin kaynağı olan <b>Azure Konuşma</b> hizmetidir.</p>
+<h4>Ücretsiz Azure anahtarı alma</h4>
 <ol>
-<li><a href="https://azure.microsoft.com/free/" target="_blank" rel="noopener">azure.microsoft.com/free</a> adresinden ücretsiz bir Azure hesabı aç (kimlik doğrulaması için kart istenebilir; ücretsiz katmanda ücret alınmaz).</li>
-<li>Azure portalında <b>Kaynak oluştur</b> › “Speech” ara › <b>Speech service</b> (Konuşma hizmeti) › Oluştur.</li>
-<li>Bölge olarak <b>West Europe</b> seç, fiyat katmanında <b>Free F0</b>'ı seç.</li>
-<li>Kaynak açılınca <b>Keys and Endpoint</b> (Anahtarlar ve Uç Nokta) sayfasından <b>KEY 1</b>'i kopyala.</li>
-<li>Seslioku'da <b>Ses ve okuma › Azure doğal sesleri</b>'ni seç; bölgeye <code>westeurope</code>, anahtar alanına kopyaladığın anahtarı yapıştır, <b>Bağlantıyı sına</b>'ya bas.</li>
+<li><a href="https://azure.microsoft.com/free/" target="_blank" rel="noopener">azure.microsoft.com/free</a> adresinden ücretsiz bir Azure hesabı açın. Kimlik doğrulaması için kart bilgisi istenebilir; ücretsiz katmanda ücret alınmaz.</li>
+<li>Azure portalında <b>Kaynak oluştur</b> › “Speech” araması › <b>Speech service</b> (Konuşma hizmeti) › <b>Oluştur</b> adımlarını izleyin.</li>
+<li>Bölge olarak <b>West Europe</b>, fiyat katmanı olarak <b>Free F0</b> seçin.</li>
+<li>Kaynak oluşturulduktan sonra <b>Keys and Endpoint</b> (Anahtarlar ve Uç Nokta) sayfasındaki <b>KEY 1</b> değerini kopyalayın.</li>
+<li>Seslioku'da Ayarlar › Ses ve okuma › <b>Azure doğal sesleri</b> seçeneğini işaretleyin. Bölge alanına <code>westeurope</code> yazın, anahtarı yapıştırın ve <b>Bağlantıyı sına</b> düğmesine basın.</li>
 </ol>
-<div class="tip">Ücretsiz katman ayda 500.000 karakter içerir. Bu, yaklaşık 70.000 kelimelik (aşağı yukarı 250 sayfalık) bir metni bir kez dinlemeye yeter. Seslioku aynı cümleyi tekrar dinlediğinde sesi yeniden istemez; önbellekten çalar.</div>
-<p>Azure kipinde de kısaltma sözlüğü, Roma rakamları, hız, perde ve duraklamalar aynen çalışır. Okunan kelime vurgusu bu kipte yaklaşık konuma göre ilerler.</p>
+<div class="tip">Ücretsiz katman ayda 500.000 karakter içerir. Bu miktar, yaklaşık 70.000 kelimelik (250 sayfa civarı) bir metnin bir kez dinlenmesine yeter. Aynı cümle yeniden dinlendiğinde ses yeniden istenmez, önbellekten çalınır.</div>
+<p>Azure kipinde de kısaltma sözlüğü, Roma rakamları, hız, perde ve duraklamalar geçerlidir. Bu kipte okunan kelimenin vurgusu yaklaşık konuma göre ilerler.</p>
 </section>
 
 <section data-title="6. Redaksiyon araçları">
 <h3>Redaksiyon araçları</h3>
 <h4>İşaretleme</h4>
-<p>Dinlerken sorunlu bir cümlede <kbd>M</kbd> tuşuna bas ya da <b>★ İşaretle</b> düğmesini kullan. İşaretli cümleler sarı zeminle görünür ve <b>İşaretli cümleler</b> listesinde toplanır. Listede bir cümleye tıklarsan o cümleye gidersin; <b>Listeyi kopyala</b> ile hepsini numaralı olarak panoya alırsın.</p>
-<p>Bir cümleyi düzelttiğinde listede üstü çizili görünür: “bu cümle artık metinde yok”, yani düzeltilmiş demektir.</p>
+<p>Okuma sırasında bir cümleyi işaretlemek için <kbd>M</kbd> tuşuna ya da <b>★ İşaretle</b> düğmesine basın. İşaretli cümleler renkli zeminle gösterilir ve <b>İşaretli cümleler</b> listesinde toplanır. Listedeki bir cümleye tıklandığında o cümleye gidilir; <b>Listeyi kopyala</b> düğmesi tüm cümleleri numaralı olarak panoya alır.</p>
+<p>Düzeltilen bir cümle listede üstü çizili olarak gösterilir; bu, cümlenin metinde artık bulunmadığı anlamına gelir.</p>
 <h4>Uzun cümle uyarısı</h4>
-<p>Belirlediğin kelime sayısını (varsayılan 40) aşan cümlelerin altında kırmızı bir çizgi görünür. Fareyle üzerine gelince kelime sayısını gösterir.</p>
+<p>Belirlenen kelime sayısını (varsayılan 40) aşan cümlelerin altında kırmızı bir çizgi gösterilir. İmleç cümlenin üzerine getirildiğinde kelime sayısı görüntülenir.</p>
 <h4>Kopyalama</h4>
-<p><b>Kopyala</b> düğmesi ya da <kbd>C</kbd> tuşu okunan cümleyi panoya alır. Cümleyi Word'de aratıp bulmanın en hızlı yolu budur.</p>
+<p><b>Kopyala</b> düğmesi ya da <kbd>C</kbd> tuşu okunan cümleyi panoya alır. Bu yöntem, cümleyi Word'de aratıp bulmanın en hızlı yoludur.</p>
 </section>
 
 <section data-title="7. Akademik metin desteği">
 <h3>Akademik metin desteği</h3>
-<h4>Türkçe akademik metne uygun cümle bölme</h4>
-<p>Sıradan cümle bölücüler her noktada keser. Seslioku şu durumlarda cümleyi bölmez:</p>
+<h4>Cümle bölme</h4>
+<p>Genel amaçlı cümle bölücüler her noktada keser. Seslioku aşağıdaki durumlarda cümleyi bölmez:</p>
 <ul>
 <li>Kaynak gösterme kısaltmaları: “s. 45”, “a.g.e.”, “vd.”, “bkz.”</li>
 <li>Unvanlar ve ad baş harfleri: “Prof. Dr.”, “M. Kemal”</li>
@@ -880,77 +885,77 @@
 <h4>Okunuş düzeltmeleri</h4>
 <ul>
 <li>Noktalı Roma rakamları sıra sayısı olarak okunur: “XX. yüzyıl” → yirminci yüzyıl.</li>
-<li>Kısaltmalar sözlükteki karşılığıyla okunur: “bkz.” → bakınız, “TBMM” → Te Be Me Me.</li>
+<li>Kısaltmalar sözlükteki karşılıklarıyla okunur: “bkz.” → bakınız, “TBMM” → Te Be Me Me.</li>
 </ul>
 <h4>Kısaltma sözlüğü</h4>
-<p>Kendi kısaltmalarını <b>Kısaltma sözlüğü</b>ne her satıra bir tane gelecek biçimde ekle: <code>DPT = De Pe Te</code>. Sözlük büyük/küçük harfe duyarlıdır; <code>#</code> ile başlayan satırlar açıklamadır.</p>
+<p>Yeni kısaltmalar <b>Kısaltma sözlüğü</b> bölümüne her satıra bir tane gelecek şekilde eklenir: <code>DPT = De Pe Te</code>. Sözlük büyük/küçük harfe duyarlıdır; <code>#</code> ile başlayan satırlar açıklama olarak kabul edilir.</p>
 </section>
 
 <section data-title="8. Görünüm">
 <h3>Görünüm</h3>
 <ul>
-<li><b>Temalar</b>: varsayılan <b>Seslioku</b> (zümrüt ve eski altın) temasının yanında koyu ve açık olmak üzere kırktan fazla hazır tema, iki yüksek karşıtlık teması, sistemin açık/koyu ayarına uyan <b>Sisteme uy</b> seçeneği ve kendi renklerinle kuracağın <b>Özel</b> tema.</li>
-<li><b>Yazı tipi</b>: bilgisayarında kurulu olan yazı tipleri otomatik bulunur. “İnternetten” grubundaki okuma yazı tipleri (Literata, Merriweather, Atkinson Hyperlegible vb.) seçildiğinde Google Fonts'tan yüklenir.</li>
+<li><b>Temalar</b>: Varsayılan <b>Zümrüt ve altın</b> temasının yanında koyu ve açık olmak üzere kırktan fazla hazır tema, iki yüksek karşıtlık teması, sistemin açık/koyu ayarını izleyen <b>Sisteme uygun</b> seçeneği ve kendi renklerinizle oluşturabileceğiniz <b>Özel</b> tema bulunur.</li>
+<li><b>Yazı tipi</b>: Bilgisayarda kurulu yazı tipleri otomatik olarak listelenir. “İnternetten” grubundaki okuma yazı tipleri (Literata, Merriweather, Atkinson Hyperlegible vb.) seçildiğinde Google Fonts'tan yüklenir.</li>
 <li><b>Boyut, satır aralığı, harf ve kelime aralığı, kalınlık</b>.</li>
-<li><b>Satır genişliği</b>: geniş ekranda satırlar çok uzarsa göz yorulur. “Kitap (70 karakter)” seçeneği basılı kitaptaki satır uzunluğuna yakındır.</li>
-<li><b>Hizalama</b>: sola yaslı ya da iki yana yaslı (Türkçe heceleme ile).</li>
-<li><b>Düzen</b>: “Otomatik” ekrana göre masaüstü ya da mobil düzeni seçer; istersen birini sabitleyebilirsin.</li>
-<li><b>Yalnızca simge</b>: okuma düğmelerindeki yazıları kaldırır, simgeleri büyütür.</li>
+<li><b>Satır genişliği</b>: Geniş ekranda çok uzun satırlar okumayı zorlaştırır. “Kitap (70 karakter)” seçeneği basılı kitaplardaki satır uzunluğuna yakındır.</li>
+<li><b>Hizalama</b>: Sola yaslı ya da iki yana yaslı (Türkçe heceleme ile).</li>
+<li><b>Düzen</b>: “Otomatik” seçeneği ekran boyutuna göre masaüstü ya da mobil düzeni kullanır; istenirse düzenlerden biri sabitlenebilir.</li>
+<li><b>Yalnızca simge</b>: Okuma düğmelerindeki yazıları kaldırır ve simgeleri büyütür.</li>
 </ul>
-<div class="tip">Arayüz pencere boyutuna göre kendiliğinden ölçeklenir. Küçük bir pencerede ya da bölünmüş ekranda bile bütün düğmeler kaydırmaya gerek kalmadan görünür.</div>
+<div class="tip">Arayüz pencere boyutuna göre otomatik olarak ölçeklenir; küçük pencerelerde ve bölünmüş ekranda da tüm düğmeler kaydırmaya gerek kalmadan görünür.</div>
 </section>
 
 <section data-title="9. Klavye kısayolları">
 <h3>Klavye kısayolları</h3>
-<p>Tek tuşlu kısayollar metin alanının <b>dışındayken</b> çalışır (okuma görünümünde ya da metin alanından çıkınca). Metin alanındayken <kbd>Esc</kbd> seni okuma görünümüne geçirir.</p>
+<p>Tek tuşlu kısayollar metin alanının <b>dışındayken</b> çalışır (okuma görünümünde ya da metin alanından çıkıldığında). Metin alanındayken <kbd>Esc</kbd> tuşu metni kaydeder ve okuma görünümüne geçer.</p>
 <table>
 <tr><th>Tuş</th><th>İşlev</th></tr>
 <tr><td><kbd>Boşluk</kbd></td><td>Oku / duraklat / devam et</td></tr>
-<tr><td><kbd>A</kbd></td><td>Tümünü en baştan oku</td></tr>
+<tr><td><kbd>A</kbd></td><td>Metni baştan oku</td></tr>
 <tr><td><kbd>←</kbd> <kbd>→</kbd></td><td>Önceki / sonraki cümle</td></tr>
 <tr><td><kbd>R</kbd></td><td>Cümleyi baştan oku</td></tr>
 <tr><td><kbd>M</kbd></td><td>Cümleyi işaretle ya da işareti kaldır</td></tr>
 <tr><td><kbd>C</kbd></td><td>Okunan cümleyi kopyala</td></tr>
-<tr><td><kbd>V</kbd></td><td>Panodaki metni yapıştır (eskisinin yerine geçer)</td></tr>
-<tr><td><kbd>E</kbd></td><td>Metni temizle (geri alınabilir)</td></tr>
+<tr><td><kbd>V</kbd></td><td>Panodaki metni yapıştır (mevcut metnin yerine geçer)</td></tr>
+<tr><td><kbd>E</kbd></td><td>Tümünü sil (geri alınabilir)</td></tr>
 <tr><td><kbd>Ctrl+O</kbd></td><td>Dosya aç</td></tr>
-<tr><td><kbd>Esc</kbd></td><td>Ayarlar açıksa kapat; okumayı durdur; okuma ve düzenleme görünümü arasında geç</td></tr>
-<tr><td><kbd>F1</kbd></td><td>Bu yardım penceresi</td></tr>
-<tr><td>Çift tık</td><td>O cümleden okumaya başla</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Açık pencereyi kapat; okumayı durdur; düzenleme ile okuma görünümü arasında geç</td></tr>
+<tr><td><kbd>F1</kbd></td><td>Yardım</td></tr>
+<tr><td>Çift tıklama</td><td>O cümleden okumaya başla</td></tr>
 </table>
-<p>Kısayollar Türkçe Q ve F klavyelerde harfin kendisine göre çalışır. Bluetooth kulaklık ve klavyelerdeki medya tuşları (oynat/duraklat, ileri, geri) da çalışır.</p>
+<p>Kısayollar Türkçe Q ve F klavyelerde harfin kendisine göre çalışır. Bluetooth kulaklık ve klavyelerdeki medya tuşları (oynat/duraklat, ileri, geri) da desteklenir.</p>
 </section>
 
 <section data-title="10. Gizlilik ve veriler">
 <h3>Gizlilik ve veriler</h3>
 <ul>
-<li><b>Metnin saklandığı yer</b>: Yalnızca bu tarayıcının yerel hafızası. Metin herhangi bir sunucuya kaydedilmez, başka cihaza ya da tarayıcıya kendiliğinden taşınmaz.</li>
-<li><b>Dosyalar</b>: Açtığın dosyalar tamamen tarayıcının içinde, cihazında işlenir; hiçbir yere yüklenmez.</li>
-<li><b>Seslendirme</b>: <b>☁ Bulut sesi</b> seçiliyse okunan cümleler, sesi üretmesi için tarayıcı üreticisinin sunucusuna gider. <b>Azure doğal sesleri</b> kipinde cümleler Microsoft Azure'a gider. <b>💻 Cihaz sesi</b> seçiliyse metin cihazdan çıkmaz.</li>
-<li><b>Azure anahtarı</b>: Yalnızca bu cihazda saklanır; yedek dosyasına yazılmaz.</li>
-<li><b>Dış bağlantılar</b>: Sayfa yalnızca şu durumlarda internete bağlanır: ilk PDF'te PDF okuyucusunu (Mozilla PDF.js) indirmek, “İnternetten” grubundan bir yazı tipi seçersen yazı tipini indirmek ve Azure kipinde ses üretmek için.</li>
-<li><b>Yedekleme</b>: <b>Okuma geçmişi › Yedeği indir</b> bütün verilerini tek bir dosyaya kaydeder; başka bir tarayıcıda <b>Yedekten geri yükle</b> ile açarsın.</li>
+<li><b>Metnin saklandığı yer</b>: Yalnızca bu tarayıcının yerel belleği. Metin hiçbir sunucuya kaydedilmez ve başka bir cihaza ya da tarayıcıya kendiliğinden aktarılmaz.</li>
+<li><b>Dosyalar</b>: Açılan dosyalar tamamen tarayıcı içinde, cihazda işlenir; hiçbir yere yüklenmez.</li>
+<li><b>Seslendirme</b>: <b>☁ Bulut sesi</b> seçiliyse okunan cümleler, ses üretimi için tarayıcı üreticisinin sunucusuna gönderilir. <b>Azure doğal sesleri</b> kipinde cümleler Microsoft Azure'a gönderilir. <b>💻 Cihaz sesi</b> seçiliyse metin cihazdan çıkmaz.</li>
+<li><b>Azure anahtarı</b>: Yalnızca bu cihazda saklanır ve yedek dosyasına yazılmaz.</li>
+<li><b>Dış bağlantılar</b>: Sayfa yalnızca şu durumlarda internete bağlanır: ilk PDF açılışında PDF okuyucusunu (Mozilla PDF.js) indirmek, “İnternetten” grubundan bir yazı tipi seçildiğinde yazı tipini indirmek ve Azure kipinde ses üretmek.</li>
+<li><b>Yedekleme</b>: <b>Okuma geçmişi › Yedeği indir</b> tüm verileri tek bir dosyaya kaydeder. Yedek, başka bir tarayıcıda <b>Yedekten geri yükle</b> ile açılabilir.</li>
 </ul>
-<div class="tip">Tarayıcı verilerini temizlersen kayıtlı metin de silinir. Asıl metnini her zaman kendi dosyanda sakla; Seslioku bir okuma aracıdır, arşiv değil.</div>
+<div class="tip">Tarayıcı verileri temizlendiğinde kayıtlı metin de silinir. Asıl metninizi her zaman kendi dosyanızda saklayınız; Seslioku bir okuma aracıdır, arşiv işlevi görmez.</div>
 </section>
 
 <section data-title="11. Sorun giderme">
 <h3>Sorun giderme</h3>
-<h4>Ses listesinde Ahmet, Emel ya da çok dilli sesler yok</h4>
-<p>Bu sesler yalnızca bilgisayardaki <b>Microsoft Edge</b>'de ve internet bağlantısı varken görünür. Chrome, Firefox ve telefon tarayıcılarında yalnızca o tarayıcının ve işletim sisteminin sesleri listelenir. Telefonda aynı sesler için <b>Telefonda kullanım</b> bölümüne bak.</p>
-<h4>Okuma birden duruyor ya da başlamıyor</h4>
-<p>Bulut seslerinde bağlantı kısa süreliğine koparsa okuma durabilir. <kbd>R</kbd> ile cümleyi yeniden başlat ya da başka bir ses seç.</p>
-<h4>Telefonda ekran kilitlenince okuma duruyor</h4>
-<p>“Ekran kilitlenince okumaya devam etmeyi dene” seçeneğinin açık olduğundan emin ol. Yine duruyorsa telefonun tarayıcı için pil tasarrufunu kısıtlıyor olabilir; Ayarlar › Uygulamalar › tarayıcı › Pil › <b>Kısıtlama yok</b>. Kesin çözüm Azure doğal sesleridir.</p>
-<h4>Azure: “anahtar ya da bölge geçersiz”</h4>
-<p>Bölge adını anahtarı aldığın kaynakla aynı yaz (örneğin <code>westeurope</code>, boşluksuz ve küçük harfle) ve anahtarın tamamını kopyaladığından emin ol.</p>
-<h4>PDF'ten gelen metin karışık</h4>
-<p>PDF bir sayfa düzeni biçimidir, metin biçimi değil. Çok sütunlu sayfalar, kenar notları ve dipnotlar metnin arasına karışabilir. Elinde aynı belgenin Word sürümü varsa onu açmak her zaman daha temiz sonuç verir.</p>
-<h4>“Pano izni verilmedi” uyarısı</h4>
-<p><kbd>V</kbd> kısayolu panoyu okumak için tarayıcı izni ister. İzin vermek istemezsen metin alanına tıklayıp <kbd>Ctrl+V</kbd> ile yapıştırman yeterli.</p>
+<h4>Ses listesinde Ahmet, Emel ya da çok dilli sesler bulunmuyor</h4>
+<p>Bu sesler yalnızca bilgisayardaki <b>Microsoft Edge</b>'de ve internet bağlantısı varken görünür. Chrome, Firefox ve telefon tarayıcılarında yalnızca ilgili tarayıcının ve işletim sisteminin sesleri listelenir. Telefonda aynı sesler için <b>Telefonda kullanım</b> bölümüne bakınız.</p>
+<h4>Okuma beklenmedik şekilde duruyor ya da başlamıyor</h4>
+<p>Bulut seslerinde bağlantı kısa süreliğine kesilirse okuma durabilir. <kbd>R</kbd> tuşuyla cümleyi yeniden başlatın ya da başka bir ses seçin.</p>
+<h4>Telefonda ekran kilitlendiğinde okuma duruyor</h4>
+<p>“Ekran kilitlendiğinde okumayı sürdür” seçeneğinin açık olduğunu denetleyin. Sorun sürüyorsa telefonun pil tasarrufu tarayıcıyı kısıtlıyor olabilir: Ayarlar › Uygulamalar › tarayıcı › Pil › <b>Kısıtlama yok</b>. Kesin çözüm Azure doğal sesleridir.</p>
+<h4>Azure: “Anahtar ya da bölge geçersiz”</h4>
+<p>Bölge adının, anahtarın alındığı kaynakla aynı olduğunu (örneğin <code>westeurope</code>, boşluksuz ve küçük harfle) ve anahtarın tamamının kopyalandığını denetleyin.</p>
+<h4>PDF'ten gelen metin düzensiz</h4>
+<p>PDF bir sayfa düzeni biçimidir; çok sütunlu sayfalar, kenar notları ve dipnotlar metnin arasına karışabilir. Belgenin Word sürümü varsa onu açmak daha temiz bir sonuç verir.</p>
+<h4>“Pano erişim izni verilmedi” uyarısı</h4>
+<p><kbd>V</kbd> kısayolu panoyu okumak için tarayıcı izni ister. İzin vermek istemezseniz metin alanına tıklayıp <kbd>Ctrl+V</kbd> ile yapıştırabilirsiniz.</p>
 <h4>Cümle yanlış yerden bölünüyor</h4>
-<p>Bölünmeye yol açan kısaltmayı (noktasıyla birlikte) <b>Kısaltma sözlüğü</b>ne ekle. Sözlükteki noktalı kısaltmalarda cümle bölünmez.</p>
-<p>Bir hata bulursan ya da önerin varsa: <a href="mailto:info@berkaycelik.net">info@berkaycelik.net</a></p>
+<p>Bölünmeye yol açan kısaltmayı noktasıyla birlikte <b>Kısaltma sözlüğü</b>ne ekleyin. Sözlükteki noktalı kısaltmalarda cümle bölünmez.</p>
+<p>Hata bildirimleri ve öneriler için: <a href="mailto:info@berkaycelik.net">info@berkaycelik.net</a></p>
 </section>
 
       </div>
@@ -970,14 +975,7 @@
           <div class="about-ver">Sürüm <span id="aboutVersion">5.0</span> · Tarayıcıda çalışan sesli okuma ve redaksiyon aracı</div>
         </div>
       </div>
-      <p class="about-lead">Seslioku, <b>Berkay Çelik</b> tarafından akademik çalışmalara yardımcı olmak amacıyla tasarlanmış ve geliştirilmiştir. Uzun metinleri cümle cümle seslendirerek yazarın kendi metnini kulakla gözden geçirmesini sağlar.</p>
-      <figure class="about-dua">
-        <img src="icons/kebikec-duasi.webp" width="631" height="414" loading="lazy" alt="Altın çerçeveli, çiçek motifli bir kartuş içinde Arap harfleriyle yazılmış “Yâ Hafîz, yâ Kebîkeç” duası">
-        <figcaption>
-          <span class="dua">Yâ Hafîz, yâ Kebîkeç!</span>
-          Eski kitap kültüründe <b>Kebîkeç</b>, kâğıt kurtlarının ve böceklerin başı sayılan, kitapları onlardan koruyan varlıktır. Müstensihler el yazmalarının ilk ya da son sayfasına bu duayı yazarak kitabı korumaya emanet ederdi. Seslioku da bu geleneğe bir selam: metnini dikkatle dinler, gözden kaçanı yakalar.
-        </figcaption>
-      </figure>
+      <p class="about-lead">Seslioku, akademik çalışmalara destek olmak amacıyla <b>Berkay Çelik</b> tarafından geliştirilmiştir. Uzun metinleri cümle cümle seslendirerek metnin dinlenerek gözden geçirilmesini sağlar.</p>
       <dl class="about-grid">
         <dt>Geliştirici</dt><dd>Berkay Çelik</dd>
         <dt>İletişim</dt><dd><a href="mailto:info@berkaycelik.net">info@berkaycelik.net</a></dd>
@@ -1011,7 +1009,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.</pre>
       </details>
-      <div class="about-foot">© 2026 Berkay Çelik. Bu yazılımı özgürce kullanabilir, değiştirebilir ve paylaşabilirsin; yeter ki telif ve lisans notunu koru.</div>
+      <div class="about-foot">© 2026 Berkay Çelik. Bu yazılım MIT Lisansı ile sunulmaktadır. Telif hakkı bildirimi ve lisans metni korunmak koşuluyla kullanılabilir, değiştirilebilir ve dağıtılabilir.</div>
     </div>
   </div>
 </div>
@@ -1364,7 +1362,7 @@ function tidyText(s) {
 
 // --- Küçük ZIP okuyucu (DOCX, ODT ve EPUB birer ZIP arşividir) ---
 async function inflateRaw(bytes) {
-  if (typeof DecompressionStream === 'undefined') throw new Error('Bu tarayıcı sıkıştırılmış dosyaları açamıyor; güncel bir Edge, Chrome ya da Firefox kullan.');
+  if (typeof DecompressionStream === 'undefined') throw new Error('Bu tarayıcı sıkıştırılmış dosyaları açamıyor. Lütfen güncel bir Edge, Chrome ya da Firefox sürümü kullanınız.');
   const ds = new DecompressionStream('deflate-raw');
   const stream = new Blob([bytes]).stream().pipeThrough(ds);
   return new Uint8Array(await new Response(stream).arrayBuffer());
@@ -1680,7 +1678,7 @@ function loadPdfJs() {
       window.pdfjsLib.GlobalWorkerOptions.workerSrc = PDFJS_BASE + 'pdf.worker.min.js';
       resolve(window.pdfjsLib);
     };
-    s.onerror = () => { pdfjsLoading = null; reject(new Error('PDF okuyucusu yüklenemedi. İnternet bağlantını kontrol et.')); };
+    s.onerror = () => { pdfjsLoading = null; reject(new Error('PDF okuyucusu yüklenemedi. Lütfen internet bağlantınızı denetleyiniz.')); };
     document.head.appendChild(s);
   });
   return pdfjsLoading;
@@ -1756,7 +1754,7 @@ async function readPdf(buf, onProgress) {
   }
   try { doc.destroy(); } catch (_) {}
   const text = tidyText(all.join('\n'));
-  if (!text) throw new Error('Bu PDF\'te seçilebilir metin yok; taranmış bir görüntü olabilir.');
+  if (!text) throw new Error('Bu PDF dosyasında seçilebilir metin bulunmuyor; dosya taranmış bir görüntü olabilir.');
   return text;
 }
 
@@ -1772,7 +1770,7 @@ async function readAnyFile(file, opts) {
     case 'html': case 'htm': case 'xhtml': return htmlToText(decodeText(buf));
     case 'md': case 'markdown': return markdownToText(decodeText(buf));
     case 'srt': case 'vtt': return subtitleToText(decodeText(buf));
-    case 'doc': throw new Error('Eski Word biçimi (.doc) desteklenmiyor. Dosyayı Word\'de açıp .docx olarak kaydet.');
+    case 'doc': throw new Error('Eski Word biçimi (.doc) desteklenmiyor. Lütfen dosyayı Word\'de açıp .docx olarak kaydediniz.');
     case 'pages': case 'xlsx': case 'xls': case 'pptx': case 'ppt': case 'zip':
       throw new Error(`.${ext} dosyaları desteklenmiyor.`);
     default: {
@@ -1813,15 +1811,15 @@ async function readAnyFile(file, opts) {
     set(k, v) { try { localStorage.setItem(k, v); return true; } catch (_) { return false; } }
   };
 
-  const DESKTOP_STATUS = 'Boşluk: oku/duraklat · A: baştan · ←/→: cümle · R: yinele · M: işaretle · C: kopyala · V: yapıştır · E: temizle · Esc: görünüm · F1: yardım';
-  const MOBILE_STATUS = 'Bir cümleye çift dokun: oradan okur · ★ ile işaretle · ■ ile düzenlemeye dön';
-  const APP_VERSION = '5.2';
+  const DESKTOP_STATUS = 'Boşluk: oku/duraklat · A: baştan · ←/→: cümle · R: yinele · M: işaretle · C: kopyala · V: yapıştır · E: tümünü sil · Esc: düzenle/kaydet · F1: yardım';
+  const MOBILE_STATUS = 'Çift dokunma: o cümleden okur · ★ işaretler · ■ düzenlemeye geçer';
+  const APP_VERSION = '5.3';
   const defaultStatus = () => (document.body.classList.contains('mobile-layout') ? MOBILE_STATUS : DESKTOP_STATUS);
 
   // ---------- Temalar ----------
   // Her tema dört temel renkten türetilir: arka plan, yazı, vurgu, okunan kelime.
   const THEMES = [
-    { id: 'seslioku',   name: 'Seslioku (zümrüt ve altın)', bg: '#0d1f1a', text: '#e8e1d3', accent: '#d4a762', word: '#e9c46a', tint: true },
+    { id: 'seslioku',   name: 'Zümrüt ve altın', bg: '#0d1f1a', text: '#e8e1d3', accent: '#d4a762', word: '#e9c46a', tint: true },
     { id: 'navyGold',  name: 'Lacivert ve altın', bg: '#0b1d33', text: '#e9e4d8', accent: '#d4ac66', word: '#f0c96e', tint: true },
     { id: 'ebony',     name: 'Abanoz',         bg: '#151210', text: '#ece3d2', accent: '#c9a063', word: '#e8b65a', tint: true },
     { id: 'bordoGold', name: 'Bordo ve altın', bg: '#26101a', text: '#f1e4e2', accent: '#d9a85f', word: '#f2c46d', tint: true },
@@ -1844,7 +1842,7 @@ async function readAnyFile(file, opts) {
     { id: 'coffee',    name: 'Kahve',          bg: '#2b211b', text: '#eadccf', accent: '#d4a373', word: '#e9c46a' },
     { id: 'bordeaux',  name: 'Bordo',          bg: '#2a1a1f', text: '#f0e3e6', accent: '#f48fb1', word: '#ffcc80' },
     { id: 'solarDark', name: 'Güneş (koyu)',   bg: '#002b36', text: '#a7b6b8', accent: '#3b9ede', word: '#d4a017' },
-    { id: 'hcDark',    name: 'Yüksek karşıtlık (koyu)', bg: '#000000', text: '#ffffff', accent: '#ffff00', word: '#00ffff', hc: true },
+    { id: 'hcDark',    name: 'Yüksek karşıtlık', bg: '#000000', text: '#ffffff', accent: '#ffff00', word: '#00ffff', hc: true },
     { id: 'parchment', name: 'Parşömen',       bg: '#efe7d6', text: '#2b2a24', accent: '#8a6a2c', word: '#e6be62', tint: true },
     { id: 'ivory',     name: 'Fildişi',        bg: '#faf6ee', text: '#2c2a26', accent: '#a07a3a', word: '#f1cd6d', tint: true },
     { id: 'illum',     name: 'Tezhip',         bg: '#f6efe0', text: '#33281f', accent: '#9c2f2f', word: '#e8b04b', tint: true },
@@ -1861,7 +1859,7 @@ async function readAnyFile(file, opts) {
     { id: 'sky',       name: 'Gökyüzü',        bg: '#eef5fb', text: '#1e2b38', accent: '#1d4ed8', word: '#fbbf24' },
     { id: 'lavender',  name: 'Lavanta',        bg: '#f3f0fa', text: '#2e2a3d', accent: '#6d28d9', word: '#f59e0b' },
     { id: 'rose',      name: 'Gül kurusu',     bg: '#f8eeee', text: '#3d2a2e', accent: '#be185d', word: '#f59e0b' },
-    { id: 'hcLight',   name: 'Yüksek karşıtlık (açık)', bg: '#ffffff', text: '#000000', accent: '#0000cc', word: '#ffff00', hc: true }
+    { id: 'hcLight',   name: 'Yüksek karşıtlık', bg: '#ffffff', text: '#000000', accent: '#0000cc', word: '#ffff00', hc: true }
   ];
   const themeById = id => THEMES.find(t => t.id === id);
   const VAR_MAP = { primaryText:'--primary-text', accentHi:'--accent-hi', accentLo:'--accent-lo', bg:'--bg', text:'--text', panel:'--panel', line:'--line', muted:'--muted', btnBg:'--btn-bg', btnBorder:'--btn-border', btnHover:'--btn-hover', primaryBg:'--primary-bg', primaryBorder:'--primary-border', accent:'--accent', underline:'--underline', sentBg:'--sent-bg', wordBg:'--word-bg', wordText:'--word-text', markBg:'--mark-bg', long:'--long' };
@@ -1922,7 +1920,7 @@ async function readAnyFile(file, opts) {
     fontFamily.textContent = '';
     for (const [group, list] of Object.entries(SYSTEM_FONTS)) {
       const og = document.createElement('optgroup');
-      og.label = `Bilgisayarındaki — ${group}`;
+      og.label = `Bu bilgisayarda — ${group}`;
       for (const f of list) {
         if (!fontInstalled(f)) continue;
         const o = document.createElement('option');
@@ -2063,9 +2061,9 @@ async function readAnyFile(file, opts) {
       body: ssml
     }).then(async r => {
       if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'Azure anahtarı ya da bölgesi geçersiz.'
-        : r.status === 429 ? 'Azure kotası ya da hız sınırı aşıldı; biraz bekleyip yeniden dene.' : `Azure hatası (${r.status}).`);
+        : r.status === 429 ? 'Azure kotası ya da hız sınırı aşıldı. Lütfen bir süre sonra yeniden deneyiniz.' : `Azure hatası (${r.status}).`);
       return URL.createObjectURL(await r.blob());
-    }, () => { throw new Error('Azure\'a bağlanılamadı. İnternet bağlantını ve bölge adını kontrol et.'); });
+    }, () => { throw new Error('Azure\'a bağlanılamadı. Lütfen internet bağlantınızı ve bölge adını denetleyiniz.'); });
     p.catch(() => azCache.delete(key));
     azCache.set(key, p);
     if (azCache.size > 60) {
@@ -2244,7 +2242,7 @@ async function readAnyFile(file, opts) {
     u.onend = next;
     u.onerror = (e) => {
       if (e.error === 'canceled' || e.error === 'interrupted') return;
-      fail('Sesli okuma başlatılamadı; başka bir ses seçmeyi dene.');
+      fail('Sesli okuma başlatılamadı. Lütfen başka bir ses seçiniz.');
     };
     engine.utterance = u;   // Chrome: referansı tutulmayan utterance çöp toplayıcıya gidip onend'i hiç tetiklemeyebilir
     synth.speak(u);
@@ -2282,7 +2280,7 @@ async function readAnyFile(file, opts) {
       if (engine.paused) return;
       azAudio.play().catch(e => {
         if (t !== engine.token) return;
-        fail(e && e.name === 'NotAllowedError' ? 'Tarayıcı sesi başlatmaya izin vermedi; “Oku”ya yeniden bas.' : 'Azure sesi çalınamadı.');
+        fail(e && e.name === 'NotAllowedError' ? 'Tarayıcı sesin başlatılmasına izin vermedi. Lütfen “Oku” düğmesine yeniden basınız.' : 'Azure sesi çalınamadı.');
       });
     }, e => fail(e && e.message ? e.message : 'Azure sesi alınamadı.'));
   }
@@ -2309,7 +2307,7 @@ async function readAnyFile(file, opts) {
     if (!sentences.length) {
       const e = document.createElement('span');
       e.className = 'empty-hint';
-      e.textContent = 'Okunacak metin yok. V ile panodaki metni yapıştırabilir, bir dosyayı buraya sürükleyip bırakabilir ya da Esc ile düzenleme görünümüne dönüp yazabilirsin.';
+      e.textContent = 'Okunacak metin bulunmuyor. Panodaki metin V tuşuyla yapıştırılabilir, dosyalar buraya sürüklenip bırakılabilir ya da “Metni değiştir” düğmesiyle metin yazılabilir.';
       readerView.appendChild(e);
       return;
     }
@@ -2396,7 +2394,7 @@ async function readAnyFile(file, opts) {
 
   function updateInfo() {
     const n = sentences.length, s = sentences[currentIndex];
-    currentSentenceEl.textContent = s ? s.text : 'Metin eklediğinde cümle burada görünür.';
+    currentSentenceEl.textContent = s ? s.text : 'Eklenen metin burada görüntülenir.';
     let total = 0, remain = 0;
     sentences.forEach((x, i) => { total += x.words; if (i >= currentIndex) remain += x.words; });
     const mins = remain / (150 * (Number(settings.rate) || 1));
@@ -2441,7 +2439,7 @@ async function readAnyFile(file, opts) {
   function readSentence(i, from = 0) {
     clearGap();
     pausedGapNext = -1;
-    if (!sentences.length) { setStatus('Önce okunacak bir metin yapıştır (V) ya da bir dosya sürükleyip bırak.', 4000); return; }
+    if (!sentences.length) { setStatus('Okunacak metin bulunmuyor. Lütfen bir metin yapıştırınız (V) ya da bir dosya açınız.', 4000); return; }
     enterReading();
     setCurrent(i, true);
     finished = false;
@@ -2464,7 +2462,7 @@ async function readAnyFile(file, opts) {
       gapNext = idx + 1;
       gapTimer = setTimeout(() => { gapTimer = null; const n = gapNext; gapNext = -1; readSentence(n); }, d);
     } else {
-      if (readAll) { finished = true; setStatus('Metnin sonuna gelindi. “Oku” baştan başlatır.', 5000); }
+      if (readAll) { finished = true; setStatus('Metnin sonuna gelindi. “Oku” düğmesi okumayı baştan başlatır.', 5000); }
       readAll = false;
       releaseWakeLock();
       keepAliveStop();
@@ -2534,7 +2532,7 @@ async function readAnyFile(file, opts) {
       if (sel && !sel.isCollapsed) t = sel.toString();
     }
     t = t.trim();
-    if (!t) { setStatus('Önce okunacak bölümü seç, ardından “Seçili metni oku”ya bas.', 5000); return; }
+    if (!t) { setStatus('Lütfen önce okunacak bölümü seçiniz, ardından “Seçili metni oku” düğmesine basınız.', 5000); return; }
     stopAll(false);
     acquireWakeLock();
     keepAliveStart();
@@ -2585,7 +2583,7 @@ async function readAnyFile(file, opts) {
   }
   function undoReplace() {
     const u = parse(LS.get('mo4Undo', 'null'), null);
-    if (!u) { setStatus('Geri alınacak bir şey yok.', 2500); return; }
+    if (!u) { setStatus('Geri alınacak bir işlem bulunmuyor.', 2500); return; }
     if (editor.value) LS.set('mo4Undo', JSON.stringify({ text: editor.value, index: currentIndex, doc: LS.get('mo4DocName', '') }));
     else LS.set('mo4Undo', 'null');
     stopAll(false);
@@ -2595,13 +2593,13 @@ async function readAnyFile(file, opts) {
     setDocName(u.doc || '');
     renderMarks();
     enterReading(); setCurrent(currentIndex, true);
-    setStatus('Önceki metin geri getirildi.', 6000, !!editor.value && u.text !== editor.value);
+    setStatus('Önceki metin geri yüklendi.', 6000, !!editor.value && u.text !== editor.value);
   }
   undoBtn.addEventListener('click', undoReplace);
 
   function clearText() {
     if (!editor.value) { setStatus('Metin alanı zaten boş.', 2000); return; }
-    replaceText('', { message: 'Metin temizlendi.', read: false });
+    replaceText('', { message: 'Metin silindi.', read: false });
     editor.focus();
   }
 
@@ -2611,11 +2609,11 @@ async function readAnyFile(file, opts) {
       if (!navigator.clipboard || !navigator.clipboard.readText) throw new Error('no-api');
       t = await navigator.clipboard.readText();
     } catch (_) {
-      setStatus('Tarayıcı panoya erişim izni vermedi. Metin alanına tıklayıp Ctrl+V ile yapıştırabilirsin.', 7000);
+      setStatus('Pano erişim izni verilmedi. Metin alanına tıklayıp Ctrl+V ile yapıştırabilirsiniz.', 7000);
       return;
     }
     t = tidyText(t);
-    if (!t) { setStatus('Panoda yapıştırılacak metin yok.', 3000); return; }
+    if (!t) { setStatus('Panoda yapıştırılacak metin bulunmuyor.', 3000); return; }
     replaceText(t, { message: `Panodaki metin yüklendi: ${countWords(t).toLocaleString('tr-TR')} kelime.` });
   }
 
@@ -2705,7 +2703,7 @@ async function readAnyFile(file, opts) {
       li.textContent = t;
       if (i < 0) {
         li.classList.add('missing');
-        li.title = 'Bu cümle metinde artık yok (büyük olasılıkla düzelttin).';
+        li.title = 'Bu cümle metinde artık bulunmuyor (büyük olasılıkla düzeltildi).';
       } else {
         li.title = 'Cümleye git';
         li.addEventListener('click', () => { if (isActive()) stopAll(false); enterReading(); setCurrent(i, true); });
@@ -2751,14 +2749,14 @@ async function readAnyFile(file, opts) {
     updateVoiceInfo();
     const hasEdge = sorted.some(v => /online \(natural\)/i.test(v.name));
     voiceNote.innerHTML = hasEdge
-      ? 'Çok dilli sesler Türkçeyi de okur; metindeki İngilizce bölümleri aynı sesle, doğru telaffuzla seslendirir.'
-      : '💡 En doğal Türkçe sesler (Ahmet, Emel) ve çok dilli sesler (Brian, Andrew, Florian, Emma, Ava) için bu sayfayı <b>Microsoft Edge</b> ile aç.';
+      ? 'Çok dilli sesler Türkçe metni de okur; metindeki İngilizce bölümleri aynı sesle ve doğru telaffuzla seslendirir.'
+      : '💡 En doğal Türkçe sesler (Ahmet, Emel) ve çok dilli sesler (Brian, Andrew, Florian, Emma, Ava) için bu sayfayı <b>Microsoft Edge</b> ile açınız.';
   }
   function updateVoiceInfo() {
     const v = voices.find(x => x.voiceURI === voiceSelect.value);
     if (!v) { voiceBadge.textContent = ''; voiceBadge.className = 'badge'; return; }
     if (v.localService) {
-      voiceBadge.textContent = '💻 Cihaz sesi: metin bilgisayardan çıkmaz';
+      voiceBadge.textContent = '💻 Cihaz sesi: metin cihazdan çıkmaz';
       voiceBadge.className = 'badge';
     } else {
       voiceBadge.textContent = '☁ Bulut sesi: okunan cümleler seslendirme için sunucuya gider';
@@ -2808,8 +2806,8 @@ async function readAnyFile(file, opts) {
     $('wordSpacingValue').textContent = Number(settings.ws) ? fmt(settings.ws, 2) + ' em' : '0';
     const isWeb = WEB_FONTS.some(f => fontStack(f[0], f[2]) === settings.font);
     $('fontNote').textContent = isWeb
-      ? '☁ Bu yazı tipi Google Fonts\'tan yüklenir (metnin gönderilmez). İnternet yoksa yedek yazı tipi kullanılır.'
-      : 'Bilgisayarında kurulu yazı tipleri listelenir; ☁ işaretliler internetten yüklenir.';
+      ? '☁ Bu yazı tipi Google Fonts\'tan yüklenir; metin gönderilmez. İnternet bağlantısı yoksa yedek yazı tipi kullanılır.'
+      : 'Bilgisayarda kurulu yazı tipleri listelenir; ☁ işaretli olanlar internetten yüklenir.';
     renderSwatches();
     fitUI();
   }
@@ -2817,9 +2815,9 @@ async function readAnyFile(file, opts) {
     const box = $('themeSwatches');
     box.textContent = '';
     const k = themeById('seslioku'), p = themeById('parchment');
-    const extra = [{ id: 'auto', name: 'Sisteme uy (açık/koyu)', bg: k.bg, text: p.bg, accent: k.accent, word: p.accent }];
+    const extra = [{ id: 'auto', name: 'Sisteme uygun', bg: k.bg, text: p.bg, accent: k.accent, word: p.accent }];
     if (settings.custom) extra.push({ id: 'custom', name: 'Özel', ...settings.custom });
-    const groups = [['Koyu temalar', THEMES.filter(t => !isLightColor(t.bg))], ['Açık temalar', THEMES.filter(t => isLightColor(t.bg))], ['Diğer', extra]];
+    const groups = [['Koyu temalar', THEMES.filter(t => !isLightColor(t.bg))], ['Açık temalar ve diğerleri', [...THEMES.filter(t => isLightColor(t.bg)), ...extra]]];
     for (const [title, list] of groups) {
       const g = document.createElement('div'); g.className = 'swatch-group';
       const h = document.createElement('div'); h.className = 'sub'; h.textContent = title;
@@ -3012,7 +3010,7 @@ async function readAnyFile(file, opts) {
   }
   layoutSelect.addEventListener('change', () => {
     settings.layout = layoutSelect.value; saveSettings(); applyLayout();
-    setStatus(settings.layout === 'mobile' ? 'Mobil düzen açık. Okuma düğmeleri artık en altta.' : settings.layout === 'desktop' ? 'Masaüstü düzeni açık.' : 'Düzen ekran boyutuna göre seçilecek.', 3000);
+    setStatus(settings.layout === 'mobile' ? 'Mobil düzen etkin; okuma düğmeleri ekranın altında.' : settings.layout === 'desktop' ? 'Masaüstü düzeni etkin.' : 'Düzen ekran boyutuna göre otomatik olarak seçilecek.', 3000);
   });
   optIcons.addEventListener('change', () => { settings.iconsOnly = optIcons.checked; saveSettings(); applyLayout(); });
 
@@ -3196,7 +3194,7 @@ async function readAnyFile(file, opts) {
     setStatus(`Sözlük kaydedildi: ${dictRules.length} kural.`, 3000);
   });
   $('dictResetBtn').addEventListener('click', async () => {
-    if (!(await askConfirm('Sözlük varsayılan hâline döndürülsün mü? Eklediğin satırlar silinir.', 'Varsayılana dön'))) return;
+    if (!(await askConfirm('Sözlük varsayılan hâline döndürülsün mü? Eklenen satırlar silinecektir.', 'Varsayılana dön'))) return;
     dictText.value = DEFAULT_DICT;
     applyDict(DEFAULT_DICT);
     setStatus('Varsayılan sözlük yüklendi.', 3000);
@@ -3204,7 +3202,7 @@ async function readAnyFile(file, opts) {
 
   $('marksCopyBtn').addEventListener('click', async () => {
     const list = markedEntries();
-    if (!list.length) { setStatus('Kopyalanacak işaretli cümle yok.', 2500); return; }
+    if (!list.length) { setStatus('Kopyalanacak işaretli cümle bulunmuyor.', 2500); return; }
     const txt = list.map((x, n) => `${n + 1}. ${x.t}${x.i < 0 ? '  [metinde artık yok]' : ''}`).join('\n');
     setStatus((await copyText(txt)) ? `${list.length} işaretli cümle panoya kopyalandı.` : 'Kopyalanamadı.', 3000);
   });
@@ -3234,7 +3232,7 @@ async function readAnyFile(file, opts) {
   $('azTestBtn').addEventListener('click', async () => {
     azKeyValue = azKeyEl.value.trim(); LS.set('kbAzKey', azKeyValue);
     settings.azRegion = azRegion.value.trim().toLowerCase(); saveSettings();
-    if (!azKeyValue || !settings.azRegion) { azStatus.textContent = 'Önce bölgeyi ve anahtarı gir.'; return; }
+    if (!azKeyValue || !settings.azRegion) { azStatus.textContent = 'Lütfen önce bölgeyi ve anahtarı giriniz.'; return; }
     azStatus.textContent = 'Sınanıyor…';
     unlockAudio();
     const was = settings.engine; settings.engine = 'azure';
@@ -3334,7 +3332,7 @@ async function readAnyFile(file, opts) {
     }
   }
   $('historyClearBtn').addEventListener('click', async () => {
-    if (!loadHistory().length || !(await askConfirm('Okuma geçmişi silinsin mi? Açık metin yerinde kalır.', 'Geçmişi sil'))) return;
+    if (!loadHistory().length || !(await askConfirm('Okuma geçmişi silinsin mi? Açık olan metin korunacaktır.', 'Geçmişi sil'))) return;
     LS.set(HIST_KEY, '[]'); renderHistory();
   });
 
@@ -3361,7 +3359,7 @@ async function readAnyFile(file, opts) {
     let d;
     try { d = JSON.parse(await f.text()); } catch (_) { d = null; }
     if (!d || d.app !== 'seslioku') { setStatus('Bu dosya bir Seslioku yedeği değil.', 5000); return; }
-    if (!(await askConfirm('Yedek geri yüklensin mi? Bu tarayıcıdaki ayarlar, sözlük, işaretler, geçmiş ve açık metin yedektekilerle değiştirilir.', 'Geri yükle'))) return;
+    if (!(await askConfirm('Yedek geri yüklensin mi? Bu tarayıcıdaki ayarlar, sözlük, işaretler, geçmiş ve açık metin yedekteki verilerle değiştirilecektir.', 'Geri yükle'))) return;
     rememberUndo();
     if (d.settings) LS.set('mo4Settings', JSON.stringify(Object.assign({}, d.settings, { v5: true })));
     if (typeof d.dict === 'string') LS.set('mo3Dict', d.dict);
@@ -3405,7 +3403,7 @@ async function readAnyFile(file, opts) {
     if ('onvoiceschanged' in synth) synth.addEventListener('voiceschanged', loadVoices);
     setTimeout(loadVoices, 800);
   }
-  setStatus(segmenter ? defaultStatus() : 'Bu tarayıcıda gelişmiş cümle bölme yok; basit bölme kullanılıyor.', segmenter ? 0 : 6000);
+  setStatus(segmenter ? defaultStatus() : 'Bu tarayıcı gelişmiş cümle bölmeyi desteklemiyor; basit bölme kullanılıyor.', segmenter ? 0 : 6000);
   updateControls();
   fitUI();
 
