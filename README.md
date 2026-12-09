@@ -77,7 +77,7 @@ Tarayıcı verilerini temizlersen kayıtlı metin de silinir. Asıl metnini her 
 
 ## Geliştirici
 
-Berkay Çelik · berkcel@gmail.com
+Berkay Çelik · info@berkaycelik.net
 
 ## Lisans
 

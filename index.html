@@ -155,7 +155,13 @@
     background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 6%, transparent));
     border-color:color-mix(in srgb, var(--accent) 35%, transparent); font-weight:600;
   }
-  .side-foot { margin-top:auto; padding:calc(18px * var(--ui)) calc(10px * var(--ui)) calc(6px * var(--ui)); text-align:center; color:var(--muted); }
+  .side-foot { margin-top:auto; display:flex; flex-direction:column; align-items:stretch; gap:calc(10px * var(--ui)); padding-top:calc(10px * var(--ui)); border-top:1px solid var(--line); }
+  .ig-damga { display:inline-flex; align-items:center; justify-content:center; gap:7px; padding:calc(9px * var(--ui)) 14px; border-radius:10px;
+    background:var(--primary-bg); color:var(--primary-text); border:1px solid var(--primary-border); text-decoration:none; font-weight:600; font-size:calc(13px * var(--ui));
+    box-shadow:0 6px 16px color-mix(in srgb, var(--accent) 30%, transparent); transition:background .15s; }
+  .ig-damga:hover { background:color-mix(in srgb, var(--accent) 88%, #fff); }
+  .drawer-foot .ig-damga { flex:1 1 100%; }
+  .drawer-foot { flex-wrap:wrap; }
   .side-foot .orn { display:flex; align-items:center; gap:10px; color:var(--accent); opacity:.7; margin-bottom:10px; }
   .side-foot .orn::before, .side-foot .orn::after { content:""; flex:1; height:1px; background:currentColor; opacity:.6; }
   .side-foot .orn i { width:8px; height:8px; background:currentColor; transform:rotate(45deg); display:block; }
@@ -201,6 +207,13 @@
   .editor:focus, .reader-view:focus-visible { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
   body.justify .editor, body.justify .reader-view { hyphens:auto; }
   .editor { resize:none; display:block; }
+  .text-wrap { position:relative; flex:1 1 0; min-height:0; display:flex; flex-direction:column; }
+  .editor, .reader-view { padding-bottom:calc(64px * var(--ui)); }
+  .text-actions { position:absolute; right:calc(12px * var(--ui)); bottom:calc(12px * var(--ui)); display:flex; gap:calc(8px * var(--ui)); z-index:2; }
+  .text-actions button { width:calc(150px * var(--ui)); justify-content:center; white-space:nowrap;
+    background:color-mix(in srgb, var(--panel) 92%, transparent); backdrop-filter:blur(6px); }
+  body.mobile-layout .text-actions button { width:auto; min-width:44px; min-height:40px; padding:0 12px; font-size:13px; }
+  body.mobile-layout .editor, body.mobile-layout .reader-view { padding-bottom:60px; }
   .editor::placeholder { color:var(--muted); opacity:.85; }
   .reader-view { display:none; cursor:default; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
   body.reading-mode #editor { display:none; }
@@ -366,6 +379,9 @@
   body.compact .tagline, body.compact .brand-sep { display:none; }
   .backdrop { display:none; }
   body:not(.compact) .tabs { display:none; }
+  body:not(.compact).drawer-settings .tabs { display:flex; }
+  body:not(.compact) .tabs button:not([data-view="voice"]):not([data-view="look"]) { display:none; }
+  body:not(.compact) .actions .compact-only { display:none; }
   body:not(.compact) .drawer-head { justify-content:flex-end; border-bottom:0; padding-bottom:0; }
 
   /* ---------- Mobil düzen ---------- */
@@ -382,6 +398,7 @@
   body.mobile-layout #currentSentence { max-height:4.6em; font-size:14.5px; padding:6px 10px; }
   body.mobile-layout #copySentenceBtn { width:44px; min-width:44px; padding:0; }
   body.mobile-layout #copySentenceBtn .lbl { display:none; }
+  body.mobile-layout .text-wrap { order:2; }
   body.mobile-layout .editor, body.mobile-layout .reader-view { order:2; padding-block:12px; padding-inline:14px; border-radius:12px; }
   body.mobile-layout .infobar { order:3; }
   body.mobile-layout .status { display:none; }
@@ -466,11 +483,9 @@
     </div>
     <div class="actions">
       <button id="openBtn" type="button" class="primary" title="Dosya aç (Ctrl+O). Dosyayı sayfaya sürükleyip bırakabilirsin."><svg class="ic"><use href="#i-folder"/></svg><span class="lbl">Dosya aç</span></button>
-      <button id="viewBtn" type="button" title="Okuma görünümü ile düzenleme arasında geç (Esc)"><svg class="ic"><use href="#i-eye"/></svg><span class="lbl">Okuma görünümü</span></button>
-      <button id="clearBtn" type="button" class="desk-only" title="Metni temizle (E). Geri alınabilir."><svg class="ic"><use href="#i-trash"/></svg><span class="lbl">Temizle</span></button>
       <button id="helpBtn" type="button" class="desk-only" title="Yardım (F1)"><svg class="ic"><use href="#i-help"/></svg><span class="lbl">Yardım</span></button>
       <button id="aboutBtn" type="button" class="desk-only" title="Hakkında"><svg class="ic"><use href="#i-info"/></svg><span class="lbl">Hakkında</span></button>
-      <button id="menuBtn" type="button" title="Ayarlar ve listeler" aria-controls="drawer" aria-expanded="false"><svg class="ic"><use href="#i-sliders"/></svg><span class="lbl">Ayarlar</span></button>
+      <button id="menuBtn" type="button" class="compact-only" title="Ayarlar ve listeler" aria-controls="drawer" aria-expanded="false"><svg class="ic"><use href="#i-sliders"/></svg><span class="lbl">Ayarlar</span></button>
     </div>
   </header>
 
@@ -479,8 +494,10 @@
     <button type="button" class="nav-item" data-view="marks"><svg class="ic"><use href="#i-bookmark"/></svg>İşaretli cümleler<span class="count marks-count">0</span></button>
     <button type="button" class="nav-item" data-view="history"><svg class="ic"><use href="#i-clock"/></svg>Okuma geçmişi</button>
     <button type="button" class="nav-item" data-view="dict"><svg class="ic"><use href="#i-dict"/></svg>Kısaltma sözlüğü</button>
-    <button type="button" class="nav-item" data-view="voice"><svg class="ic"><use href="#i-volume"/></svg>Ses ve okuma</button>
-    <button type="button" class="nav-item" data-view="look"><svg class="ic"><use href="#i-palette"/></svg>Görünüm</button>
+    <div class="side-foot">
+      <button type="button" class="nav-item" data-view="settings"><svg class="ic"><use href="#i-sliders"/></svg>Ayarlar</button>
+      <a class="ig-damga" href="https://www.instagram.com/berkay.celik52/" target="_blank" rel="noopener" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@berkay.celik52</a>
+    </div>
   </nav>
 
   <main class="main" id="main">
@@ -506,8 +523,14 @@
       <button id="copySentenceBtn" type="button" title="Bu cümleyi kopyala (C)" aria-label="Cümleyi kopyala"><svg class="ic"><use href="#i-copy"/></svg><span class="lbl">Kopyala</span></button>
     </div>
 
+    <div class="text-wrap">
     <textarea id="editor" class="editor" spellcheck="false" aria-label="Yazılabilir metin alanı" placeholder="Metnini buraya yaz ya da yapıştır… Dosyayı da bu alana sürükleyip bırakabilirsin (PDF, Word, EPUB, ODT, RTF, TXT, HTML, Markdown)."></textarea>
     <div id="readerView" class="reader-view" aria-label="Okuma görünümü"></div>
+    <div class="text-actions">
+      <button id="viewBtn" type="button" title="Metni değiştir / kaydet (Esc)"><svg class="ic"><use href="#i-pen"/></svg><span class="lbl">Metni değiştir</span></button>
+      <button id="clearBtn" type="button" title="Tüm metni sil (E). Geri alınabilir."><svg class="ic"><use href="#i-trash"/></svg><span class="lbl">Tümünü sil</span></button>
+    </div>
+    </div>
 
     <div class="infobar">
       <div class="stats"><span id="position">Cümle: 0 / 0</span><span id="docName" class="doc"></span></div>
@@ -677,9 +700,9 @@
 
     </div>
     <div class="drawer-foot">
-      <button type="button" id="clearBtnM"><svg class="ic"><use href="#i-trash"/></svg>Temizle</button>
       <button type="button" id="helpBtnM"><svg class="ic"><use href="#i-help"/></svg>Yardım</button>
       <button type="button" id="aboutBtnM"><svg class="ic"><use href="#i-info"/></svg>Hakkında</button>
+      <a class="ig-damga" href="https://www.instagram.com/berkay.celik52/" target="_blank" rel="noopener" title="Instagram"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>@berkay.celik52</a>
     </div>
   </section>
 </div>
@@ -916,7 +939,7 @@
 <p><kbd>V</kbd> kısayolu panoyu okumak için tarayıcı izni ister. İzin vermek istemezsen metin alanına tıklayıp <kbd>Ctrl+V</kbd> ile yapıştırman yeterli.</p>
 <h4>Cümle yanlış yerden bölünüyor</h4>
 <p>Bölünmeye yol açan kısaltmayı (noktasıyla birlikte) <b>Kısaltma sözlüğü</b>ne ekle. Sözlükteki noktalı kısaltmalarda cümle bölünmez.</p>
-<p>Bir hata bulursan ya da önerin varsa: <a href="mailto:berkcel@gmail.com">berkcel@gmail.com</a></p>
+<p>Bir hata bulursan ya da önerin varsa: <a href="mailto:info@berkaycelik.net">info@berkaycelik.net</a></p>
 </section>
 
       </div>
@@ -946,7 +969,7 @@
       </figure>
       <dl class="about-grid">
         <dt>Geliştirici</dt><dd>Berkay Çelik</dd>
-        <dt>İletişim</dt><dd><a href="mailto:berkcel@gmail.com">berkcel@gmail.com</a></dd>
+        <dt>İletişim</dt><dd><a href="mailto:info@berkaycelik.net">info@berkaycelik.net</a></dd>
         <dt>Adres</dt><dd><a href="https://seslioku.berkaycelik.net/" target="_blank" rel="noopener">seslioku.berkaycelik.net</a></dd>
         <dt>Kaynak kodu</dt><dd><a href="https://github.com/berquai/metin-okuyucu" target="_blank" rel="noopener">github.com/berquai/metin-okuyucu</a></dd>
         <dt>Lisans</dt><dd>MIT Lisansı</dd>
@@ -1781,7 +1804,7 @@ async function readAnyFile(file, opts) {
 
   const DESKTOP_STATUS = 'Boşluk: oku/duraklat · A: baştan · ←/→: cümle · R: yinele · M: işaretle · C: kopyala · V: yapıştır · E: temizle · Esc: görünüm · F1: yardım';
   const MOBILE_STATUS = 'Bir cümleye çift dokun: oradan okur · ★ ile işaretle · ■ ile düzenlemeye dön';
-  const APP_VERSION = '5.0';
+  const APP_VERSION = '5.1';
   const defaultStatus = () => (document.body.classList.contains('mobile-layout') ? MOBILE_STATUS : DESKTOP_STATUS);
 
   // ---------- Temalar ----------
@@ -2355,8 +2378,8 @@ async function readAnyFile(file, opts) {
     toggleBtn.querySelector('use').setAttribute('href', ic);
     toggleBtn.querySelector('.lbl').textContent = lbl;
     toggleBtn.setAttribute('aria-label', lbl);
-    viewBtn.querySelector('use').setAttribute('href', isReading() ? '#i-pen' : '#i-eye');
-    viewBtn.querySelector('.lbl').textContent = isReading() ? 'Düzenle' : 'Okuma görünümü';
+    viewBtn.querySelector('use').setAttribute('href', isReading() ? '#i-pen' : '#i-check');
+    viewBtn.querySelector('.lbl').textContent = isReading() ? 'Metni değiştir' : 'Kaydet';
     mediaState();
   }
 
@@ -2842,12 +2865,16 @@ async function readAnyFile(file, opts) {
 
   // ---------- Ayar çekmecesi ----------
   const drawer = $('drawer');
-  let drawerView = '';
+  let drawerView = '', lastSettings = 'voice';
+  const SETTINGS = ['voice', 'look'];
   function openDrawer(view) {
-    drawerView = view || drawerView || 'voice';
+    if (view === 'settings') view = lastSettings;
+    drawerView = view || drawerView || lastSettings;
+    if (SETTINGS.includes(drawerView)) lastSettings = drawerView;
+    document.body.classList.toggle('drawer-settings', SETTINGS.includes(drawerView));
     document.querySelectorAll('.view').forEach(v => v.classList.toggle('sel', v.dataset.view === drawerView));
     document.querySelectorAll('#drawerTabs button').forEach(b => b.classList.toggle('sel', b.dataset.view === drawerView));
-    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('sel', b.dataset.view === drawerView));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('sel', b.dataset.view === drawerView || (b.dataset.view === 'settings' && SETTINGS.includes(drawerView))));
     document.body.classList.add('drawer-open');
     $('menuBtn').setAttribute('aria-expanded', 'true');
     const tab = document.querySelector(`#drawerTabs button[data-view="${drawerView}"]`);
@@ -2863,7 +2890,8 @@ async function readAnyFile(file, opts) {
   }
   const drawerOpen = () => document.body.classList.contains('drawer-open');
   document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => {
-    if (!b.dataset.view || (drawerOpen() && drawerView === b.dataset.view)) closeDrawer(); else openDrawer(b.dataset.view);
+    const same = drawerOpen() && (drawerView === b.dataset.view || (b.dataset.view === 'settings' && SETTINGS.includes(drawerView)));
+    if (!b.dataset.view || same) closeDrawer(); else openDrawer(b.dataset.view);
   }));
   document.querySelectorAll('#drawerTabs button').forEach(b => b.addEventListener('click', () => openDrawer(b.dataset.view)));
   $('menuBtn').addEventListener('click', () => (drawerOpen() ? closeDrawer() : openDrawer()));
@@ -3034,7 +3062,6 @@ async function readAnyFile(file, opts) {
   viewBtn.addEventListener('click', toggleView);
   copyBtn.addEventListener('click', copyCurrent);
   $('clearBtn').addEventListener('click', clearText);
-  $('clearBtnM').addEventListener('click', () => { closeDrawer(); clearText(); });
   $('helpBtnM').addEventListener('click', () => openDialog(helpModal));
   $('aboutBtnM').addEventListener('click', () => openDialog(aboutModal));
 
