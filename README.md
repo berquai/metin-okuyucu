@@ -1,8 +1,10 @@
-# Metin Okuyucu
+# Seslioku
+
+![Seslioku](og-image.png)
 
 Uzun akademik metinleri cümle cümle sesli okuyan, tarayıcıda çalışan bir okuma ve redaksiyon aracı. Tez yazımı sırasında metni kulakla gözden geçirmek için geliştirildi.
 
-**Kullanmak için:** [berquai.github.io/metin-okuyucu](https://berquai.github.io/metin-okuyucu/)
+**Kullanmak için:** [seslioku.berkaycelik.net](https://seslioku.berkaycelik.net/)
 
 Kurulum gerekmez. Sayfayı aç, metnini yapıştır ya da bir dosyayı sayfaya sürükleyip bırak, sonra **▶ Oku** düğmesine bas.
 
@@ -17,7 +19,11 @@ Kurulum gerekmez. Sayfayı aç, metnini yapıştır ya da bir dosyayı sayfaya s
 - **İşaretleme:** Dinlerken sorunlu cümleleri işaretle, sonra hepsini liste olarak kopyala.
 - **Uzun cümle uyarısı:** Belirlediğin kelime sayısını aşan cümleler işaretlenir (varsayılan: 40).
 - **Geri alma:** Yeni metin yüklediğinde ya da metni temizlediğinde önceki metin tek tıkla geri gelir.
-- **Görünüm:** 25 hazır tema (iki yüksek karşıtlık teması dahil) ve özel tema; bilgisayarda kurulu yazı tipleri ile internetten yüklenen okuma yazı tipleri; boyut, satır aralığı, harf ve kelime aralığı, kalınlık, satır genişliği ve hizalama.
+- **Görünüm:** 41 hazır tema (iki yüksek karşıtlık teması dahil), sisteme uyan tema ve özel tema; bilgisayarda kurulu yazı tipleri ile internetten yüklenen okuma yazı tipleri; boyut, satır aralığı, harf ve kelime aralığı, kalınlık, satır genişliği ve hizalama.
+- **Telefonda uygulama gibi:** Ana ekrana eklenebilir, çevrimdışı çalışır, başka uygulamalardan "Paylaş → Seslioku" ile metin ya da dosya alır.
+- **Ekran kilitliyken okuma:** Kilit ekranında oynat/duraklat/ileri/geri düğmeleri; okumayı arkada sürdürmeyi dener.
+- **Telefonda doğal sesler (isteğe bağlı):** Kendi ücretsiz Azure Konuşma anahtarınla Edge'deki Ahmet, Emel ve çok dilli sesler her cihazda.
+- **Okuma geçmişi ve yedekleme:** Son metinlere kaldığın yerden dön; bütün verileri tek dosyaya yedekle ve geri yükle.
 - **Ekrana kendiliğinden sığar:** Arayüz pencere boyutuna göre ölçeklenir; küçük pencerede bile bütün düğmeler kaydırmadan görünür.
 - **Kaldığın yeri hatırlar:** Metin, konum ve ayarlar tarayıcıda otomatik kaydedilir.
 - **Yardım ve Hakkında pencereleri:** Bütün özelliklerin ve kısayolların açıklaması uygulamanın içinde (F1).
@@ -54,18 +60,20 @@ Sayfayı **Microsoft Edge** ile aç. Edge ücretsiz ve doğal sinir ağı sesler
   - **💻 Cihaz sesi:** Seslendirme bilgisayarında yapılır; metin cihazdan çıkmaz.
   
   Yayımlanmamış bir metni tamamen yerel dinlemek istersen 💻 işaretli bir ses seç.
-- **Dış bağlantılar:** Sayfa yalnızca iki durumda internete bağlanır: ilk PDF açıldığında PDF okuyucusunu (Mozilla PDF.js, cdnjs.cloudflare.com) indirmek için ve "İnternetten" grubundan bir yazı tipi seçilirse Google Fonts'tan yazı tipini indirmek için. Bu isteklerle metin gönderilmez.
+- **Azure kipi (isteğe bağlı):** Okunan cümleler seslendirme için Microsoft Azure'a gönderilir. Anahtar yalnızca cihazda saklanır, yedek dosyasına yazılmaz.
+- **Dış bağlantılar:** Sayfa yalnızca şu durumlarda internete bağlanır: ilk PDF açıldığında PDF okuyucusunu (Mozilla PDF.js, cdnjs.cloudflare.com) indirmek, "İnternetten" grubundan bir yazı tipi seçilirse Google Fonts'tan yazı tipini indirmek ve Azure kipinde ses üretmek için.
 
 Tarayıcı verilerini temizlersen kayıtlı metin de silinir. Asıl metnini her zaman başka bir yerde sakla.
 
 ## Teknik notlar
 
-- Tek bir HTML dosyasıdır. Sunucu ya da derleme adımı gerektirmez.
+- Uygulamanın tamamı tek bir HTML dosyasıdır; yanında simgeler, `manifest.webmanifest` ve çevrimdışı çalışma için `sw.js` bulunur. Sunucu ya da derleme adımı gerektirmez.
 - Seslendirme için tarayıcının Web Speech API'sini, cümle bölme için `Intl.Segmenter`'ı kullanır.
 - DOCX, ODT ve EPUB dosyaları tarayıcının yerleşik `DecompressionStream` özelliğiyle açılır; bunun için dış kütüphane gerekmez.
 - PDF'ler Mozilla PDF.js ile okunur. Satır sonu tirelemeleri birleştirilir, üst simge dipnot numaraları ve tek başına duran sayfa numaraları atlanır, paragraflar ve sayfa geçişleri korunur. Taranmış (görüntü) PDF'lerde seçilebilir metin olmadığı için okunamaz.
 - `index.html` dosyasını bilgisayarına indirip çevrimdışı da kullanabilirsin; PDF açmak ve internetten yazı tipi yüklemek için bağlantı gerekir.
-- v3'teki ayarlar, kısaltma sözlüğü, işaretler ve kayıtlı metin v4'e otomatik taşınır.
+- Önceki sürümlerdeki ayarlar, kısaltma sözlüğü, işaretler ve kayıtlı metin aynı adreste otomatik taşınır. Farklı bir adrese geçerken Okuma geçmişi › Yedeği indir / Yedekten geri yükle kullanılır.
+- Yeni sürüm yayımlarken `sw.js` içindeki `CACHE` adını ve `index.html` içindeki `APP_VERSION`'ı artır.
 
 ## Geliştirici
 

@@ -2,139 +2,206 @@
 <html lang="tr">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="author" content="Berkay Çelik">
 <!-- Kendi temaları olduğu için Dark Reader gibi renk değiştiren eklentilerin sayfaya dokunmaması istenir. -->
 <meta name="darkreader-lock">
 <meta name="color-scheme" content="dark light">
-<meta name="description" content="Uzun akademik metinleri cümle cümle sesli okuyan, tarayıcıda çalışan okuma ve redaksiyon aracı.">
-<title>Metin Okuyucu</title>
+<title>Seslioku</title>
+<meta name="description" content="Seslioku, Türkçe metinleri cümle cümle sesli okuyan ücretsiz okuma ve redaksiyon aracı. PDF, Word ve EPUB açar; kısaltmaları ve Roma rakamlarını doğru okur, okunan kelimeyi vurgular. Kurulum gerektirmez.">
+<link rel="canonical" href="https://seslioku.berkaycelik.net/">
+<meta name="theme-color" content="#0F2F27">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="application-name" content="Seslioku">
+<meta name="apple-mobile-web-app-title" content="Seslioku">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!-- Paylaşım önizlemesi (WhatsApp, X, LinkedIn, Telegram, Facebook…) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Seslioku">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:url" content="https://seslioku.berkaycelik.net/">
+<meta property="og:title" content="Seslioku">
+<meta property="og:description" content="Türkçe metinleri cümle cümle sesli okuyan okuma ve redaksiyon aracı. PDF, Word, EPUB açar; kısaltmaları ve Roma rakamlarını doğru okur. Ücretsiz, kurulumsuz.">
+<meta property="og:image" content="https://seslioku.berkaycelik.net/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Seslioku logosu: zümrüt yeşili zemin üzerinde altın renkli K harfi ve süslü çerçeve">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Seslioku">
+<meta name="twitter:description" content="Türkçe metinleri cümle cümle sesli okuyan okuma ve redaksiyon aracı. Ücretsiz, kurulumsuz.">
+<meta name="twitter:image" content="https://seslioku.berkaycelik.net/og-image.png">
 <style>
   :root {
     color-scheme: dark;
-    --bg:#1b232e; --text:#e5e7eb; --panel:#222c39; --line:#39424f; --muted:#aab4c2;
-    --btn-bg:#2b3746; --btn-border:#4a5869; --btn-hover:#39495d;
-    --primary-bg:#345477; --primary-border:#557ba5; --accent:#8ab4f8;
-    --underline:#60a5fa; --sent-bg:rgba(96,165,250,.10);
-    --word-bg:#f59e0b; --word-text:#111827; --mark-bg:rgba(250,204,21,.22); --long:#f87171;
+    --bg:#0d1f1a; --text:#e8e1d3; --panel:#132a24; --line:#3a4a3a; --muted:#a9b1a5;
+    --btn-bg:#183129; --btn-border:#4c5a45; --btn-hover:#203d33;
+    --primary-bg:#d4a762; --primary-border:#e7c58a; --primary-text:#1a1306; --accent:#d4a762;
+    --accent-hi:#f1d79c; --accent-lo:#9c7232;
+    --underline:#d4a762; --sent-bg:rgba(212,167,98,.12);
+    --word-bg:#e9c46a; --word-text:#111; --mark-bg:rgba(250,204,21,.22); --long:#f87171;
     --font:Arial, Helvetica, sans-serif; --size:18px; --lh:1.65; --weight:400;
     --ls:0em; --ws:0em; --measure:100%; --align:left;
     --ui:1;   /* arayüz ölçeği: ekrana sığdırmak için betik tarafından ayarlanır */
+    --ui-font:"Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif;
+    --brand-font:"Cormorant Garamond", Garamond, "EB Garamond", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+    --radius:14px;
+    --mark-mask:url("data:image/png;base64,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");
+    --word-mask:url("data:image/png;base64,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");
   }
   * { box-sizing:border-box; }
-  html, body { height:100%; margin:0; overflow:hidden; background:var(--bg); }
-  body { color:var(--text); font-family:system-ui, "Segoe UI", Arial, sans-serif; font-size:calc(16px * var(--ui)); line-height:1.5; }
+  html, body { height:100%; margin:0; overflow:hidden; }
+  body {
+    color:var(--text); font-family:var(--ui-font); font-size:calc(15px * var(--ui)); line-height:1.5;
+    background-color:var(--bg);
+    background-image:
+      radial-gradient(1100px 520px at 12% -12%, color-mix(in srgb, var(--accent) 9%, transparent), transparent 70%),
+      radial-gradient(900px 600px at 110% 110%, color-mix(in srgb, var(--accent) 5%, transparent), transparent 70%);
+    -webkit-font-smoothing:antialiased;
+  }
   [hidden] { display:none !important; }
-  .wrap {
-    max-width:1100px; height:100%; margin:0 auto; padding-block:calc(12px * var(--ui));
-    padding-left:max(calc(20px * var(--ui)), env(safe-area-inset-left, 0px));
-    padding-right:max(calc(20px * var(--ui)), env(safe-area-inset-right, 0px));
-    display:flex; flex-direction:column; gap:calc(8px * var(--ui)); overflow:hidden;
-  }
-  .ic { display:inline-block; }
-  .ic + .lbl, .lbl + .ic { margin-left:5px; }
+  .sr-only { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; }
+  svg.ic { width:1.25em; height:1.25em; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
 
-  /* ---------- Üst bölüm ---------- */
-  header { display:flex; align-items:center; justify-content:space-between; gap:8px 12px; flex:0 0 auto; flex-wrap:wrap; }
-  header .actions { display:flex; gap:calc(6px * var(--ui)); flex-wrap:wrap; }
-  header .actions button { min-height:calc(36px * var(--ui)); padding:calc(5px * var(--ui)) calc(10px * var(--ui)); font-size:calc(14px * var(--ui)); }
-  .title { display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 12px; min-width:0; }
-  h1 { font-size:calc(20px * var(--ui)); font-weight:650; margin:0; letter-spacing:.01em; }
-  .byline { font-size:calc(13px * var(--ui)); color:var(--muted); }
-
-  .toolbar {
-    flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; gap:calc(8px * var(--ui));
-    background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:calc(10px * var(--ui));
+  /* ---------- Genel iskelet ---------- */
+  .app {
+    height:100%; display:grid; gap:calc(12px * var(--ui)) calc(16px * var(--ui));
+    grid-template-columns:calc(220px * var(--ui)) minmax(0, 1fr);
+    grid-template-rows:auto minmax(0, 1fr);
+    grid-template-areas:"top top" "side main";
+    padding:calc(12px * var(--ui)) max(calc(18px * var(--ui)), env(safe-area-inset-right, 0px))
+            max(calc(12px * var(--ui)), env(safe-area-inset-bottom, 0px)) max(calc(18px * var(--ui)), env(safe-area-inset-left, 0px));
+    max-width:1680px; margin:0 auto;
   }
+  body.drawer-open .app { grid-template-columns:calc(220px * var(--ui)) minmax(0, 1fr) calc(380px * var(--ui)); grid-template-areas:"top top top" "side main drawer"; }
+  body.compact .app, body.compact.drawer-open .app { grid-template-columns:minmax(0, 1fr); grid-template-areas:"top" "main"; }
+  body.compact .sidebar { display:none; }
+
+  /* ---------- Üst çubuk ---------- */
+  .topbar { grid-area:top; display:flex; align-items:center; justify-content:space-between; gap:12px; min-width:0; }
+  .brand { display:flex; align-items:center; gap:calc(12px * var(--ui)); flex:0 0 auto; }
+  .actions { min-width:0; }
+  body.tight-top .actions .lbl { display:none; }
+  body.tight-top .actions button { width:calc(42px * var(--ui)); min-width:calc(42px * var(--ui)); padding:0; }
+  body.tight-top .actions svg.ic { width:1.4em; height:1.4em; }
+  .brand-mark {
+    width:calc(46px * var(--ui)); height:calc(46px * var(--ui)); flex:0 0 auto;
+    background:linear-gradient(180deg, var(--accent-hi), var(--accent) 55%, var(--accent-lo));
+    -webkit-mask:var(--mark-mask) center/contain no-repeat; mask:var(--mark-mask) center/contain no-repeat;
+  }
+  .brand-word {
+    height:calc(24px * var(--ui)); aspect-ratio:442/64; flex:0 0 auto;
+    background:linear-gradient(180deg, var(--accent-hi), var(--accent) 55%, var(--accent-lo));
+    -webkit-mask:var(--word-mask) center/contain no-repeat; mask:var(--word-mask) center/contain no-repeat;
+  }
+  .brand-sep { width:1px; height:calc(30px * var(--ui)); background:var(--line); margin:0 calc(6px * var(--ui)); }
+  .tagline { font-family:var(--brand-font); font-style:italic; font-size:calc(19px * var(--ui)); color:var(--accent); opacity:.9; white-space:nowrap; }
+  .actions { display:flex; gap:calc(8px * var(--ui)); flex-wrap:nowrap; }
+  .actions button { min-height:calc(40px * var(--ui)); }
+
+  /* ---------- Düğmeler ---------- */
   button, select, input, textarea { font:inherit; }
   button, select {
     color:var(--text); background:var(--btn-bg); border:1px solid var(--btn-border);
-    border-radius:8px; padding:calc(7px * var(--ui)) calc(11px * var(--ui));
-    min-height:calc(38px * var(--ui)); font-size:calc(14px * var(--ui));
+    border-radius:10px; padding:calc(7px * var(--ui)) calc(12px * var(--ui));
+    min-height:calc(40px * var(--ui)); font-size:calc(14px * var(--ui));
   }
-  button { cursor:pointer; transition:background-color .12s ease, transform .08s ease; }
-  button:hover { background:var(--btn-hover); }
+  button {
+    cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:calc(8px * var(--ui));
+    transition:background-color .12s ease, border-color .12s ease, transform .08s ease, box-shadow .12s ease;
+    white-space:nowrap; -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+  }
+  button:hover { background:var(--btn-hover); border-color:color-mix(in srgb, var(--accent) 45%, var(--btn-border)); }
   button:active { transform:translateY(1px); }
-  button.primary { background:var(--primary-bg); border-color:var(--primary-border); }
-  button.on { outline:2px solid var(--accent); outline-offset:-2px; }
+  button.primary {
+    background:linear-gradient(180deg, color-mix(in srgb, var(--primary-bg) 82%, #fff), var(--primary-bg));
+    border-color:var(--primary-border); color:var(--primary-text); font-weight:650;
+    box-shadow:0 4px 18px color-mix(in srgb, var(--primary-bg) 28%, transparent), inset 0 1px 0 rgba(255,255,255,.25);
+  }
+  button.primary:hover { background:var(--primary-bg); }
+  button.soft { background:transparent; }
+  button.on { outline:2px solid var(--accent); outline-offset:-2px; color:var(--accent); }
   button.flash { outline:2px solid var(--accent); outline-offset:-2px; }
   button:focus-visible, select:focus-visible, textarea:focus-visible,
-  input:focus-visible, summary:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-  label { color:var(--muted); font-size:calc(13px * var(--ui)); display:inline-flex; align-items:center; gap:8px; }
+  input:focus-visible, summary:focus-visible, [tabindex]:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+  .icon-btn { padding:0; width:calc(40px * var(--ui)); min-width:calc(40px * var(--ui)); }
+  label { color:var(--muted); font-size:calc(13px * var(--ui)); display:inline-flex; align-items:center; gap:8px; flex-wrap:wrap; }
   select { max-width:100%; }
-  input[type=range] { width:calc(120px * var(--ui)); accent-color:var(--accent); }
-  input[type=checkbox] { accent-color:var(--accent); width:16px; height:16px; margin:0; }
-  input[type=number] {
-    width:66px; color:var(--text); background:var(--btn-bg);
-    border:1px solid var(--btn-border); border-radius:6px; padding:4px 6px;
+  input[type=range] { width:calc(130px * var(--ui)); accent-color:var(--accent); }
+  input[type=checkbox] { accent-color:var(--accent); width:17px; height:17px; margin:0; flex:0 0 auto; }
+  input[type=number], input[type=text], input[type=password] {
+    color:var(--text); background:var(--btn-bg); border:1px solid var(--btn-border); border-radius:8px; padding:6px 9px;
   }
+  input[type=number] { width:70px; }
   input[type=color] {
-    width:40px; height:34px; padding:2px; border:1px solid var(--btn-border);
-    border-radius:7px; background:var(--btn-bg); cursor:pointer;
+    width:42px; height:34px; padding:2px; border:1px solid var(--btn-border);
+    border-radius:8px; background:var(--btn-bg); cursor:pointer;
   }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:0 1px 0 rgba(255,255,255,.03) inset, 0 10px 30px rgba(0,0,0,.12); }
 
-  /* ---------- Okuma düğmeleri ---------- */
-  .toolbar.controls { justify-content:space-between; gap:calc(8px * var(--ui)) calc(16px * var(--ui)); }
-  .group { display:flex; flex-wrap:wrap; align-items:center; gap:calc(8px * var(--ui)); }
-  /* En sık kullanılan düğme: Oku / Duraklat */
-  .controls #toggleBtn {
-    min-width:calc(132px * var(--ui)); min-height:calc(46px * var(--ui));
-    font-size:calc(17px * var(--ui)); font-weight:600; padding-inline:calc(18px * var(--ui));
+  /* ---------- Kenar çubuğu (masaüstü) ---------- */
+  .sidebar { grid-area:side; display:flex; flex-direction:column; gap:calc(6px * var(--ui)); min-height:0; overflow:auto; padding-top:calc(2px * var(--ui)); }
+  .nav-item {
+    justify-content:flex-start; gap:calc(12px * var(--ui)); width:100%; background:transparent; border-color:transparent;
+    min-height:calc(46px * var(--ui)); padding:calc(8px * var(--ui)) calc(14px * var(--ui)); font-size:calc(15px * var(--ui)); color:var(--text);
   }
-  .controls #toggleBtn .ic { font-size:1.15em; }
+  .nav-item svg.ic { color:var(--accent); width:1.35em; height:1.35em; }
+  .nav-item .count { margin-left:auto; font-size:calc(12px * var(--ui)); color:var(--muted); font-variant-numeric:tabular-nums; }
+  .nav-item.sel {
+    background:linear-gradient(90deg, color-mix(in srgb, var(--accent) 22%, transparent), color-mix(in srgb, var(--accent) 6%, transparent));
+    border-color:color-mix(in srgb, var(--accent) 35%, transparent); font-weight:600;
+  }
+  .side-foot { margin-top:auto; padding:calc(18px * var(--ui)) calc(10px * var(--ui)) calc(6px * var(--ui)); text-align:center; color:var(--muted); }
+  .side-foot .orn { display:flex; align-items:center; gap:10px; color:var(--accent); opacity:.7; margin-bottom:10px; }
+  .side-foot .orn::before, .side-foot .orn::after { content:""; flex:1; height:1px; background:currentColor; opacity:.6; }
+  .side-foot .orn i { width:8px; height:8px; background:currentColor; transform:rotate(45deg); display:block; }
+  .side-foot .yaseslioku { font-family:var(--brand-font); font-style:italic; font-size:calc(20px * var(--ui)); color:var(--accent); }
+  .side-foot .small { font-size:calc(12px * var(--ui)); margin-top:4px; line-height:1.45; }
+
+  /* ---------- Ana sütun ---------- */
+  .main { grid-area:main; display:flex; flex-direction:column; gap:calc(10px * var(--ui)); min-height:0; min-width:0; overflow:hidden; }
+  .controls { display:flex; flex-direction:column; gap:calc(10px * var(--ui)); padding:calc(12px * var(--ui)); flex:0 0 auto; }
+  .ctl-row { display:grid; gap:calc(10px * var(--ui)); }
+  .ctl-row.tools { grid-template-columns:repeat(4, minmax(0, 1fr)); }
+  .ctl-row.play { grid-template-columns:1fr 1fr 1.6fr 1fr 1fr; align-items:stretch; }
+  .controls button { min-width:0; overflow:hidden; text-overflow:ellipsis; }
+  .controls .lbl { overflow:hidden; text-overflow:ellipsis; }
+  .controls #toggleBtn { min-height:calc(54px * var(--ui)); font-size:calc(18px * var(--ui)); letter-spacing:.01em; }
+  .controls #toggleBtn svg.ic { width:1.3em; height:1.3em; }
+  .ctl-row.play button:not(#toggleBtn) { min-height:calc(54px * var(--ui)); }
 
   /* Yalnızca simge: düğmeler büyür, Oku/Duraklat daha da büyür */
   body.icons-only .controls .lbl { display:none; }
-  body.icons-only .controls button {
-    min-width:calc(56px * var(--ui)); min-height:calc(50px * var(--ui));
-    font-size:calc(23px * var(--ui)); padding:calc(4px * var(--ui)) calc(12px * var(--ui)); line-height:1;
-  }
-  body.icons-only .controls #toggleBtn {
-    min-width:calc(96px * var(--ui)); min-height:calc(58px * var(--ui)); font-size:calc(30px * var(--ui));
-  }
-  body.icons-only .controls #toggleBtn .ic { font-size:1em; }
+  body.icons-only .controls button svg.ic { width:1.6em; height:1.6em; }
+  body.icons-only .controls #toggleBtn svg.ic { width:1.9em; height:1.9em; }
 
-  /* ---------- Mobil düzen (Görünüm panelinden seçilir) ---------- */
-  body.mobile-layout header { order:0; }
-  body.mobile-layout .current { order:1; }
-  body.mobile-layout .editor, body.mobile-layout .reader-view { order:2; }
-  body.mobile-layout .stats { order:3; }
-  body.mobile-layout .panels { order:4; }
-  body.mobile-layout .status { order:5; }
-  body.mobile-layout .toolbar.controls { order:6; flex-direction:column; align-items:stretch; gap:6px; }
-  body.mobile-layout .controls .group { flex-wrap:nowrap; gap:6px; }
-  body.mobile-layout .controls .group.play { order:2; }
-  body.mobile-layout .controls .group.tools { order:1; }
-  body.mobile-layout .controls button { flex:1 1 0; min-width:0; white-space:nowrap; }
-  body.mobile-layout:not(.icons-only) .controls .group { flex-wrap:wrap; }
-  body.mobile-layout:not(.icons-only) .controls button { flex:1 1 auto; }
-  body.mobile-layout .controls #toggleBtn { flex-grow:2; }
-
-  /* ---------- Geçerli cümle kutusu ---------- */
-  .current {
-    flex:0 0 auto; max-height:calc(120px * var(--ui)); overflow:auto; background:var(--panel);
-    border:1px solid var(--line); border-radius:12px; padding:calc(8px * var(--ui)) calc(14px * var(--ui));
+  /* ---------- Geçerli cümle ---------- */
+  .current { flex:0 0 auto; padding:calc(10px * var(--ui)) calc(14px * var(--ui)); display:grid; grid-template-columns:minmax(0,1fr) auto; gap:6px 14px; align-items:center; }
+  .current-label { grid-column:1 / -1; color:var(--muted); font-size:calc(12.5px * var(--ui)); margin-bottom:-2px; }
+  #currentSentence {
+    max-height:calc(96px * var(--ui)); overflow:auto; line-height:1.5; font-size:calc(15.5px * var(--ui));
+    background:var(--sent-bg); border-left:3px solid var(--accent); border-radius:6px; padding:calc(7px * var(--ui)) calc(12px * var(--ui));
   }
-  .current-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:4px; }
-  .current-label { color:var(--muted); font-size:calc(12px * var(--ui)); }
-  #copySentenceBtn {
-    min-height:calc(40px * var(--ui)); min-width:calc(118px * var(--ui));
-    padding:calc(6px * var(--ui)) calc(16px * var(--ui)); font-size:calc(15px * var(--ui)); font-weight:600;
-  }
-  #currentSentence { line-height:1.55; font-size:calc(15px * var(--ui)); }
+  #copySentenceBtn { align-self:center; }
 
   /* ---------- Metin alanları ---------- */
   .editor, .reader-view {
     flex:1 1 0; min-height:0; width:100%; overflow-y:auto; overscroll-behavior:contain;
-    color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:12px;
+    color:var(--text); background:color-mix(in srgb, var(--bg) 70%, var(--panel)); border:1px solid var(--line); border-radius:var(--radius);
     padding-block:18px; padding-inline:max(18px, calc((100% - var(--measure)) / 2));
     font-family:var(--font); font-size:var(--size); line-height:var(--lh); font-weight:var(--weight);
     letter-spacing:var(--ls); word-spacing:var(--ws); text-align:var(--align); hyphens:manual;
-    white-space:pre-wrap; overflow-wrap:break-word;
+    white-space:pre-wrap; overflow-wrap:break-word; outline:none;
+    transition:border-color .15s ease, box-shadow .15s ease;
   }
+  .editor:focus, .reader-view:focus-visible { border-color:var(--accent); box-shadow:0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
   body.justify .editor, body.justify .reader-view { hyphens:auto; }
   .editor { resize:none; display:block; }
-  .editor::placeholder { color:var(--muted); opacity:.8; }
+  .editor::placeholder { color:var(--muted); opacity:.85; }
   .reader-view { display:none; cursor:default; touch-action:manipulation; -webkit-tap-highlight-color:transparent; }
   body.reading-mode #editor { display:none; }
   body.reading-mode #readerView { display:block; }
@@ -152,95 +219,108 @@
     background-color:var(--word-bg); color:var(--word-text); border-radius:4px;
     padding:1px 3px; margin:-1px -3px; box-shadow:0 0 0 1px var(--word-bg);
   }
-  .stats {
-    flex:0 0 auto; color:var(--muted); font-size:calc(13px * var(--ui)); padding:0 4px; margin-top:-2px;
-    font-variant-numeric:tabular-nums; display:flex; flex-wrap:wrap; gap:2px 14px;
-  }
+  .infobar { flex:0 0 auto; display:flex; align-items:center; justify-content:space-between; gap:4px 14px; flex-wrap:wrap; padding:0 4px; min-height:calc(20px * var(--ui)); }
+  .stats { color:var(--muted); font-size:calc(13px * var(--ui)); font-variant-numeric:tabular-nums; display:flex; flex-wrap:wrap; gap:2px 14px; min-width:0; }
   .stats .doc { max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .status {
-    flex:0 0 auto; color:var(--muted); font-size:calc(12px * var(--ui)); padding:0 4px; opacity:.95;
-    display:flex; align-items:center; gap:10px; min-height:calc(18px * var(--ui));
-  }
-  .status button { min-height:26px; padding:2px 10px; font-size:12px; }
+  .status { color:var(--muted); font-size:calc(12px * var(--ui)); display:flex; align-items:center; gap:10px; min-width:0; }
+  .status #saveStatus { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .status button { min-height:28px; padding:2px 10px; font-size:12px; }
 
-  /* ---------- Paneller ---------- */
-  .panels { flex:0 0 auto; display:flex; flex-wrap:wrap; gap:calc(8px * var(--ui)); }
-  details.panel {
-    flex:1 1 170px; background:var(--panel); border:1px solid var(--line); border-radius:12px; min-width:0;
-  }
-  details.panel[open] { flex-basis:100%; }
-  details.panel > summary {
-    cursor:pointer; padding:calc(7px * var(--ui)) calc(14px * var(--ui)); color:var(--muted);
-    font-size:calc(14px * var(--ui)); user-select:none;
-  }
-  details.panel[open] > summary { border-bottom:1px solid var(--line); }
-  .panel-body {
-    max-height:34vh; max-height:34dvh; overflow:auto; padding:12px 14px;
-    display:flex; flex-direction:column; gap:12px;
-  }
+  /* ---------- Ayar çekmecesi ---------- */
+  .drawer { grid-area:drawer; display:none; flex-direction:column; min-height:0; overflow:hidden; }
+  body.drawer-open .drawer { display:flex; }
+  .drawer-head { display:flex; align-items:center; gap:8px; padding:calc(10px * var(--ui)); border-bottom:1px solid var(--line); }
+  .tabs { display:flex; gap:4px; overflow-x:auto; scrollbar-width:none; flex:1 1 auto; min-width:0; }
+  .tabs::-webkit-scrollbar { display:none; }
+  .tabs button { min-height:calc(36px * var(--ui)); padding:4px 10px; font-size:calc(13px * var(--ui)); background:transparent; border-color:transparent; color:var(--muted); }
+  .tabs button svg.ic { color:var(--accent); }
+  .tabs button.sel { background:var(--btn-bg); border-color:var(--btn-border); color:var(--text); font-weight:600; }
+  .drawer-body { flex:1 1 auto; overflow:auto; overscroll-behavior:contain; padding:calc(14px * var(--ui)) calc(16px * var(--ui)) calc(18px * var(--ui)); }
+  .view { display:none; flex-direction:column; gap:14px; }
+  .view.sel { display:flex; }
+  .view h3 { margin:0; font-family:var(--brand-font); font-size:calc(24px * var(--ui)); font-weight:600; color:var(--accent); letter-spacing:.01em; }
+  .drawer-foot { display:none; gap:8px; padding:10px calc(16px * var(--ui)) max(10px, env(safe-area-inset-bottom, 0px)); border-top:1px solid var(--line); }
+  .drawer-foot button { flex:1 1 0; }
   .row { display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px; }
-  .sub { color:var(--text); font-size:13px; font-weight:600; margin:2px 0 -4px; opacity:.85; }
-  .note { color:var(--muted); font-size:12px; margin:0; line-height:1.5; }
-  .badge { display:inline-block; font-size:12px; padding:2px 8px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .stack { display:flex; flex-direction:column; gap:8px; }
+  .sub { color:var(--text); font-size:13px; font-weight:650; margin:4px 0 -4px; opacity:.9; letter-spacing:.02em; }
+  .note { color:var(--muted); font-size:12.5px; margin:0; line-height:1.55; }
+  .note a { color:var(--accent); }
+  .badge { display:inline-block; font-size:12px; padding:2px 9px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
   .badge.cloud { border-color:var(--accent); color:var(--accent); }
+  .box { border:1px solid var(--line); border-radius:12px; padding:12px; display:flex; flex-direction:column; gap:10px; background:color-mix(in srgb, var(--bg) 40%, transparent); }
+  .seg { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .seg button { font-size:13px; }
+  .seg button.sel { border-color:var(--accent); color:var(--accent); background:color-mix(in srgb, var(--accent) 12%, var(--btn-bg)); font-weight:600; }
+  .grow { flex:1 1 180px; min-width:0; }
+  .grow input, .grow select { width:100%; }
   #dictText {
-    width:100%; min-height:200px; resize:vertical; color:var(--text); background:var(--bg);
-    border:1px solid var(--line); border-radius:8px; padding:10px;
+    width:100%; min-height:240px; resize:vertical; color:var(--text); background:var(--bg);
+    border:1px solid var(--line); border-radius:10px; padding:10px;
     font-family:Consolas, 'Courier New', monospace; font-size:14px; line-height:1.5; white-space:pre;
   }
-  .marks-list { margin:0; padding-left:24px; }
-  .marks-list li { margin:5px 0; cursor:pointer; font-size:14px; line-height:1.5; }
+  .marks-list, .hist-list { margin:0; padding-left:24px; }
+  .marks-list li { margin:6px 0; cursor:pointer; font-size:14px; line-height:1.5; }
   .marks-list li:hover { color:var(--accent); }
   .marks-list li.missing { opacity:.55; cursor:default; text-decoration:line-through; }
-  .swatches { display:flex; flex-wrap:wrap; gap:8px; }
+  .hist-list { list-style:none; padding:0; display:flex; flex-direction:column; gap:8px; }
+  .hist-item { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:4px 10px; align-items:center; border:1px solid var(--line); border-radius:12px; padding:10px 12px; background:var(--btn-bg); }
+  .hist-item.cur { border-color:var(--accent); }
+  .hist-item .t { font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .hist-item .m { grid-column:1; color:var(--muted); font-size:12px; }
+  .hist-item .bar { grid-column:1 / -1; height:4px; border-radius:4px; background:var(--line); overflow:hidden; }
+  .hist-item .bar i { display:block; height:100%; background:var(--accent); }
+  .hist-item .acts { grid-row:1 / span 2; grid-column:2; display:flex; gap:6px; }
+  .hist-item .acts button { min-height:34px; padding:4px 10px; font-size:13px; }
+  .swatch-group { display:flex; flex-direction:column; gap:8px; }
+  .swatches { display:grid; grid-template-columns:repeat(auto-fill, minmax(104px, 1fr)); gap:8px; }
   .swatch {
-    display:flex; flex-direction:column; align-items:flex-start; gap:2px; min-height:0; width:118px;
-    padding:8px 10px; border-radius:10px; font-size:12px; text-align:left; line-height:1.3;
+    display:flex; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:4px; min-height:0;
+    padding:8px 10px; border-radius:10px; font-size:12px; text-align:left; line-height:1.25; white-space:normal;
   }
-  .swatch .dots { display:flex; gap:4px; margin-top:3px; }
+  .swatch .dots { display:flex; gap:4px; }
   .swatch .dots i { width:12px; height:12px; border-radius:50%; display:inline-block; border:1px solid rgba(127,127,127,.4); }
   .swatch.sel { outline:2px solid var(--accent); outline-offset:1px; }
 
   /* ---------- Dosya sürükle-bırak ---------- */
   .drop-zone {
     position:fixed; inset:0; z-index:40; display:flex; align-items:center; justify-content:center;
-    background:rgba(0,0,0,.45); padding:24px; pointer-events:none;
+    background:rgba(0,0,0,.5); padding:24px; pointer-events:none;
   }
   .drop-card {
-    border:3px dashed var(--accent); border-radius:18px; background:var(--panel); color:var(--text);
+    border:2px dashed var(--accent); border-radius:18px; background:var(--panel); color:var(--text);
     padding:34px 40px; text-align:center; max-width:560px; box-shadow:0 20px 60px rgba(0,0,0,.35);
   }
-  .drop-card .big { font-size:42px; line-height:1; }
-  .drop-card h2 { margin:12px 0 6px; font-size:22px; }
+  .drop-card svg.ic { width:52px; height:52px; color:var(--accent); }
+  .drop-card h2 { margin:12px 0 6px; font-size:22px; font-family:var(--brand-font); }
   .drop-card p { margin:0; color:var(--muted); font-size:14px; }
 
   /* ---------- Pencereler (onay, yardım, hakkında) ---------- */
   .modal {
     position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
-    padding:16px; background:rgba(0,0,0,.55);
+    padding:16px; background:rgba(0,0,0,.6);
   }
   .modal-box {
     width:100%; max-width:460px; max-height:calc(100dvh - 32px); background:var(--panel); color:var(--text);
-    border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:14px;
-    box-shadow:0 24px 70px rgba(0,0,0,.4);
+    border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:14px;
+    box-shadow:0 24px 70px rgba(0,0,0,.45);
   }
   .modal-box p { margin:0; line-height:1.55; white-space:pre-line; }
   .modal-actions { display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
-  .modal-box.wide { max-width:920px; height:min(680px, calc(100dvh - 32px)); padding:0; gap:0; overflow:hidden; }
-  .dlg-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:14px 18px; border-bottom:1px solid var(--line); }
-  .dlg-head h2 { margin:0; font-size:18px; font-weight:650; }
-  .dlg-head button { min-height:34px; padding:4px 12px; }
+  .modal-box.wide { max-width:940px; height:min(700px, calc(100dvh - 32px)); padding:0; gap:0; overflow:hidden; }
+  .dlg-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px 12px 18px; border-bottom:1px solid var(--line); }
+  .dlg-head h2 { margin:0; font-size:22px; font-weight:600; font-family:var(--brand-font); color:var(--accent); }
   .help-body { display:flex; flex:1 1 auto; min-height:0; }
-  .help-nav { flex:0 0 220px; border-right:1px solid var(--line); overflow:auto; padding:10px 8px; display:flex; flex-direction:column; gap:2px; }
+  .help-nav { flex:0 0 230px; border-right:1px solid var(--line); overflow:auto; padding:10px 8px; display:flex; flex-direction:column; gap:2px; }
   .help-nav button {
-    text-align:left; background:transparent; border:1px solid transparent; min-height:34px; padding:6px 10px; font-size:14px; color:var(--muted);
+    justify-content:flex-start; text-align:left; background:transparent; border:1px solid transparent; min-height:34px; padding:6px 10px; font-size:14px; color:var(--muted); white-space:normal;
   }
   .help-nav button:hover { background:var(--btn-hover); color:var(--text); }
   .help-nav button.sel { background:var(--btn-bg); border-color:var(--btn-border); color:var(--text); font-weight:600; }
   .help-content { flex:1 1 auto; overflow:auto; padding:18px 24px 26px; line-height:1.6; font-size:15px; }
   .help-content section { display:none; }
   .help-content section.sel { display:block; }
-  .help-content h3 { margin:0 0 10px; font-size:19px; }
+  .help-content h3 { margin:0 0 10px; font-size:24px; font-family:var(--brand-font); color:var(--accent); font-weight:600; }
   .help-content h4 { margin:18px 0 6px; font-size:15px; color:var(--accent); }
   .help-content p { margin:0 0 10px; }
   .help-content ul, .help-content ol { margin:0 0 10px; padding-left:22px; }
@@ -258,10 +338,17 @@
 
   .about { overflow:auto; padding:22px 26px 20px; display:flex; flex-direction:column; gap:16px; }
   .about-top { display:flex; gap:18px; align-items:center; }
-  .about-logo { flex:0 0 auto; width:78px; height:78px; }
-  .about-name { font-size:24px; font-weight:700; margin:0; }
-  .about-ver { color:var(--muted); font-size:14px; margin-top:2px; }
+  .about-logo { flex:0 0 auto; width:92px; height:92px; }
+  .about-name { height:28px; width:194px; }
+  .about-tag { font-family:var(--brand-font); font-style:italic; font-size:20px; color:var(--accent); margin-top:4px; }
+  .about-ver { color:var(--muted); font-size:13px; margin-top:2px; }
   .about-lead { font-size:15px; line-height:1.6; margin:0; }
+  .about-quote { border-left:3px solid var(--accent); background:var(--sent-bg); padding:10px 14px; border-radius:0 10px 10px 0; font-size:14px; line-height:1.6; margin:0; }
+  .about-dua { margin:0; display:grid; grid-template-columns:minmax(0, 220px) minmax(0, 1fr); gap:16px; align-items:center;
+    border:1px solid var(--line); border-radius:14px; padding:12px; background:color-mix(in srgb, var(--accent) 6%, transparent); }
+  .about-dua img { width:100%; height:auto; display:block; border-radius:10px; }
+  .about-dua figcaption { font-size:14px; line-height:1.6; }
+  .about-dua .dua { font-family:var(--brand-font); font-style:italic; font-size:21px; color:var(--accent); display:block; margin-bottom:4px; }
   .about-grid { display:grid; grid-template-columns:max-content 1fr; gap:6px 16px; font-size:14px; margin:0; }
   .about-grid dt { color:var(--muted); }
   .about-grid dd { margin:0; }
@@ -271,71 +358,202 @@
   }
   .about-foot { color:var(--muted); font-size:12px; border-top:1px solid var(--line); padding-top:12px; }
 
+  /* ---------- Orta genişlik (tablet, dar pencere): çekmece sağdan açılır ---------- */
+  body.compact .drawer {
+    position:fixed; z-index:30; top:calc(10px + env(safe-area-inset-top, 0px)); right:10px; bottom:10px;
+    width:min(420px, calc(100vw - 20px)); box-shadow:0 20px 60px rgba(0,0,0,.45);
+  }
+  body.compact .tagline, body.compact .brand-sep { display:none; }
+  .backdrop { display:none; }
+  body:not(.compact) .tabs { display:none; }
+  body:not(.compact) .drawer-head { justify-content:flex-end; border-bottom:0; padding-bottom:0; }
+
+  /* ---------- Mobil düzen ---------- */
+  body.mobile-layout .app { gap:8px; padding-top:max(8px, env(safe-area-inset-top, 0px)); padding-bottom:max(8px, env(safe-area-inset-bottom, 0px)); padding-left:max(10px, env(safe-area-inset-left, 0px)); padding-right:max(10px, env(safe-area-inset-right, 0px)); }
+  body.mobile-layout .main { gap:8px; }
+  body.mobile-layout .brand-mark { width:36px; height:36px; }
+  body.mobile-layout .brand-word { height:19px; }
+  body.mobile-layout .actions .lbl { display:none; }
+  body.mobile-layout .actions .desk-only { display:none; }
+  body.mobile-layout .actions button { width:44px; min-width:44px; min-height:44px; padding:0; }
+  body.mobile-layout .actions svg.ic { width:1.45em; height:1.45em; }
+  body.mobile-layout .current { order:1; padding:8px 10px; gap:4px 8px; }
+  body.mobile-layout .current-label { display:none; }
+  body.mobile-layout #currentSentence { max-height:4.6em; font-size:14.5px; padding:6px 10px; }
+  body.mobile-layout #copySentenceBtn { width:44px; min-width:44px; padding:0; }
+  body.mobile-layout #copySentenceBtn .lbl { display:none; }
+  body.mobile-layout .editor, body.mobile-layout .reader-view { order:2; padding-block:12px; padding-inline:14px; border-radius:12px; }
+  body.mobile-layout .infobar { order:3; }
+  body.mobile-layout .status { display:none; }
+  body.mobile-layout .controls { order:4; padding:8px; gap:8px; border-radius:16px; }
+  body.mobile-layout .ctl-row { gap:6px; }
+  body.mobile-layout .ctl-row.tools button { flex-direction:column; gap:2px; min-height:52px; padding:4px 2px; font-size:11.5px; }
+  body.mobile-layout .ctl-row.tools button svg.ic { width:1.55em; height:1.55em; }
+  body.mobile-layout .ctl-row.play { grid-template-columns:1fr 1fr 1.9fr 1fr 1fr; }
+  body.mobile-layout .ctl-row.play button:not(#toggleBtn) .lbl { display:none; }
+  body.mobile-layout .ctl-row.play button { min-height:60px; padding:0; }
+  body.mobile-layout .ctl-row.play button svg.ic { width:1.7em; height:1.7em; }
+  body.mobile-layout .controls #toggleBtn { min-height:60px; border-radius:16px; font-size:18px; }
+  body.mobile-layout.icons-only .ctl-row.tools button { min-height:46px; }
+  body.mobile-layout .drawer {
+    position:fixed; z-index:30; left:0; right:0; bottom:0; top:auto; width:auto; height:min(78dvh, 640px);
+    border-radius:20px 20px 0 0; border-bottom:0; box-shadow:0 -20px 60px rgba(0,0,0,.45);
+  }
+  body.mobile-layout .drawer-head::before { content:""; position:absolute; left:50%; top:6px; width:40px; height:4px; margin-left:-20px; border-radius:4px; background:var(--line); }
+  body.mobile-layout .drawer-head { position:relative; padding-top:16px; }
+  body.mobile-layout .drawer-foot { display:flex; }
+  body.mobile-layout.drawer-open .backdrop, body.compact.drawer-open .backdrop { display:block; position:fixed; inset:0; z-index:29; background:rgba(0,0,0,.35); }
+  body.mobile-layout .dlg-head h2 { font-size:20px; }
+
   @media (max-width:760px) {
-    header .actions .lbl { display:none; }
     .help-body { flex-direction:column; }
-    .help-nav { flex:0 0 auto; flex-direction:row; flex-wrap:wrap; border-right:0; border-bottom:1px solid var(--line); max-height:120px; }
+    .help-nav { flex:0 0 auto; flex-direction:row; flex-wrap:wrap; border-right:0; border-bottom:1px solid var(--line); max-height:124px; }
     .help-nav button { font-size:13px; min-height:30px; padding:3px 8px; }
     .help-content { padding:14px 16px 20px; }
+    .about { padding:18px; }
+    .about-top { gap:14px; }
+    .about-logo { width:72px; height:72px; }
     .about-grid { grid-template-columns:1fr; gap:2px; }
+    .about-dua { grid-template-columns:1fr; }
     .about-grid dd { margin-bottom:6px; }
+    .modal { padding:8px; }
+    .modal-box.wide { height:calc(100dvh - 16px); }
   }
+  @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
 </style>
 </head>
 <body>
-<div class="wrap" id="wrap">
-  <header>
-    <div class="title">
-      <h1>Metin Okuyucu</h1>
-      <span class="byline">v4 · Berkay Çelik</span>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7.5A2.5 2.5 0 0 1 5.5 5H9l2 2.2h7.5A2.5 2.5 0 0 1 21 9.7v7.8a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-pen" viewBox="0 0 24 24"><path d="M4 20h4L19.5 8.5a2.1 2.1 0 0 0-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M9 7V4.5h6V7M6 7l1 12.5h10L18 7"/></symbol>
+    <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.6v.4"/><path d="M12 16.8v.01" stroke-width="2.4"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><path d="M12 7.6v.01" stroke-width="2.4"/></symbol>
+    <symbol id="i-caret" viewBox="0 0 24 24"><path d="M12 4v16M8.5 4h7M8.5 20h7"/><path d="M4 12h3M17 12h3"/></symbol>
+    <symbol id="i-select" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2.5" stroke-dasharray="3 2.6"/><path d="M8.5 10h7M8.5 14h5"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L12 16.9l-5.2 2.7 1-5.8-4.3-4.1 5.9-.9z"/></symbol>
+    <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.2"/></symbol>
+    <symbol id="i-first" viewBox="0 0 24 24"><path d="M6.5 5v14"/><path d="M18 5.5L9.5 12l8.5 6.5z"/></symbol>
+    <symbol id="i-prev" viewBox="0 0 24 24"><path d="M15.5 5.5L7 12l8.5 6.5z"/></symbol>
+    <symbol id="i-next" viewBox="0 0 24 24"><path d="M8.5 5.5L17 12l-8.5 6.5z"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 4.8v14.4L19 12z" fill="currentColor"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6.5" y="5" width="3.6" height="14" rx="1" fill="currentColor"/><rect x="13.9" y="5" width="3.6" height="14" rx="1" fill="currentColor"/></symbol>
+    <symbol id="i-replay" viewBox="0 0 24 24"><path d="M4.5 12a7.5 7.5 0 1 0 2.2-5.3"/><path d="M4.5 4.5V9H9"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h8"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-reader" viewBox="0 0 24 24"><path d="M3 5.5h5.5A3.5 3.5 0 0 1 12 9v10.5a2.5 2.5 0 0 0-2.5-2.5H3z"/><path d="M21 5.5h-5.5A3.5 3.5 0 0 0 12 9v10.5a2.5 2.5 0 0 1 2.5-2.5H21z"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11v17l-5.5-3.8-5.5 3.8z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-dict" viewBox="0 0 24 24"><path d="M5 18.5V6a2.5 2.5 0 0 1 2.5-2.5H19v13H7.5A2.5 2.5 0 0 0 5 19a2.5 2.5 0 0 0 2.5 2.5H19"/><path d="M9 12.5l2-5 2 5M9.7 11h2.6"/></symbol>
+    <symbol id="i-volume" viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.8a7.5 7.5 0 0 1 0 10.4"/></symbol>
+    <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 0 17c1 0 1.6-.7 1.6-1.5 0-1-.8-1.4-.8-2.3 0-.9.7-1.6 1.6-1.6h2.1a4 4 0 0 0 4-4c0-4.3-3.8-7.6-8.5-7.6z"/><circle cx="7.6" cy="11.5" r="1.1" fill="currentColor"/><circle cx="10.2" cy="7.7" r="1.1" fill="currentColor"/><circle cx="14.8" cy="7.9" r="1.1" fill="currentColor"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6.5h9M17 6.5h3M4 12h3M11 12h9M4 17.5h11M19 17.5h1"/><circle cx="15" cy="6.5" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="17.5" r="2"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 15.5v-11M7.5 9L12 4.5 16.5 9M5 19.5h14"/></symbol>
+    <symbol id="i-undo" viewBox="0 0 24 24"><path d="M9 14.5L4 9.5l5-5"/><path d="M4 9.5h10.5a5.5 5.5 0 0 1 0 11H11"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 3.5h8l4.5 4.5v12.5H6z"/><path d="M14 3.5V8h4.5M9 13h6M9 16.5h6"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark" role="img" aria-label="Seslioku logosu"></div>
+      <h1 class="brand-word" aria-label="Seslioku"><span class="sr-only">Seslioku</span></h1>
     </div>
     <div class="actions">
-      <button id="openBtn" type="button" title="Dosya aç (Ctrl+O). Dosyayı sayfaya sürükleyip bırakabilirsin."><span class="ic">📂</span><span class="lbl">Dosya aç</span></button>
-      <button id="viewBtn" type="button" title="Okuma görünümü ile düzenleme arasında geç (Esc)"><span class="ic">👁</span><span class="lbl">Okuma görünümü</span></button>
-      <button id="clearBtn" type="button" title="Metni temizle (E). Geri alınabilir."><span class="ic">🗑</span><span class="lbl">Temizle</span></button>
-      <button id="helpBtn" type="button" title="Yardım (F1)"><span class="ic">?</span><span class="lbl">Yardım</span></button>
-      <button id="aboutBtn" type="button" title="Hakkında"><span class="ic">ⓘ</span><span class="lbl">Hakkında</span></button>
+      <button id="openBtn" type="button" class="primary" title="Dosya aç (Ctrl+O). Dosyayı sayfaya sürükleyip bırakabilirsin."><svg class="ic"><use href="#i-folder"/></svg><span class="lbl">Dosya aç</span></button>
+      <button id="viewBtn" type="button" title="Okuma görünümü ile düzenleme arasında geç (Esc)"><svg class="ic"><use href="#i-eye"/></svg><span class="lbl">Okuma görünümü</span></button>
+      <button id="clearBtn" type="button" class="desk-only" title="Metni temizle (E). Geri alınabilir."><svg class="ic"><use href="#i-trash"/></svg><span class="lbl">Temizle</span></button>
+      <button id="helpBtn" type="button" class="desk-only" title="Yardım (F1)"><svg class="ic"><use href="#i-help"/></svg><span class="lbl">Yardım</span></button>
+      <button id="aboutBtn" type="button" class="desk-only" title="Hakkında"><svg class="ic"><use href="#i-info"/></svg><span class="lbl">Hakkında</span></button>
+      <button id="menuBtn" type="button" title="Ayarlar ve listeler" aria-controls="drawer" aria-expanded="false"><svg class="ic"><use href="#i-sliders"/></svg><span class="lbl">Ayarlar</span></button>
     </div>
   </header>
 
-  <div class="toolbar controls" role="toolbar" aria-label="Sesli okuma kontrolleri">
-    <div class="group tools" aria-label="Okuma araçları">
-      <button id="readFromCaretBtn" type="button" aria-label="İmleçten oku" title="İmleçten oku: düzenleyicide imlecin bulunduğu cümleden başlar"><span class="ic">⌖</span><span class="lbl">İmleçten oku</span></button>
-      <button id="readSelectionBtn" type="button" aria-label="Seçili metni oku" title="Seçili metni oku"><span class="ic">▣</span><span class="lbl">Seçili metni oku</span></button>
-      <button id="markBtn" type="button" aria-label="İşaretle" title="İşaretle: cümleyi gözden geçirmek üzere işaretler (M)"><span class="ic">★</span><span class="lbl">İşaretle</span></button>
-      <button id="stopBtn" type="button" aria-label="Durdur" title="Durdur ve düzenleme moduna dön (Esc)"><span class="ic">■</span><span class="lbl">Durdur</span></button>
-    </div>
-    <div class="group play" aria-label="Oynatma">
-      <button id="readFromStartBtn" type="button" aria-label="Baştan oku" title="Tümünü en baştan oku (A)"><span class="ic">⏮&#xFE0E;</span><span class="lbl">Baştan</span></button>
-      <button id="prevBtn" type="button" aria-label="Önceki cümle" title="Önceki cümle (Sol ok)"><span class="ic">◁</span><span class="lbl">Önceki</span></button>
-      <button id="toggleBtn" class="primary" type="button" aria-label="Oku" title="Oku / Duraklat / Devam et (Boşluk)"><span class="ic">▶&#xFE0E;</span><span class="lbl">Oku</span></button>
-      <button id="nextBtn" type="button" aria-label="Sonraki cümle" title="Sonraki cümle (Sağ ok)"><span class="lbl">Sonraki</span><span class="ic">▷</span></button>
-      <button id="restartSentenceBtn" type="button" aria-label="Cümleyi baştan oku" title="Cümleyi baştan oku (R)"><span class="ic">↻</span><span class="lbl">Cümleyi baştan oku</span></button>
-    </div>
-  </div>
+  <nav class="sidebar" aria-label="Bölümler">
+    <button type="button" class="nav-item sel" data-view=""><svg class="ic"><use href="#i-reader"/></svg>Metin okuyucu</button>
+    <button type="button" class="nav-item" data-view="marks"><svg class="ic"><use href="#i-bookmark"/></svg>İşaretli cümleler<span class="count marks-count">0</span></button>
+    <button type="button" class="nav-item" data-view="history"><svg class="ic"><use href="#i-clock"/></svg>Okuma geçmişi</button>
+    <button type="button" class="nav-item" data-view="dict"><svg class="ic"><use href="#i-dict"/></svg>Kısaltma sözlüğü</button>
+    <button type="button" class="nav-item" data-view="voice"><svg class="ic"><use href="#i-volume"/></svg>Ses ve okuma</button>
+    <button type="button" class="nav-item" data-view="look"><svg class="ic"><use href="#i-palette"/></svg>Görünüm</button>
+  </nav>
 
-  <div class="current">
-    <div class="current-head">
+  <main class="main" id="main">
+    <div class="controls card" role="toolbar" aria-label="Sesli okuma kontrolleri">
+      <div class="ctl-row tools" aria-label="Okuma araçları">
+        <button id="readFromCaretBtn" type="button" aria-label="İmleçten oku" title="İmleçten oku: düzenleyicide imlecin bulunduğu cümleden başlar"><svg class="ic"><use href="#i-caret"/></svg><span class="lbl">İmleçten oku</span></button>
+        <button id="readSelectionBtn" type="button" aria-label="Seçili metni oku" title="Seçili metni oku"><svg class="ic"><use href="#i-select"/></svg><span class="lbl">Seçili metni oku</span></button>
+        <button id="markBtn" type="button" aria-label="İşaretle" title="İşaretle: cümleyi gözden geçirmek üzere işaretler (M)"><svg class="ic"><use href="#i-star"/></svg><span class="lbl">İşaretle</span></button>
+        <button id="stopBtn" type="button" aria-label="Durdur" title="Durdur ve düzenleme moduna dön (Esc)"><svg class="ic"><use href="#i-stop"/></svg><span class="lbl">Durdur</span></button>
+      </div>
+      <div class="ctl-row play" aria-label="Oynatma">
+        <button id="readFromStartBtn" type="button" aria-label="Baştan oku" title="Tümünü en baştan oku (A)"><svg class="ic"><use href="#i-first"/></svg><span class="lbl">Baştan</span></button>
+        <button id="prevBtn" type="button" aria-label="Önceki cümle" title="Önceki cümle (Sol ok)"><svg class="ic"><use href="#i-prev"/></svg><span class="lbl">Önceki</span></button>
+        <button id="toggleBtn" class="primary" type="button" aria-label="Oku" title="Oku / Duraklat / Devam et (Boşluk)"><svg class="ic"><use href="#i-play"/></svg><span class="lbl">Oku</span></button>
+        <button id="nextBtn" type="button" aria-label="Sonraki cümle" title="Sonraki cümle (Sağ ok)"><span class="lbl">Sonraki</span><svg class="ic"><use href="#i-next"/></svg></button>
+        <button id="restartSentenceBtn" type="button" aria-label="Cümleyi baştan oku" title="Cümleyi baştan oku (R)"><svg class="ic"><use href="#i-replay"/></svg><span class="lbl">Yinele</span></button>
+      </div>
+    </div>
+
+    <div class="current card">
       <div class="current-label">Okunacak / okunan cümle</div>
-      <button id="copySentenceBtn" type="button" title="Bu cümleyi kopyala (C)">⧉ Kopyala</button>
+      <div id="currentSentence" aria-live="off">Metin eklediğinde cümle burada görünür.</div>
+      <button id="copySentenceBtn" type="button" title="Bu cümleyi kopyala (C)" aria-label="Cümleyi kopyala"><svg class="ic"><use href="#i-copy"/></svg><span class="lbl">Kopyala</span></button>
     </div>
-    <div id="currentSentence">Metin eklediğinde cümle burada görünür.</div>
-  </div>
 
-  <textarea id="editor" class="editor" spellcheck="false" aria-label="Yazılabilir metin alanı" placeholder="Metnini buraya yaz ya da yapıştır… Dosyayı da bu alana sürükleyip bırakabilirsin (PDF, Word, EPUB, ODT, RTF, TXT, HTML, Markdown)."></textarea>
-  <div id="readerView" class="reader-view" aria-label="Okuma görünümü"></div>
+    <textarea id="editor" class="editor" spellcheck="false" aria-label="Yazılabilir metin alanı" placeholder="Metnini buraya yaz ya da yapıştır… Dosyayı da bu alana sürükleyip bırakabilirsin (PDF, Word, EPUB, ODT, RTF, TXT, HTML, Markdown)."></textarea>
+    <div id="readerView" class="reader-view" aria-label="Okuma görünümü"></div>
 
-  <div class="stats"><span id="position">Cümle: 0 / 0</span><span id="docName" class="doc"></span></div>
+    <div class="infobar">
+      <div class="stats"><span id="position">Cümle: 0 / 0</span><span id="docName" class="doc"></span></div>
+      <div class="status"><span id="saveStatus"></span><button id="undoBtn" type="button" hidden><svg class="ic"><use href="#i-undo"/></svg>Geri al</button></div>
+    </div>
+  </main>
 
-  <div class="panels">
-    <details class="panel" id="settingsPanel">
-      <summary>⚙ Ses ve okuma</summary>
-      <div class="panel-body">
-        <div class="row">
-          <label>Ses <select id="voiceSelect" aria-label="Ses seçimi"><option>Sesler yükleniyor…</option></select></label>
-          <span id="voiceBadge" class="badge"></span>
+  <div class="backdrop" id="backdrop"></div>
+  <section class="drawer card" id="drawer" aria-label="Ayarlar ve listeler">
+    <div class="drawer-head">
+      <div class="tabs" role="tablist" id="drawerTabs">
+        <button type="button" data-view="voice"><svg class="ic"><use href="#i-volume"/></svg>Ses</button>
+        <button type="button" data-view="look"><svg class="ic"><use href="#i-palette"/></svg>Görünüm</button>
+        <button type="button" data-view="dict"><svg class="ic"><use href="#i-dict"/></svg>Sözlük</button>
+        <button type="button" data-view="marks"><svg class="ic"><use href="#i-bookmark"/></svg>İşaretler <span class="marks-count" id="marksCount">0</span></button>
+        <button type="button" data-view="history"><svg class="ic"><use href="#i-clock"/></svg>Geçmiş</button>
+      </div>
+      <button type="button" class="icon-btn soft" id="drawerClose" title="Kapat (Esc)" aria-label="Kapat"><svg class="ic"><use href="#i-x"/></svg></button>
+    </div>
+    <div class="drawer-body">
+
+      <div class="view" data-view="voice">
+        <h3>Ses ve okuma</h3>
+        <div class="stack">
+          <div class="sub">Ses kaynağı</div>
+          <div class="seg" id="engineSeg">
+            <button type="button" data-engine="web">Tarayıcının sesleri</button>
+            <button type="button" data-engine="azure">Azure doğal sesleri</button>
+          </div>
         </div>
-        <p class="note" id="voiceNote"></p>
+        <div class="stack" id="webVoiceBox">
+          <label class="grow">Ses <select id="voiceSelect" aria-label="Ses seçimi"><option>Sesler yükleniyor…</option></select></label>
+          <span><span id="voiceBadge" class="badge"></span></span>
+          <p class="note" id="voiceNote"></p>
+        </div>
+        <div class="box" id="azBox" hidden>
+          <p class="note">Edge'deki Ahmet, Emel ve çok dilli sesler Microsoft'un <b>Azure Konuşma</b> hizmetinden gelir. Ücretsiz bir Azure anahtarı girersen bu sesleri <b>telefonda ve her tarayıcıda</b> dinleyebilirsin. Ücretsiz katman ayda 500.000 karakter içerir (aşağı yukarı 70.000 kelime). Nasıl alınacağı Yardım › Telefonda kullanım bölümünde.</p>
+          <div class="row">
+            <label class="grow">Bölge <input id="azRegion" type="text" list="azRegions" placeholder="westeurope" autocomplete="off" spellcheck="false"></label>
+            <datalist id="azRegions"><option value="westeurope"><option value="northeurope"><option value="germanywestcentral"><option value="francecentral"><option value="uksouth"><option value="swedencentral"><option value="eastus"><option value="westus2"></datalist>
+            <label class="grow">Anahtar <input id="azKey" type="password" placeholder="Azure Konuşma anahtarı" autocomplete="off" spellcheck="false"></label>
+          </div>
+          <label class="grow">Ses <select id="azVoice" aria-label="Azure sesi"></select></label>
+          <div class="row"><button id="azTestBtn" type="button">Bağlantıyı sına</button><span class="note" id="azStatus"></span></div>
+          <p class="note">☁ Bu kipte okunan cümleler seslendirme için Microsoft Azure'a gönderilir. Anahtar yalnızca bu cihazda, tarayıcının yerel hafızasında saklanır ve yedek dosyasına yazılmaz.</p>
+        </div>
         <div class="row">
           <label>Hız <span id="rateValue">1,0×</span>
             <input id="rate" type="range" min="0.5" max="2" step="0.05" value="1"></label>
@@ -348,27 +566,23 @@
           <label>Paragraf arası <span id="paraPauseValue">600 ms</span>
             <input id="paraPause" type="range" min="0" max="3000" step="100" value="600"></label>
         </div>
-        <div class="row">
-          <label><input id="optRoman" type="checkbox" checked> Roma rakamlarını sıra sayısı olarak oku (XX. → yirminci)</label>
-          <label><input id="optAbbr" type="checkbox" checked> Kısaltmaları açarak oku (sözlükten)</label>
-        </div>
+        <div class="sub">Telefonda</div>
+        <label><input id="optBg" type="checkbox" checked> Ekran kilitlenince ya da başka uygulamaya geçince okumaya devam etmeyi dene (kilit ekranında oynat/duraklat/ileri/geri düğmeleri görünür)</label>
+        <div class="sub">Okunuş</div>
+        <label><input id="optRoman" type="checkbox" checked> Roma rakamlarını sıra sayısı olarak oku (XX. → yirminci)</label>
+        <label><input id="optAbbr" type="checkbox" checked> Kısaltmaları açarak oku (sözlükten)</label>
         <div class="row">
           <label><input id="optLong" type="checkbox" checked> Uzun cümleleri işaretle</label>
           <label>Eşik <input id="longMax" type="number" min="10" max="200" step="1" value="40"> kelime</label>
         </div>
-        <div class="row">
-          <label><input id="optFootnotes" type="checkbox"> Word ve ODT dosyalarında dipnotları metnin sonuna ekle</label>
-        </div>
+        <label><input id="optFootnotes" type="checkbox"> Word ve ODT dosyalarında dipnotları metnin sonuna ekle</label>
       </div>
-    </details>
 
-    <details class="panel" id="appearancePanel">
-      <summary>🎨 Görünüm</summary>
-      <div class="panel-body">
-        <div class="sub">Tema</div>
-        <div class="swatches" id="themeSwatches"></div>
+      <div class="view" data-view="look">
+        <h3>Görünüm</h3>
+        <div id="themeSwatches" class="stack"></div>
+        <div class="sub">Özel renkler</div>
         <div class="row">
-          <label>Özel renkler:</label>
           <label>Arka plan <input id="bgColor" type="color" aria-label="Arka plan rengi"></label>
           <label>Yazı <input id="textColor" type="color" aria-label="Yazı rengi"></label>
           <label>Vurgu <input id="accentColor" type="color" aria-label="Vurgu rengi"></label>
@@ -378,7 +592,7 @@
 
         <div class="sub">Yazı</div>
         <div class="row">
-          <label>Yazı tipi <select id="fontFamily" aria-label="Yazı tipi"></select></label>
+          <label class="grow">Yazı tipi <select id="fontFamily" aria-label="Yazı tipi"></select></label>
           <label>Kalınlık
             <select id="fontWeight" aria-label="Yazı kalınlığı">
               <option value="300">İnce</option><option value="400">Normal</option>
@@ -403,33 +617,32 @@
             <input id="letterSpacing" type="range" min="-0.02" max="0.15" step="0.01" value="0"></label>
           <label>Kelime aralığı <span id="wordSpacingValue">0</span>
             <input id="wordSpacing" type="range" min="0" max="0.6" step="0.05" value="0"></label>
-          <label>Satır genişliği
-            <select id="measure" aria-label="Satır genişliği">
-              <option value="100%">Tam genişlik</option><option value="55ch">Dar (55 karakter)</option>
-              <option value="70ch">Kitap (70 karakter)</option><option value="85ch">Orta (85 karakter)</option>
-              <option value="100ch">Geniş (100 karakter)</option>
-            </select>
-          </label>
         </div>
+        <label>Satır genişliği
+          <select id="measure" aria-label="Satır genişliği">
+            <option value="100%">Tam genişlik</option><option value="55ch">Dar (55 karakter)</option>
+            <option value="70ch">Kitap (70 karakter)</option><option value="85ch">Orta (85 karakter)</option>
+            <option value="100ch">Geniş (100 karakter)</option>
+          </select>
+        </label>
 
         <div class="sub">Düzen</div>
         <div class="row">
           <label>Düzen
             <select id="layoutSelect" aria-label="Düzen">
+              <option value="auto">Otomatik (ekrana göre)</option>
               <option value="desktop">Masaüstü</option>
               <option value="mobile">Mobil (düğmeler altta)</option>
             </select>
           </label>
-          <label><input id="optIcons" type="checkbox"> Okuma düğmelerinde yalnızca simge göster (daha büyük düğmeler)</label>
-          <button id="resetAppearanceBtn" type="button">Görünümü sıfırla</button>
+          <label><input id="optIcons" type="checkbox"> Okuma düğmelerinde yalnızca simge göster</label>
         </div>
+        <div class="row"><button id="resetAppearanceBtn" type="button">Görünümü sıfırla</button></div>
         <p class="note">Arayüz pencere boyutuna göre kendiliğinden ölçeklenir; hangi ekranda olursan ol bütün düğmeler kaydırmadan görünür.</p>
       </div>
-    </details>
 
-    <details class="panel" id="dictPanel">
-      <summary>📖 Kısaltma sözlüğü</summary>
-      <div class="panel-body">
+      <div class="view" data-view="dict">
+        <h3>Kısaltma sözlüğü</h3>
         <p class="note">Her satıra <code>kısaltma = okunuşu</code> yaz. Büyük/küçük harfe duyarlıdır. Uzun kısaltmalar önce eşleşir. Sözlükteki noktalı kısaltmalar cümle bölmede de dikkate alınır: “s. 45” iki cümleye ayrılmaz.</p>
         <textarea id="dictText" spellcheck="false" aria-label="Kısaltma sözlüğü"></textarea>
         <div class="row">
@@ -437,30 +650,47 @@
           <button id="dictResetBtn" type="button">Varsayılana dön</button>
         </div>
       </div>
-    </details>
 
-    <details class="panel" id="marksPanel">
-      <summary>★ İşaretli cümleler (<span id="marksCount">0</span>)</summary>
-      <div class="panel-body">
-        <p class="note" id="marksEmpty">Henüz işaretli cümle yok. Dinlerken sorunlu bir cümlede <b>M</b> tuşuna bas.</p>
+      <div class="view" data-view="marks">
+        <h3>İşaretli cümleler</h3>
+        <p class="note" id="marksEmpty">Henüz işaretli cümle yok. Dinlerken sorunlu bir cümlede <b>★ İşaretle</b> düğmesine ya da <b>M</b> tuşuna bas.</p>
         <ol class="marks-list" id="marksList"></ol>
         <div class="row">
-          <button id="marksCopyBtn" type="button">Listeyi kopyala</button>
-          <button id="marksClearBtn" type="button">İşaretleri temizle</button>
+          <button id="marksCopyBtn" type="button"><svg class="ic"><use href="#i-copy"/></svg>Listeyi kopyala</button>
+          <button id="marksClearBtn" type="button"><svg class="ic"><use href="#i-trash"/></svg>İşaretleri temizle</button>
         </div>
       </div>
-    </details>
-  </div>
 
-  <div class="status"><span id="saveStatus"></span><button id="undoBtn" type="button" hidden>↶ Geri al</button></div>
+      <div class="view" data-view="history">
+        <h3>Okuma geçmişi</h3>
+        <p class="note">Son açtığın metinler ve kaldığın yer. Bir metne dönünce okuma kaldığın cümleden sürer. Geçmiş yalnızca bu tarayıcıda tutulur.</p>
+        <p class="note" id="historyEmpty">Henüz kayıt yok. Bir dosya açtığında ya da metin yapıştırdığında burada görünür.</p>
+        <ul class="hist-list" id="historyList"></ul>
+        <div class="row"><button id="historyClearBtn" type="button"><svg class="ic"><use href="#i-trash"/></svg>Geçmişi temizle</button></div>
+        <div class="sub">Yedekleme</div>
+        <p class="note">Ayarlarını, sözlüğünü, işaretlerini, geçmişini ve açık metni tek bir dosyaya kaydedip başka bir tarayıcıya ya da cihaza taşıyabilirsin.</p>
+        <div class="row">
+          <button id="exportBtn" type="button"><svg class="ic"><use href="#i-download"/></svg>Yedeği indir</button>
+          <button id="importBtn" type="button"><svg class="ic"><use href="#i-upload"/></svg>Yedekten geri yükle</button>
+        </div>
+      </div>
+
+    </div>
+    <div class="drawer-foot">
+      <button type="button" id="clearBtnM"><svg class="ic"><use href="#i-trash"/></svg>Temizle</button>
+      <button type="button" id="helpBtnM"><svg class="ic"><use href="#i-help"/></svg>Yardım</button>
+      <button type="button" id="aboutBtnM"><svg class="ic"><use href="#i-info"/></svg>Hakkında</button>
+    </div>
+  </section>
 </div>
 
 <input id="fileInput" type="file" hidden multiple
   accept=".txt,.text,.md,.markdown,.pdf,.docx,.odt,.epub,.rtf,.html,.htm,.xhtml,.csv,.log,.srt,.vtt,text/plain,application/pdf">
+<input id="importInput" type="file" hidden accept=".json,application/json">
 
 <div class="drop-zone" id="dropZone" hidden>
   <div class="drop-card">
-    <div class="big">📄</div>
+    <svg class="ic"><use href="#i-file"/></svg>
     <h2>Dosyayı buraya bırak</h2>
     <p>PDF, Word (.docx), EPUB, ODT, RTF, TXT, HTML ve Markdown dosyaları okunur.<br>Metin, eskisinin yerine geçer; istersen geri alabilirsin.</p>
   </div>
@@ -480,14 +710,14 @@
 <!-- Yardım -->
 <div class="modal" id="helpModal" hidden>
   <div class="modal-box wide" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
-    <div class="dlg-head"><h2 id="helpTitle">Metin Okuyucu · Yardım</h2><button type="button" data-close>Kapat</button></div>
+    <div class="dlg-head"><h2 id="helpTitle">Seslioku · Yardım</h2><button type="button" data-close class="icon-btn" aria-label="Kapat" title="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div class="help-body">
       <nav class="help-nav" id="helpNav" aria-label="Yardım bölümleri"></nav>
       <div class="help-content" id="helpContent">
 
 <section data-title="1. Başlarken">
 <h3>Başlarken</h3>
-<p>Metin Okuyucu, uzun akademik metinleri <b>cümle cümle</b> sesli okuyan bir okuma ve redaksiyon aracıdır. Okunan cümlenin altı çizilir, okunan kelime renkle vurgulanır. Amaç, yazdığın metni kulakla gözden geçirmek: göz atladığı bir tekrar, aksayan bir cümle ya da eksik bir ek, sesli okununca hemen fark edilir.</p>
+<p>Seslioku, uzun metinleri <b>cümle cümle</b> sesli okuyan bir okuma ve redaksiyon aracıdır. Okunan cümlenin altı çizilir, okunan kelime renkle vurgulanır. Amaç, yazdığın metni kulakla gözden geçirmek: göz atladığı bir tekrar, aksayan bir cümle ya da eksik bir ek, sesli okununca hemen fark edilir.</p>
 <h4>Üç adımda kullanım</h4>
 <ol>
 <li>Metnini yapıştır (<kbd>V</kbd>) ya da bir dosyayı sayfaya <b>sürükleyip bırak</b>.</li>
@@ -496,11 +726,11 @@
 </ol>
 <h4>Ekranın bölümleri</h4>
 <ul>
-<li><b>Üstte</b>: dosya açma, görünüm değiştirme, temizleme, yardım ve hakkında düğmeleri.</li>
-<li><b>Okuma düğmeleri</b>: baştan oku, önceki/sonraki cümle, oku/duraklat, cümleyi yinele, işaretle, durdur.</li>
+<li><b>Üstte</b>: dosya açma, okuma/düzenleme görünümü, temizleme, yardım, hakkında ve ayarlar.</li>
+<li><b>Solda</b> (geniş ekranda): işaretli cümleler, okuma geçmişi, kısaltma sözlüğü, ses ve görünüm ayarları. Dar ekranda ve telefonda bunlar <b>Ayarlar</b> düğmesinin altındadır.</li>
+<li><b>Okuma düğmeleri</b>: en sık kullanılan <b>Oku / Duraklat</b> ortada ve büyüktür; iki yanında önceki/sonraki cümle, baştan oku ve cümleyi yinele bulunur. Üst sırada imleçten oku, seçili metni oku, işaretle ve durdur yer alır. Telefonda bu düğmeler başparmağın kolayca eriştiği alta iner.</li>
 <li><b>Okunan cümle kutusu</b>: o an okunan cümle burada da görünür; <b>Kopyala</b> ile tek tıkla alırsın.</li>
 <li><b>Metin alanı</b>: düzenleme ve okuma görünümleri arasında <kbd>Esc</kbd> ile geçilir.</li>
-<li><b>Paneller</b>: ses ve okuma ayarları, görünüm, kısaltma sözlüğü ve işaretli cümleler.</li>
 </ul>
 <div class="tip">Kaldığın yer, metnin ve bütün ayarların bu tarayıcıda kendiliğinden saklanır. Sayfayı kapatıp açtığında aynı cümleden devam edersin.</div>
 </section>
@@ -518,14 +748,14 @@
 <table>
 <tr><th>Biçim</th><th>Notlar</th></tr>
 <tr><td>PDF</td><td>Seçilebilir metin içeren PDF'ler. Satır sonundaki tirelemeler birleştirilir, tek başına duran sayfa numaraları atlanır, paragraflar korunur. Taranmış (görüntü) PDF'lerde metin yoktur. PDF okuyucusu ilk PDF'te bir kez internetten yüklenir.</td></tr>
-<tr><td>Word (.docx)</td><td>Paragraflar, başlıklar ve tablolar. Silinmiş izlenen değişiklikler okunmaz. Dipnotlar istersen metnin sonuna eklenir (Ses ve okuma paneli).</td></tr>
+<tr><td>Word (.docx)</td><td>Paragraflar, başlıklar ve tablolar. Silinmiş izlenen değişiklikler okunmaz. Dipnotlar istersen metnin sonuna eklenir (Ses ve okuma ayarları).</td></tr>
 <tr><td>EPUB</td><td>Bölümler kitaptaki okuma sırasıyla.</td></tr>
 <tr><td>ODT (LibreOffice)</td><td>Paragraflar ve başlıklar; dipnotlar isteğe bağlı.</td></tr>
 <tr><td>RTF</td><td>Biçimsiz metin olarak.</td></tr>
 <tr><td>TXT, Markdown, HTML, CSV, SRT</td><td>Türkçe karakterler UTF-8 ya da eski Windows Türkçe (1254) kodlamasında otomatik tanınır.</td></tr>
 </table>
 <p>Eski Word biçimi (.doc) desteklenmez; dosyayı Word'de açıp <b>.docx</b> olarak kaydetmen yeterli.</p>
-<div class="tip">Yeni metin yüklediğinde ya da metni temizlediğinde eski metin kaybolmaz: alttaki <b>↶ Geri al</b> düğmesi bir önceki metni geri getirir.</div>
+<div class="tip">Yeni metin yüklediğinde ya da metni temizlediğinde eski metin kaybolmaz: alttaki <b>Geri al</b> düğmesi bir önceki metni geri getirir. Daha eski metinlere <b>Okuma geçmişi</b>nden dönebilirsin.</div>
 </section>
 
 <section data-title="3. Okuma ve gezinme">
@@ -534,21 +764,23 @@
 <li><b>▶ Oku / ⏸ Duraklat / ▶ Devam et</b>: <kbd>Boşluk</kbd>. Duraklatınca son okunan kelimeden devam eder.</li>
 <li><b>Baştan</b>: metnin tamamını ilk cümleden okur (<kbd>A</kbd>).</li>
 <li><b>Önceki / Sonraki</b> cümle: <kbd>←</kbd> / <kbd>→</kbd>. Okuma sürerken basarsan okuma yeni cümleden kesintisiz devam eder.</li>
-<li><b>Cümleyi baştan oku</b>: <kbd>R</kbd>. Tökezlediğin cümleyi bir daha dinlemek için.</li>
-<li><b>Bir cümleye çift tıklamak</b> okumayı o cümleden başlatır.</li>
+<li><b>Yinele</b>: <kbd>R</kbd>. Okunan cümleyi baştan okur; Tökezlediğin cümleyi bir daha dinlemek için.</li>
+<li><b>Bir cümleye çift tıklamak</b> (telefonda çift dokunmak) okumayı o cümleden başlatır.</li>
 <li><b>İmleçten oku</b>: düzenleme görünümünde imlecin bulunduğu cümleden başlar.</li>
 <li><b>Seçili metni oku</b>: yalnızca seçtiğin bölümü okur.</li>
 <li><b>Durdur</b>: <kbd>Esc</kbd>. Okumayı bitirir ve imleci okunan cümleye koyarak düzenleme görünümüne döner; düzeltmeyi hemen yaparsın.</li>
 </ul>
 <h4>Duraklamalar</h4>
-<p><b>Ses ve okuma</b> panelinden cümle arası ve paragraf arası bekleme sürelerini ayarlayabilirsin. Paragraf arasına biraz daha uzun bir es koymak, metnin yapısını kulakla izlemeyi kolaylaştırır.</p>
-<p>Alttaki satır kaçıncı cümlede olduğunu, toplam kelime sayısını ve seçili hıza göre <b>kalan tahmini süreyi</b> gösterir.</p>
+<p><b>Ses ve okuma</b> ayarlarından cümle arası ve paragraf arası bekleme sürelerini ayarlayabilirsin. Paragraf arasına biraz daha uzun bir es koymak, metnin yapısını kulakla izlemeyi kolaylaştırır.</p>
+<p>Metin alanının altındaki satır kaçıncı cümlede olduğunu, toplam kelime sayısını ve seçili hıza göre <b>kalan tahmini süreyi</b> gösterir.</p>
+<h4>Okuma geçmişi</h4>
+<p>Açtığın son metinler, kaldığın cümle ve ilerleme çubuğuyla birlikte <b>Okuma geçmişi</b>nde listelenir. <b>Aç</b> düğmesi metni kaldığın yerden geri getirir. Çok büyük metinlerin yalnızca adı ve konumu saklanır.</p>
 </section>
 
 <section data-title="4. Sesler">
 <h3>Sesler</h3>
-<p>Metin Okuyucu, tarayıcının kendi seslendirme motorunu kullanır. Bu yüzden ses seçenekleri tarayıcıya göre değişir.</p>
-<h4>Önerilen: Microsoft Edge</h4>
+<p>Seslioku iki ses kaynağı kullanabilir: <b>tarayıcının kendi sesleri</b> (varsayılan, ücretsiz, ek ayar istemez) ve isteğe bağlı <b>Azure doğal sesleri</b> (kendi ücretsiz anahtarınla).</p>
+<h4>Bilgisayarda önerilen: Microsoft Edge</h4>
 <p>Edge, ücretsiz ve çok doğal sinir ağı sesleri sunar. Liste şu sırayla dizilir:</p>
 <ol>
 <li><b>Türkçe doğal sesler</b>: Ahmet ve Emel.</li>
@@ -559,28 +791,53 @@
 <p>Ses seçiminin yanında bir etiket görünür:</p>
 <ul>
 <li><b>☁ Bulut sesi</b>: Seslendirme, tarayıcı üreticisinin sunucusunda yapılır. Okunan cümleler bu sunucuya gönderilir (Edge'de Microsoft, Chrome'da Google). Ses kalitesi yüksektir, internet gerekir.</li>
-<li><b>💻 Cihaz sesi</b>: Seslendirme bilgisayarında yapılır; metin cihazdan çıkmaz.</li>
+<li><b>💻 Cihaz sesi</b>: Seslendirme cihazında yapılır; metin cihazdan çıkmaz.</li>
 </ul>
 <div class="tip">Yayımlanmamış bir metni dinlerken bu ayrımı bilmekte yarar var. Tamamen yerel çalışmak istersen listeden 💻 etiketli bir ses seç.</div>
 <h4>Hız ve perde</h4>
 <p>Hız 0,5× ile 2× arasında, perde 0,7 ile 1,3 arasında ayarlanır. Okuma sürerken değiştirirsen değişiklik son okunan kelimeden itibaren hemen uygulanır.</p>
 </section>
 
-<section data-title="5. Redaksiyon araçları">
+<section data-title="5. Telefonda kullanım">
+<h3>Telefonda kullanım</h3>
+<h4>Ana ekrana ekle</h4>
+<ul>
+<li><b>Android (Chrome, Edge)</b>: menüden <b>Ana ekrana ekle</b> ya da <b>Uygulamayı yükle</b>.</li>
+<li><b>iPhone, iPad (Safari)</b>: Paylaş düğmesi › <b>Ana Ekrana Ekle</b>.</li>
+</ul>
+<p>Seslioku böylece kendi simgesiyle, adres çubuğu olmadan tam ekran açılır. Sayfa bir kez açıldıktan sonra internet olmadan da çalışır.</p>
+<h4>Ekran kilitliyken okuma</h4>
+<p><b>Ses ve okuma</b> ayarlarındaki “Ekran kilitlenince okumaya devam etmeyi dene” açıkken Seslioku, okuma sürerken duyulmayacak kadar alçak bir arka plan sesi çalar. Telefon bu sayede sayfayı “ses çalan uygulama” sayar, okumayı arkada sürdürür ve <b>kilit ekranında oynat/duraklat/ileri/geri</b> düğmelerini gösterir.</p>
+<p>Tarayıcının kendi sesleriyle bu yöntem her telefonda çalışmayabilir; bazı Android sürümleri ve iPhone, ekran kilitlenince tarayıcının seslendirme motorunu yine durdurur. <b>En güvenilir yol Azure doğal sesleridir</b>: bu kipte okuma gerçek bir ses dosyası olarak çalındığı için ekran kilitliyken de, başka uygulamaya geçince de kesintisiz sürer.</p>
+<h4>Edge'in doğal sesleri telefonda neden yok?</h4>
+<p>Edge, Ahmet, Emel ve çok dilli sesleri yalnızca bilgisayar sürümünde web sayfalarına açar. Telefondaki Edge ve Chrome, telefonun kendi seslendirme motorunu (çoğunlukla Google) kullanır. Aynı sesleri telefonda dinlemenin resmî yolu, bu seslerin kaynağı olan <b>Azure Konuşma</b> hizmetidir.</p>
+<h4>Ücretsiz Azure anahtarı almak (bir kez, yaklaşık 10 dakika)</h4>
+<ol>
+<li><a href="https://azure.microsoft.com/free/" target="_blank" rel="noopener">azure.microsoft.com/free</a> adresinden ücretsiz bir Azure hesabı aç (kimlik doğrulaması için kart istenebilir; ücretsiz katmanda ücret alınmaz).</li>
+<li>Azure portalında <b>Kaynak oluştur</b> › “Speech” ara › <b>Speech service</b> (Konuşma hizmeti) › Oluştur.</li>
+<li>Bölge olarak <b>West Europe</b> seç, fiyat katmanında <b>Free F0</b>'ı seç.</li>
+<li>Kaynak açılınca <b>Keys and Endpoint</b> (Anahtarlar ve Uç Nokta) sayfasından <b>KEY 1</b>'i kopyala.</li>
+<li>Seslioku'da <b>Ses ve okuma › Azure doğal sesleri</b>'ni seç; bölgeye <code>westeurope</code>, anahtar alanına kopyaladığın anahtarı yapıştır, <b>Bağlantıyı sına</b>'ya bas.</li>
+</ol>
+<div class="tip">Ücretsiz katman ayda 500.000 karakter içerir. Bu, yaklaşık 70.000 kelimelik (aşağı yukarı 250 sayfalık) bir metni bir kez dinlemeye yeter. Seslioku aynı cümleyi tekrar dinlediğinde sesi yeniden istemez; önbellekten çalar.</div>
+<p>Azure kipinde de kısaltma sözlüğü, Roma rakamları, hız, perde ve duraklamalar aynen çalışır. Okunan kelime vurgusu bu kipte yaklaşık konuma göre ilerler.</p>
+</section>
+
+<section data-title="6. Redaksiyon araçları">
 <h3>Redaksiyon araçları</h3>
 <h4>İşaretleme</h4>
-<p>Dinlerken sorunlu bir cümlede <kbd>M</kbd> tuşuna bas ya da <b>★ İşaretle</b> düğmesini kullan. İşaretli cümleler sarı zeminle görünür ve <b>İşaretli cümleler</b> panelinde listelenir. Listede bir cümleye tıklarsan o cümleye gidersin; <b>Listeyi kopyala</b> ile hepsini numaralı olarak panoya alırsın.</p>
+<p>Dinlerken sorunlu bir cümlede <kbd>M</kbd> tuşuna bas ya da <b>★ İşaretle</b> düğmesini kullan. İşaretli cümleler sarı zeminle görünür ve <b>İşaretli cümleler</b> listesinde toplanır. Listede bir cümleye tıklarsan o cümleye gidersin; <b>Listeyi kopyala</b> ile hepsini numaralı olarak panoya alırsın.</p>
 <p>Bir cümleyi düzelttiğinde listede üstü çizili görünür: “bu cümle artık metinde yok”, yani düzeltilmiş demektir.</p>
 <h4>Uzun cümle uyarısı</h4>
 <p>Belirlediğin kelime sayısını (varsayılan 40) aşan cümlelerin altında kırmızı bir çizgi görünür. Fareyle üzerine gelince kelime sayısını gösterir.</p>
 <h4>Kopyalama</h4>
-<p><b>⧉ Kopyala</b> düğmesi ya da <kbd>C</kbd> tuşu okunan cümleyi panoya alır. Cümleyi Word'de aratıp bulmanın en hızlı yolu budur.</p>
+<p><b>Kopyala</b> düğmesi ya da <kbd>C</kbd> tuşu okunan cümleyi panoya alır. Cümleyi Word'de aratıp bulmanın en hızlı yolu budur.</p>
 </section>
 
-<section data-title="6. Akademik metin desteği">
+<section data-title="7. Akademik metin desteği">
 <h3>Akademik metin desteği</h3>
 <h4>Türkçe akademik metne uygun cümle bölme</h4>
-<p>Sıradan cümle bölücüler her noktada keser. Metin Okuyucu şu durumlarda cümleyi bölmez:</p>
+<p>Sıradan cümle bölücüler her noktada keser. Seslioku şu durumlarda cümleyi bölmez:</p>
 <ul>
 <li>Kaynak gösterme kısaltmaları: “s. 45”, “a.g.e.”, “vd.”, “bkz.”</li>
 <li>Unvanlar ve ad baş harfleri: “Prof. Dr.”, “M. Kemal”</li>
@@ -592,23 +849,24 @@
 <li>Kısaltmalar sözlükteki karşılığıyla okunur: “bkz.” → bakınız, “TBMM” → Te Be Me Me.</li>
 </ul>
 <h4>Kısaltma sözlüğü</h4>
-<p>Kendi kısaltmalarını <b>Kısaltma sözlüğü</b> panelinde her satıra bir tane gelecek biçimde ekle: <code>DPT = De Pe Te</code>. Sözlük büyük/küçük harfe duyarlıdır; <code>#</code> ile başlayan satırlar açıklamadır.</p>
+<p>Kendi kısaltmalarını <b>Kısaltma sözlüğü</b>ne her satıra bir tane gelecek biçimde ekle: <code>DPT = De Pe Te</code>. Sözlük büyük/küçük harfe duyarlıdır; <code>#</code> ile başlayan satırlar açıklamadır.</p>
 </section>
 
-<section data-title="7. Görünüm">
+<section data-title="8. Görünüm">
 <h3>Görünüm</h3>
 <ul>
-<li><b>Temalar</b>: koyu ve açık olmak üzere yirmiden fazla hazır tema, iki yüksek karşıtlık teması ve kendi renklerinle kuracağın <b>Özel</b> tema.</li>
+<li><b>Temalar</b>: varsayılan <b>Seslioku</b> (zümrüt ve eski altın) temasının yanında koyu ve açık olmak üzere kırktan fazla hazır tema, iki yüksek karşıtlık teması, sistemin açık/koyu ayarına uyan <b>Sisteme uy</b> seçeneği ve kendi renklerinle kuracağın <b>Özel</b> tema.</li>
 <li><b>Yazı tipi</b>: bilgisayarında kurulu olan yazı tipleri otomatik bulunur. “İnternetten” grubundaki okuma yazı tipleri (Literata, Merriweather, Atkinson Hyperlegible vb.) seçildiğinde Google Fonts'tan yüklenir.</li>
 <li><b>Boyut, satır aralığı, harf ve kelime aralığı, kalınlık</b>.</li>
 <li><b>Satır genişliği</b>: geniş ekranda satırlar çok uzarsa göz yorulur. “Kitap (70 karakter)” seçeneği basılı kitaptaki satır uzunluğuna yakındır.</li>
 <li><b>Hizalama</b>: sola yaslı ya da iki yana yaslı (Türkçe heceleme ile).</li>
-<li><b>Yalnızca simge</b>: okuma düğmelerindeki yazıları kaldırır, düğmeleri büyütür.</li>
+<li><b>Düzen</b>: “Otomatik” ekrana göre masaüstü ya da mobil düzeni seçer; istersen birini sabitleyebilirsin.</li>
+<li><b>Yalnızca simge</b>: okuma düğmelerindeki yazıları kaldırır, simgeleri büyütür.</li>
 </ul>
 <div class="tip">Arayüz pencere boyutuna göre kendiliğinden ölçeklenir. Küçük bir pencerede ya da bölünmüş ekranda bile bütün düğmeler kaydırmaya gerek kalmadan görünür.</div>
 </section>
 
-<section data-title="8. Klavye kısayolları">
+<section data-title="9. Klavye kısayolları">
 <h3>Klavye kısayolları</h3>
 <p>Tek tuşlu kısayollar metin alanının <b>dışındayken</b> çalışır (okuma görünümünde ya da metin alanından çıkınca). Metin alanındayken <kbd>Esc</kbd> seni okuma görünümüne geçirir.</p>
 <table>
@@ -622,30 +880,36 @@
 <tr><td><kbd>V</kbd></td><td>Panodaki metni yapıştır (eskisinin yerine geçer)</td></tr>
 <tr><td><kbd>E</kbd></td><td>Metni temizle (geri alınabilir)</td></tr>
 <tr><td><kbd>Ctrl+O</kbd></td><td>Dosya aç</td></tr>
-<tr><td><kbd>Esc</kbd></td><td>Okumayı durdur; okuma ve düzenleme görünümü arasında geç</td></tr>
+<tr><td><kbd>Esc</kbd></td><td>Ayarlar açıksa kapat; okumayı durdur; okuma ve düzenleme görünümü arasında geç</td></tr>
 <tr><td><kbd>F1</kbd></td><td>Bu yardım penceresi</td></tr>
 <tr><td>Çift tık</td><td>O cümleden okumaya başla</td></tr>
 </table>
-<p>Kısayollar Türkçe Q ve F klavyelerde harfin kendisine göre çalışır.</p>
+<p>Kısayollar Türkçe Q ve F klavyelerde harfin kendisine göre çalışır. Bluetooth kulaklık ve klavyelerdeki medya tuşları (oynat/duraklat, ileri, geri) da çalışır.</p>
 </section>
 
-<section data-title="9. Gizlilik ve veriler">
+<section data-title="10. Gizlilik ve veriler">
 <h3>Gizlilik ve veriler</h3>
 <ul>
-<li><b>Metnin saklandığı yer</b>: Yalnızca bu tarayıcının yerel hafızası. Metin herhangi bir sunucuya kaydedilmez, başka cihaza ya da tarayıcıya taşınmaz.</li>
-<li><b>Dosyalar</b>: Açtığın dosyalar tamamen tarayıcının içinde, bilgisayarında işlenir; hiçbir yere yüklenmez.</li>
-<li><b>Seslendirme</b>: <b>☁ Bulut sesi</b> seçiliyse okunan cümleler, sesi üretmesi için tarayıcı üreticisinin sunucusuna gider. <b>💻 Cihaz sesi</b> seçiliyse metin bilgisayardan çıkmaz.</li>
-<li><b>Dış bağlantılar</b>: Sayfa yalnızca iki durumda internete bağlanır: ilk PDF'te PDF okuyucusunu (Mozilla PDF.js) indirmek için ve “İnternetten” grubundan bir yazı tipi seçersen yazı tipini indirmek için. Bu isteklerle metnin gönderilmez.</li>
+<li><b>Metnin saklandığı yer</b>: Yalnızca bu tarayıcının yerel hafızası. Metin herhangi bir sunucuya kaydedilmez, başka cihaza ya da tarayıcıya kendiliğinden taşınmaz.</li>
+<li><b>Dosyalar</b>: Açtığın dosyalar tamamen tarayıcının içinde, cihazında işlenir; hiçbir yere yüklenmez.</li>
+<li><b>Seslendirme</b>: <b>☁ Bulut sesi</b> seçiliyse okunan cümleler, sesi üretmesi için tarayıcı üreticisinin sunucusuna gider. <b>Azure doğal sesleri</b> kipinde cümleler Microsoft Azure'a gider. <b>💻 Cihaz sesi</b> seçiliyse metin cihazdan çıkmaz.</li>
+<li><b>Azure anahtarı</b>: Yalnızca bu cihazda saklanır; yedek dosyasına yazılmaz.</li>
+<li><b>Dış bağlantılar</b>: Sayfa yalnızca şu durumlarda internete bağlanır: ilk PDF'te PDF okuyucusunu (Mozilla PDF.js) indirmek, “İnternetten” grubundan bir yazı tipi seçersen yazı tipini indirmek ve Azure kipinde ses üretmek için.</li>
+<li><b>Yedekleme</b>: <b>Okuma geçmişi › Yedeği indir</b> bütün verilerini tek bir dosyaya kaydeder; başka bir tarayıcıda <b>Yedekten geri yükle</b> ile açarsın.</li>
 </ul>
-<div class="tip">Tarayıcı verilerini temizlersen kayıtlı metin de silinir. Asıl metnini her zaman kendi dosyanda sakla; Metin Okuyucu bir okuma aracıdır, arşiv değil.</div>
+<div class="tip">Tarayıcı verilerini temizlersen kayıtlı metin de silinir. Asıl metnini her zaman kendi dosyanda sakla; Seslioku bir okuma aracıdır, arşiv değil.</div>
 </section>
 
-<section data-title="10. Sorun giderme">
+<section data-title="11. Sorun giderme">
 <h3>Sorun giderme</h3>
 <h4>Ses listesinde Ahmet, Emel ya da çok dilli sesler yok</h4>
-<p>Bu sesler yalnızca <b>Microsoft Edge</b>'de ve internet bağlantısı varken görünür. Chrome ya da Firefox'ta yalnızca o tarayıcının ve işletim sisteminin sesleri listelenir.</p>
+<p>Bu sesler yalnızca bilgisayardaki <b>Microsoft Edge</b>'de ve internet bağlantısı varken görünür. Chrome, Firefox ve telefon tarayıcılarında yalnızca o tarayıcının ve işletim sisteminin sesleri listelenir. Telefonda aynı sesler için <b>Telefonda kullanım</b> bölümüne bak.</p>
 <h4>Okuma birden duruyor ya da başlamıyor</h4>
 <p>Bulut seslerinde bağlantı kısa süreliğine koparsa okuma durabilir. <kbd>R</kbd> ile cümleyi yeniden başlat ya da başka bir ses seç.</p>
+<h4>Telefonda ekran kilitlenince okuma duruyor</h4>
+<p>“Ekran kilitlenince okumaya devam etmeyi dene” seçeneğinin açık olduğundan emin ol. Yine duruyorsa telefonun tarayıcı için pil tasarrufunu kısıtlıyor olabilir; Ayarlar › Uygulamalar › tarayıcı › Pil › <b>Kısıtlama yok</b>. Kesin çözüm Azure doğal sesleridir.</p>
+<h4>Azure: “anahtar ya da bölge geçersiz”</h4>
+<p>Bölge adını anahtarı aldığın kaynakla aynı yaz (örneğin <code>westeurope</code>, boşluksuz ve küçük harfle) ve anahtarın tamamını kopyaladığından emin ol.</p>
 <h4>PDF'ten gelen metin karışık</h4>
 <p>PDF bir sayfa düzeni biçimidir, metin biçimi değil. Çok sütunlu sayfalar, kenar notları ve dipnotlar metnin arasına karışabilir. Elinde aynı belgenin Word sürümü varsa onu açmak her zaman daha temiz sonuç verir.</p>
 <h4>“Pano izni verilmedi” uyarısı</h4>
@@ -662,33 +926,32 @@
 
 <!-- Hakkında -->
 <div class="modal" id="aboutModal" hidden>
-  <div class="modal-box wide" style="max-width:620px;height:auto" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
-    <div class="dlg-head"><h2 id="aboutTitle">Hakkında</h2><button type="button" data-close>Kapat</button></div>
+  <div class="modal-box wide" style="max-width:640px;height:auto" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+    <div class="dlg-head"><h2 id="aboutTitle">Hakkında</h2><button type="button" data-close class="icon-btn" aria-label="Kapat" title="Kapat"><svg class="ic"><use href="#i-x"/></svg></button></div>
     <div class="about">
       <div class="about-top">
-        <svg class="about-logo" viewBox="0 0 80 80" aria-hidden="true">
-          <rect x="2" y="2" width="76" height="76" rx="18" fill="var(--primary-bg)" stroke="var(--primary-border)" stroke-width="2"/>
-          <rect x="16" y="22" width="30" height="5" rx="2.5" fill="var(--text)" opacity=".9"/>
-          <rect x="16" y="33" width="24" height="5" rx="2.5" fill="var(--text)" opacity=".7"/>
-          <rect x="16" y="44" width="28" height="5" rx="2.5" fill="var(--word-bg)"/>
-          <rect x="16" y="55" width="18" height="5" rx="2.5" fill="var(--text)" opacity=".5"/>
-          <path d="M53 31 q6 9 0 18" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round"/>
-          <path d="M60 25 q11 15 0 30" fill="none" stroke="var(--accent)" stroke-width="4" stroke-linecap="round" opacity=".7"/>
-        </svg>
+        <div class="about-logo brand-mark" aria-hidden="true"></div>
         <div>
-          <p class="about-name">Metin Okuyucu</p>
-          <div class="about-ver">Sürüm 4.0 · Tarayıcıda çalışan sesli okuma ve redaksiyon aracı</div>
+          <div class="about-name brand-word" role="img" aria-label="Seslioku"></div>
+          <div class="about-ver">Sürüm <span id="aboutVersion">5.0</span> · Tarayıcıda çalışan sesli okuma ve redaksiyon aracı</div>
         </div>
       </div>
-      <p class="about-lead">Metin Okuyucu, <b>Berkay Çelik</b> tarafından akademik çalışmalara yardımcı olmak amacıyla tasarlanmış ve geliştirilmiştir. Uzun metinleri cümle cümle seslendirerek yazarın kendi metnini kulakla gözden geçirmesini sağlar.</p>
+      <p class="about-lead">Seslioku, <b>Berkay Çelik</b> tarafından akademik çalışmalara yardımcı olmak amacıyla tasarlanmış ve geliştirilmiştir. Uzun metinleri cümle cümle seslendirerek yazarın kendi metnini kulakla gözden geçirmesini sağlar.</p>
+      <figure class="about-dua">
+        <img src="icons/kebikec-duasi.webp" width="631" height="414" loading="lazy" alt="Altın çerçeveli, çiçek motifli bir kartuş içinde Arap harfleriyle yazılmış “Yâ Hafîz, yâ Kebîkeç” duası">
+        <figcaption>
+          <span class="dua">Yâ Hafîz, yâ Kebîkeç!</span>
+          Eski kitap kültüründe <b>Kebîkeç</b>, kâğıt kurtlarının ve böceklerin başı sayılan, kitapları onlardan koruyan varlıktır. Müstensihler el yazmalarının ilk ya da son sayfasına bu duayı yazarak kitabı korumaya emanet ederdi. Seslioku da bu geleneğe bir selam: metnini dikkatle dinler, gözden kaçanı yakalar.
+        </figcaption>
+      </figure>
       <dl class="about-grid">
         <dt>Geliştirici</dt><dd>Berkay Çelik</dd>
         <dt>İletişim</dt><dd><a href="mailto:berkcel@gmail.com">berkcel@gmail.com</a></dd>
-        <dt>Adres</dt><dd><a href="https://berquai.github.io/metin-okuyucu/" target="_blank" rel="noopener">berquai.github.io/metin-okuyucu</a></dd>
+        <dt>Adres</dt><dd><a href="https://seslioku.berkaycelik.net/" target="_blank" rel="noopener">seslioku.berkaycelik.net</a></dd>
         <dt>Kaynak kodu</dt><dd><a href="https://github.com/berquai/metin-okuyucu" target="_blank" rel="noopener">github.com/berquai/metin-okuyucu</a></dd>
         <dt>Lisans</dt><dd>MIT Lisansı</dd>
-        <dt>Teknoloji</dt><dd>Tek HTML dosyası; Web Speech API, Intl.Segmenter, yerleşik ZIP çözücü. Kurulum ve sunucu gerektirmez.</dd>
-        <dt>Üçüncü taraf</dt><dd>PDF.js © Mozilla, Apache 2.0 Lisansı (yalnızca PDF açıldığında yüklenir). İsteğe bağlı yazı tipleri: Google Fonts, SIL Open Font License.</dd>
+        <dt>Teknoloji</dt><dd>Tek HTML dosyası; Web Speech API, Media Session API, Intl.Segmenter, yerleşik ZIP çözücü. Kurulum ve sunucu gerektirmez; ana ekrana eklenebilir, çevrimdışı çalışır.</dd>
+        <dt>Üçüncü taraf</dt><dd>PDF.js © Mozilla, Apache 2.0 Lisansı (yalnızca PDF açıldığında yüklenir). İsteğe bağlı yazı tipleri: Google Fonts, SIL Open Font License. İsteğe bağlı sesler: Microsoft Azure Konuşma hizmeti (kullanıcının kendi anahtarıyla).</dd>
       </dl>
       <details>
         <summary style="cursor:pointer;color:var(--muted)">Lisans metnini göster</summary>
@@ -1021,14 +1284,16 @@ function deriveTheme(t) {
   const dark = !isLightColor(t.bg);
   return {
     bg: t.bg, text: t.text,
-    panel: mix(t.bg, t.text, dark ? 0.06 : 0.045),
-    line: mix(t.bg, t.text, t.hc ? 0.6 : 0.2),
+    panel: t.tint ? mix(mix(t.bg, t.text, dark ? 0.04 : 0.03), t.accent, dark ? 0.03 : 0.04) : mix(t.bg, t.text, dark ? 0.06 : 0.045),
+    line: t.hc ? mix(t.bg, t.text, 0.6) : t.tint ? mix(mix(t.bg, t.text, 0.12), t.accent, 0.3) : mix(t.bg, t.text, 0.2),
     muted: mix(t.text, t.bg, t.hc ? 0.12 : 0.3),
     btnBg: mix(t.bg, t.text, dark ? 0.1 : 0.06),
-    btnBorder: mix(t.bg, t.text, t.hc ? 0.7 : 0.28),
+    btnBorder: t.hc ? mix(t.bg, t.text, 0.7) : t.tint ? mix(mix(t.bg, t.text, 0.16), t.accent, 0.34) : mix(t.bg, t.text, 0.28),
     btnHover: mix(t.bg, t.text, dark ? 0.17 : 0.12),
-    primaryBg: mix(t.bg, t.accent, dark ? 0.38 : 0.22),
-    primaryBorder: mix(t.bg, t.accent, 0.7),
+    primaryBg: t.accent,
+    primaryBorder: mix(t.accent, dark ? '#ffffff' : '#000000', 0.25),
+    primaryText: luminance(t.accent) > 0.55 ? mix(t.bg, '#000000', 0.55) : '#ffffff',
+    accentHi: mix(t.accent, '#ffffff', 0.35), accentLo: mix(t.accent, '#000000', 0.3),
     accent: t.accent, underline: t.accent, sentBg: rgba(t.accent, dark ? 0.12 : 0.09),
     wordBg: t.word, wordText: isLightColor(t.word) || luminance(t.word) > 0.5 ? '#111111' : '#ffffff',
     markBg: t.hc ? rgba(t.accent, 0.3) : (dark ? 'rgba(250,204,21,.22)' : 'rgba(234,179,8,.26)'),
@@ -1516,11 +1781,22 @@ async function readAnyFile(file, opts) {
 
   const DESKTOP_STATUS = 'Boşluk: oku/duraklat · A: baştan · ←/→: cümle · R: yinele · M: işaretle · C: kopyala · V: yapıştır · E: temizle · Esc: görünüm · F1: yardım';
   const MOBILE_STATUS = 'Bir cümleye çift dokun: oradan okur · ★ ile işaretle · ■ ile düzenlemeye dön';
+  const APP_VERSION = '5.0';
   const defaultStatus = () => (document.body.classList.contains('mobile-layout') ? MOBILE_STATUS : DESKTOP_STATUS);
 
   // ---------- Temalar ----------
   // Her tema dört temel renkten türetilir: arka plan, yazı, vurgu, okunan kelime.
   const THEMES = [
+    { id: 'seslioku',   name: 'Seslioku (zümrüt ve altın)', bg: '#0d1f1a', text: '#e8e1d3', accent: '#d4a762', word: '#e9c46a', tint: true },
+    { id: 'navyGold',  name: 'Lacivert ve altın', bg: '#0b1d33', text: '#e9e4d8', accent: '#d4ac66', word: '#f0c96e', tint: true },
+    { id: 'ebony',     name: 'Abanoz',         bg: '#151210', text: '#ece3d2', accent: '#c9a063', word: '#e8b65a', tint: true },
+    { id: 'bordoGold', name: 'Bordo ve altın', bg: '#26101a', text: '#f1e4e2', accent: '#d9a85f', word: '#f2c46d', tint: true },
+    { id: 'tile',      name: 'Çini (turkuaz)', bg: '#0c2730', text: '#e1eef0', accent: '#3fc1c9', word: '#f2c14e', tint: true },
+    { id: 'ink',       name: 'Mürekkep',       bg: '#11161d', text: '#dfe6ee', accent: '#7fb2e5', word: '#f5c86b', tint: true },
+    { id: 'olive',     name: 'Zeytin',         bg: '#1d2117', text: '#e6e8d8', accent: '#b8c47a', word: '#f0d27a', tint: true },
+    { id: 'amber',     name: 'Kehribar',       bg: '#1c150e', text: '#f0e2cf', accent: '#f0a64b', word: '#ffd27f', tint: true },
+    { id: 'amethyst',  name: 'Ametist',        bg: '#1d1730', text: '#ece6f7', accent: '#b794f4', word: '#f6c56b', tint: true },
+    { id: 'tulip',     name: 'Lale',           bg: '#28121e', text: '#f6e6ec', accent: '#f47aa0', word: '#ffd27a', tint: true },
     { id: 'dark',      name: 'Gece laciverti', bg: '#1b232e', text: '#e5e7eb', accent: '#8ab4f8', word: '#f59e0b' },
     { id: 'charcoal',  name: 'Antrasit',       bg: '#202124', text: '#e8eaed', accent: '#8ab4f8', word: '#fde047' },
     { id: 'black',     name: 'Tam siyah',      bg: '#000000', text: '#d6d6d6', accent: '#60a5fa', word: '#facc15' },
@@ -1535,6 +1811,12 @@ async function readAnyFile(file, opts) {
     { id: 'bordeaux',  name: 'Bordo',          bg: '#2a1a1f', text: '#f0e3e6', accent: '#f48fb1', word: '#ffcc80' },
     { id: 'solarDark', name: 'Güneş (koyu)',   bg: '#002b36', text: '#a7b6b8', accent: '#3b9ede', word: '#d4a017' },
     { id: 'hcDark',    name: 'Yüksek karşıtlık (koyu)', bg: '#000000', text: '#ffffff', accent: '#ffff00', word: '#00ffff', hc: true },
+    { id: 'parchment', name: 'Parşömen',       bg: '#efe7d6', text: '#2b2a24', accent: '#8a6a2c', word: '#e6be62', tint: true },
+    { id: 'ivory',     name: 'Fildişi',        bg: '#faf6ee', text: '#2c2a26', accent: '#a07a3a', word: '#f1cd6d', tint: true },
+    { id: 'illum',     name: 'Tezhip',         bg: '#f6efe0', text: '#33281f', accent: '#9c2f2f', word: '#e8b04b', tint: true },
+    { id: 'tileLight', name: 'Çini beyazı',    bg: '#f3f8fb', text: '#18303d', accent: '#1f6f9a', word: '#f6c453', tint: true },
+    { id: 'sageLight', name: 'Adaçayı',        bg: '#e9efe9', text: '#22302a', accent: '#4f6f5f', word: '#f0c45c', tint: true },
+    { id: 'navyLight', name: 'Lacivert kâğıt', bg: '#eef1f6', text: '#16233a', accent: '#1f3f73', word: '#f1c75b', tint: true },
     { id: 'light',     name: 'Açık krem',      bg: '#f7f4ed', text: '#343434', accent: '#2563eb', word: '#facc15' },
     { id: 'paper',     name: 'Kâğıt beyazı',   bg: '#ffffff', text: '#1f2328', accent: '#0969da', word: '#ffd33d' },
     { id: 'sepia',     name: 'Sepya',          bg: '#f1e7d3', text: '#40372b', accent: '#b45309', word: '#d97706' },
@@ -1548,7 +1830,7 @@ async function readAnyFile(file, opts) {
     { id: 'hcLight',   name: 'Yüksek karşıtlık (açık)', bg: '#ffffff', text: '#000000', accent: '#0000cc', word: '#ffff00', hc: true }
   ];
   const themeById = id => THEMES.find(t => t.id === id);
-  const VAR_MAP = { bg:'--bg', text:'--text', panel:'--panel', line:'--line', muted:'--muted', btnBg:'--btn-bg', btnBorder:'--btn-border', btnHover:'--btn-hover', primaryBg:'--primary-bg', primaryBorder:'--primary-border', accent:'--accent', underline:'--underline', sentBg:'--sent-bg', wordBg:'--word-bg', wordText:'--word-text', markBg:'--mark-bg', long:'--long' };
+  const VAR_MAP = { primaryText:'--primary-text', accentHi:'--accent-hi', accentLo:'--accent-lo', bg:'--bg', text:'--text', panel:'--panel', line:'--line', muted:'--muted', btnBg:'--btn-bg', btnBorder:'--btn-border', btnHover:'--btn-hover', primaryBg:'--primary-bg', primaryBorder:'--primary-border', accent:'--accent', underline:'--underline', sentBg:'--sent-bg', wordBg:'--word-bg', wordText:'--word-text', markBg:'--mark-bg', long:'--long' };
 
   // ---------- Yazı tipleri ----------
   // Sistem yazı tipleri yalnızca bilgisayarda kuruluysa listelenir.
@@ -1631,7 +1913,7 @@ async function readAnyFile(file, opts) {
   }
 
   const DEFAULT_LOOK = {
-    theme: 'dark', custom: null, font: "'Arial', sans-serif", size: '18', lh: '1.65', weight: '400',
+    theme: 'seslioku', custom: null, font: "'Arial', sans-serif", size: '18', lh: '1.65', weight: '400',
     ls: '0', ws: '0', measure: '100%', align: 'left'
   };
 
@@ -1640,7 +1922,8 @@ async function readAnyFile(file, opts) {
   const stored4 = LS.get('mo4Settings', null);
   const settings = Object.assign({
     voice: '', rate: '1', pitch: '1', sentPause: '150', paraPause: '600',
-    roman: true, abbr: true, longOn: true, longMax: '40', footnotes: false, layout: 'desktop', iconsOnly: false
+    roman: true, abbr: true, longOn: true, longMax: '40', footnotes: false, layout: 'auto', iconsOnly: false,
+    engine: 'web', azRegion: 'westeurope', azVoice: 'tr-TR-EmelNeural', bgPlay: true
   }, DEFAULT_LOOK, stored4 ? parse(stored4, {}) : {});
   if (!stored4) {
     const v3 = parse(LS.get('mo3Settings', 'null'), null);
@@ -1660,6 +1943,14 @@ async function readAnyFile(file, opts) {
       settings.pitch = LS.get('darkReaderPitch', settings.pitch);
     }
   }
+  // v5 (Seslioku): varsayılan temada kalanlar yeni temaya, sabit masaüstü düzeni otomatiğe geçer.
+  if (!settings.v5) {
+    if (settings.theme === 'dark') settings.theme = 'seslioku';
+    if (settings.layout === 'desktop') settings.layout = 'auto';
+    settings.v5 = true;
+  }
+  // Azure anahtarı ayarlardan ayrı tutulur; yedek dosyasına yazılmaz.
+  let azKeyValue = LS.get('kbAzKey', '');
   function saveSettings() { LS.set('mo4Settings', JSON.stringify(settings)); }
 
   // ---------- Durum ----------
@@ -1710,13 +2001,136 @@ async function readAnyFile(file, opts) {
   // ---------- Konuşma motoru ----------
   // Duraklatma, motoru durdurup son okunan kelimeden yeniden başlatarak yapılır.
   // Bu yöntem, pause()/resume() desteği zayıf olan seslerde de güvenilir çalışır.
-  const engine = { token: 0, chunks: [], k: 0, wordOff: 0, handlers: {}, utterance: null, playing: false, paused: false, saved: null };
+  const engine = { token: 0, chunks: [], k: 0, wordOff: 0, handlers: {}, utterance: null, playing: false, paused: false, saved: null, mode: 'web', raf: 0 };
+
+  // ---------- Azure Konuşma (kullanıcının kendi anahtarıyla, Edge'deki doğal seslerin kaynağı) ----------
+  const AZ_VOICES = [
+    ['tr-TR-EmelNeural', 'Emel — Türkçe'], ['tr-TR-AhmetNeural', 'Ahmet — Türkçe'],
+    ['en-US-AvaMultilingualNeural', 'Ava — çok dilli'], ['en-US-AndrewMultilingualNeural', 'Andrew — çok dilli'],
+    ['en-US-BrianMultilingualNeural', 'Brian — çok dilli'], ['en-US-EmmaMultilingualNeural', 'Emma — çok dilli'],
+    ['de-DE-FlorianMultilingualNeural', 'Florian — çok dilli'], ['de-DE-SeraphinaMultilingualNeural', 'Seraphina — çok dilli'],
+    ['fr-FR-RemyMultilingualNeural', 'Rémy — çok dilli'], ['fr-FR-VivienneMultilingualNeural', 'Vivienne — çok dilli']
+  ];
+  const azAudio = new Audio();
+  azAudio.preload = 'auto';
+  const azCache = new Map();
+  const azRegionClean = () => String(settings.azRegion || '').trim().toLowerCase().replace(/\s+/g, '');
+  const azReady = () => settings.engine === 'azure' && !!azKeyValue && !!azRegionClean();
+  const xmlEsc = x => x.replace(/[<>&'"]/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' }[c]));
+  const pct = v => { const p = Math.round((Number(v) - 1) * 100); return (p >= 0 ? '+' : '') + p + '%'; };
+  function azFetch(text) {
+    const voice = settings.azVoice || 'tr-TR-EmelNeural';
+    const key = [voice, settings.rate, settings.pitch, text].join('|');
+    if (azCache.has(key)) return azCache.get(key);
+    const ssml = `<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="${voice.slice(0, 5)}"><voice name="${voice}"><prosody rate="${pct(settings.rate)}" pitch="${pct(settings.pitch)}">${xmlEsc(text)}</prosody></voice></speak>`;
+    const p = fetch(`https://${azRegionClean()}.tts.speech.microsoft.com/cognitiveservices/v1`, {
+      method: 'POST',
+      headers: { 'Ocp-Apim-Subscription-Key': azKeyValue, 'Content-Type': 'application/ssml+xml', 'X-Microsoft-OutputFormat': 'audio-24khz-48kbitrate-mono-mp3' },
+      body: ssml
+    }).then(async r => {
+      if (!r.ok) throw new Error(r.status === 401 || r.status === 403 ? 'Azure anahtarı ya da bölgesi geçersiz.'
+        : r.status === 429 ? 'Azure kotası ya da hız sınırı aşıldı; biraz bekleyip yeniden dene.' : `Azure hatası (${r.status}).`);
+      return URL.createObjectURL(await r.blob());
+    }, () => { throw new Error('Azure\'a bağlanılamadı. İnternet bağlantını ve bölge adını kontrol et.'); });
+    p.catch(() => azCache.delete(key));
+    azCache.set(key, p);
+    if (azCache.size > 60) {
+      const first = azCache.keys().next().value, fp = azCache.get(first);
+      azCache.delete(first);
+      fp.then(u => setTimeout(() => URL.revokeObjectURL(u), 60000)).catch(() => {});
+    }
+    return p;
+  }
+  function azPrefetch(rawText) {
+    if (!azReady() || !rawText) return;
+    const first = chunkText(rawText, 0, maxChunk())[0];
+    if (first) azFetch(preprocess(first.text, { rules: dictRules, roman: settings.roman, abbr: settings.abbr }).out).catch(() => {});
+  }
+  const maxChunk = () => (azReady() ? 2500 : MAX_CHUNK);
+
+  // ---------- Arka planda okuma ve kilit ekranı denetimleri ----------
+  // Duyulmayacak kadar alçak (20 Hz, -63 dB) bir ses döngüsü: telefon sayfayı "ses çalan uygulama" sayar,
+  // okumayı ekran kilitliyken de sürdürür ve kilit ekranında medya denetimlerini gösterir.
+  let keepAudio = null, keepWanted = false, keepRetries = 0;
+  function quietLoopUrl() {
+    const sr = 8000, n = sr * 2, buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+    const w = (o, t) => { for (let i = 0; i < t.length; i++) dv.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); dv.setUint32(4, 36 + n * 2, true); w(8, 'WAVE'); w(12, 'fmt '); dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true); dv.setUint16(22, 1, true); dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true);
+    dv.setUint16(32, 2, true); dv.setUint16(34, 16, true); w(36, 'data'); dv.setUint32(40, n * 2, true);
+    for (let i = 0; i < n; i++) dv.setInt16(44 + i * 2, Math.round(Math.sin(2 * Math.PI * 20 * i / sr) * 24), true);
+    return URL.createObjectURL(new Blob([buf], { type: 'audio/wav' }));
+  }
+  function keepAliveStart() {
+    if (!settings.bgPlay) return;
+    keepWanted = true; keepRetries = 0;
+    try {
+      if (!keepAudio) {
+        keepAudio = new Audio(quietLoopUrl());
+        keepAudio.loop = true;
+        keepAudio.setAttribute('playsinline', '');
+        // Seslendirme motoru ses odağını alıp döngüyü durdurursa yeniden başlat (sınırlı sayıda).
+        keepAudio.addEventListener('pause', () => {
+          if (keepWanted && keepRetries < 20) { keepRetries++; setTimeout(() => { if (keepWanted) keepAudio.play().catch(() => {}); }, 400); }
+        });
+      }
+      keepAudio.play().catch(() => {});
+    } catch (_) {}
+    mediaState();
+  }
+  function keepAliveStop() {
+    keepWanted = false;
+    try { if (keepAudio) keepAudio.pause(); } catch (_) {}
+    mediaState();
+  }
+  // Ses öğesini (iOS dahil) kullanıcı dokunuşu sırasında "açar"; sonraki cümleler kendiliğinden çalabilir.
+  let audioUnlocked = false;
+  function unlockAudio() {
+    if (audioUnlocked) return;
+    audioUnlocked = true;
+    try {
+      azAudio.muted = true;
+      const p = azAudio.play();
+      if (p) p.then(() => { azAudio.pause(); azAudio.muted = false; }, () => { azAudio.muted = false; });
+    } catch (_) { azAudio.muted = false; }
+  }
+
+  const MS = 'mediaSession' in navigator ? navigator.mediaSession : null;
+  function mediaMeta() {
+    if (!MS || typeof MediaMetadata === 'undefined') return;
+    const s = sentences[currentIndex];
+    try {
+      MS.metadata = new MediaMetadata({
+        title: s ? (s.text.length > 90 ? s.text.slice(0, 88) + '…' : s.text) : 'Seslioku',
+        artist: (LS.get('mo4DocName', '') || 'Seslioku') + (sentences.length ? ` · ${currentIndex + 1}/${sentences.length}` : ''),
+        album: 'Seslioku',
+        artwork: [{ src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' }]
+      });
+    } catch (_) {}
+  }
+  function mediaState() {
+    if (!MS) return;
+    try { MS.playbackState = isPlaying() ? 'playing' : isPaused() ? 'paused' : 'none'; } catch (_) {}
+  }
+  function setupMediaSession() {
+    if (!MS) return;
+    const h = (a, f) => { try { MS.setActionHandler(a, f); } catch (_) {} };
+    h('play', () => { if (!isPlaying()) togglePlay(); });
+    h('pause', () => { if (isPlaying()) pauseReading(); });
+    h('stop', () => stopAll(false));
+    h('previoustrack', () => goPrev());
+    h('nexttrack', () => goNext());
+    h('seekbackward', () => goPrev());
+    h('seekforward', () => goNext());
+  }
 
   function cancelOutput() {
     if (synth) {
       try { synth.resume(); } catch (_) {}   // Chrome: duraklatılmış motor iptalden sonra sessiz kalmasın
       try { synth.cancel(); } catch (_) {}
     }
+    try { azAudio.pause(); } catch (_) {}
+    cancelAnimationFrame(engine.raf);
     engine.utterance = null;
   }
   function engStop() { engine.token++; cancelOutput(); engine.playing = false; engine.paused = false; }
@@ -1726,14 +2140,27 @@ async function readAnyFile(file, opts) {
     const t = engine.token;
     setTimeout(() => engSpeak(t, 0), 30);   // Chrome: cancel() ardından hemen speak() bazen yutuluyor
   }
-  function engPause() {
+  function engPause(hard = false) {
     if (!engine.playing || engine.paused) return;
     engine.saved = { chunks: engine.chunks, k: engine.k, wordOff: engine.wordOff, handlers: engine.handlers };
+    if (engine.mode === 'azure' && !hard) {
+      // Azure: ses dosyası gerçekten duraklatılır; devam edince aynı yerden sürer (yeniden ses istenmez).
+      engine.saved.azure = true; engine.paused = true;
+      try { azAudio.pause(); } catch (_) {}
+      cancelAnimationFrame(engine.raf);
+      return;
+    }
     engine.token++; cancelOutput(); engine.paused = true;
   }
   function engResume() {
     const s = engine.saved;
     if (!s) return;
+    if (s.azure && engine.mode === 'azure' && azReady()) {
+      engine.saved = null; engine.paused = false;
+      if (engine.azLoaded) azAudio.play().catch(() => {});
+      return;
+    }
+    if (s.azure) { engine.token++; cancelOutput(); }
     const ch = s.chunks[s.k];
     let rest = [];
     if (ch) {
@@ -1764,6 +2191,8 @@ async function readAnyFile(file, opts) {
       if (H.onError) H.onError(msg);
     };
     if (!out.trim()) { next(); return; }
+    if (azReady()) { azSpeak(t, ch, out, map, next, fail); return; }
+    engine.mode = 'web';
     if (!synth) { fail('Bu tarayıcı sesli okumayı desteklemiyor.'); return; }
 
     const choice = voiceChoice();
@@ -1785,6 +2214,43 @@ async function readAnyFile(file, opts) {
     };
     engine.utterance = u;   // Chrome: referansı tutulmayan utterance çöp toplayıcıya gidip onend'i hiç tetiklemeyebilir
     synth.speak(u);
+  }
+
+  function azSpeak(t, ch, out, map, next, fail) {
+    const H = engine.handlers;
+    engine.mode = 'azure'; engine.azLoaded = false;
+    const starts = [...out.matchAll(/\S+/g)].map(m => m.index);
+    let lastW = -1;
+    // Kelime zaman bilgisi olmadığından vurgu, sesin ilerlemesine göre yaklaşık konumda ilerler.
+    const track = () => {
+      if (t !== engine.token) return;
+      const d = azAudio.duration;
+      if (!d || !isFinite(d) || !starts.length) return;
+      const target = Math.max(0, (azAudio.currentTime - 0.12) / Math.max(0.1, d - 0.35)) * out.length;
+      let w = 0;
+      while (w + 1 < starts.length && starts[w + 1] <= target) w++;
+      if (w !== lastW) {
+        lastW = w;
+        const off = map[Math.min(starts[w], map.length - 1)];
+        engine.wordOff = off;
+        if (H.onWord) H.onWord(ch.start + off);
+      }
+    };
+    const loop = () => { track(); if (t === engine.token && !azAudio.paused) engine.raf = requestAnimationFrame(loop); };
+    azFetch(out).then(url => {
+      if (t !== engine.token) return;
+      azAudio.onplay = () => { cancelAnimationFrame(engine.raf); engine.raf = requestAnimationFrame(loop); };
+      azAudio.ontimeupdate = track;
+      azAudio.onended = () => { if (t === engine.token) { cancelAnimationFrame(engine.raf); next(); } };
+      azAudio.onerror = () => fail('Azure sesi çalınamadı.');
+      azAudio.src = url;
+      engine.azLoaded = true;
+      if (engine.paused) return;
+      azAudio.play().catch(e => {
+        if (t !== engine.token) return;
+        fail(e && e.name === 'NotAllowedError' ? 'Tarayıcı sesi başlatmaya izin vermedi; “Oku”ya yeniden bas.' : 'Azure sesi çalınamadı.');
+      });
+    }, e => fail(e && e.message ? e.message : 'Azure sesi alınamadı.'));
   }
 
   const MAX_CHUNK = 200;
@@ -1885,12 +2351,13 @@ async function readAnyFile(file, opts) {
   }
 
   function updateControls() {
-    const [ic, lbl] = isPlaying() ? ['⏸︎', 'Duraklat'] : isPaused() ? ['▶︎', 'Devam et'] : ['▶︎', 'Oku'];
-    toggleBtn.querySelector('.ic').textContent = ic;
+    const [ic, lbl] = isPlaying() ? ['#i-pause', 'Duraklat'] : isPaused() ? ['#i-play', 'Devam et'] : ['#i-play', 'Oku'];
+    toggleBtn.querySelector('use').setAttribute('href', ic);
     toggleBtn.querySelector('.lbl').textContent = lbl;
     toggleBtn.setAttribute('aria-label', lbl);
-    viewBtn.querySelector('.ic').textContent = isReading() ? '✎' : '👁';
+    viewBtn.querySelector('use').setAttribute('href', isReading() ? '#i-pen' : '#i-eye');
     viewBtn.querySelector('.lbl').textContent = isReading() ? 'Düzenle' : 'Okuma görünümü';
+    mediaState();
   }
 
   function updateInfo() {
@@ -1900,7 +2367,9 @@ async function readAnyFile(file, opts) {
     sentences.forEach((x, i) => { total += x.words; if (i >= currentIndex) remain += x.words; });
     const mins = remain / (150 * (Number(settings.rate) || 1));
     const remainTxt = !n ? '–' : mins < 1 ? '<1 dk' : mins < 90 ? `≈${Math.round(mins)} dk` : `≈${fmt(mins / 60, 1)} sa`;
-    positionEl.textContent = `Cümle: ${n ? currentIndex + 1 : 0} / ${n} · ${total.toLocaleString('tr-TR')} kelime · Kalan ${remainTxt}`;
+    positionEl.textContent = `Cümle: ${n ? currentIndex + 1 : 0} / ${n} · Kelime: ${total.toLocaleString('tr-TR')} · Kalan: ${remainTxt}`;
+    mediaMeta();
+    historyTouch();
     markBtn.classList.toggle('on', !!(s && marks.has(s.text)));
     updateControls();
   }
@@ -1944,11 +2413,13 @@ async function readAnyFile(file, opts) {
     finished = false;
     const idx = currentIndex, S = sentences[idx].text;
     acquireWakeLock();
-    engPlay(chunkText(S, from, MAX_CHUNK), {
+    keepAliveStart();
+    engPlay(chunkText(S, from, maxChunk()), {
       onWord: off => { if (idx === currentIndex) highlightWord(off); },
       onDone: () => { if (idx === currentIndex) clearWordHighlight(); afterSentence(idx); },
-      onError: msg => { readAll = false; clearWordHighlight(); releaseWakeLock(); setStatus(msg, 7000); updateControls(); }
+      onError: msg => { readAll = false; clearWordHighlight(); releaseWakeLock(); keepAliveStop(); setStatus(msg, 7000); updateControls(); }
     });
+    if (readAll && sentences[idx + 1]) azPrefetch(sentences[idx + 1].text);
     updateControls();
   }
 
@@ -1962,6 +2433,7 @@ async function readAnyFile(file, opts) {
       if (readAll) { finished = true; setStatus('Metnin sonuna gelindi. “Oku” baştan başlatır.', 5000); }
       readAll = false;
       releaseWakeLock();
+      keepAliveStop();
     }
     updateControls();
   }
@@ -1972,13 +2444,15 @@ async function readAnyFile(file, opts) {
     if (gapTimer) { clearTimeout(gapTimer); gapTimer = null; pausedGapNext = gapNext; gapNext = -1; }
     else if (engine.playing && !engine.paused) engPause();
     releaseWakeLock();
+    keepAliveStop();
     updateControls();
   }
   function resumeReading() {
     if (pausedGapNext >= 0) { const n = pausedGapNext; pausedGapNext = -1; readSentence(n); return; }
-    if (engine.paused) { acquireWakeLock(); engResume(); updateControls(); }
+    if (engine.paused) { acquireWakeLock(); keepAliveStart(); engResume(); updateControls(); }
   }
   function togglePlay() {
+    unlockAudio();
     if (isPlaying()) pauseReading();
     else if (isPaused()) resumeReading();
     else readAllFrom(finished ? 0 : currentIndex);
@@ -1992,6 +2466,7 @@ async function readAnyFile(file, opts) {
     engine.saved = null;
     clearWordHighlight();
     releaseWakeLock();
+    keepAliveStop();
     if (toEdit && isReading()) {
       document.body.classList.remove('reading-mode');
       const s = sentences[currentIndex];
@@ -2028,9 +2503,10 @@ async function readAnyFile(file, opts) {
     if (!t) { setStatus('Önce okunacak bölümü seç, ardından “Seçili metni oku”ya bas.', 5000); return; }
     stopAll(false);
     acquireWakeLock();
-    engPlay(chunkText(t, 0, MAX_CHUNK), {
-      onDone: () => { releaseWakeLock(); updateControls(); },
-      onError: msg => { releaseWakeLock(); setStatus(msg, 7000); updateControls(); }
+    keepAliveStart();
+    engPlay(chunkText(t, 0, maxChunk()), {
+      onDone: () => { releaseWakeLock(); keepAliveStop(); updateControls(); },
+      onError: msg => { releaseWakeLock(); keepAliveStop(); setStatus(msg, 7000); updateControls(); }
     });
     updateControls();
   }
@@ -2039,7 +2515,7 @@ async function readAnyFile(file, opts) {
     if (!(engine.playing && !engine.paused)) return;
     clearTimeout(liveTimer);
     liveTimer = setTimeout(() => {
-      if (engine.playing && !engine.paused) { engPause(); engResume(); }   // son kelimeden yeni ayarla devam
+      if (engine.playing && !engine.paused) { engPause(true); engResume(); }   // son kelimeden yeni ayarla devam
     }, 150);
   }
 
@@ -2068,6 +2544,7 @@ async function readAnyFile(file, opts) {
     LS.set('darkReaderIndex', String(currentIndex));
     setDocName(docName);
     renderMarks();
+    historyAdd(text, docName);
     if (read && text) { enterReading(); setCurrent(currentIndex, true); readerView.scrollTop = currentIndex ? readerView.scrollTop : 0; }
     else { document.body.classList.remove('reading-mode'); updateControls(); }
     if (message) setStatus(message, hadText ? 12000 : 5000, hadText);
@@ -2186,7 +2663,7 @@ async function readAnyFile(file, opts) {
       .sort((a, b) => (a.i < 0) - (b.i < 0) || a.i - b.i);
   }
   function renderMarks() {
-    marksCount.textContent = String(marks.size);
+    document.querySelectorAll('.marks-count').forEach(el => { el.textContent = String(marks.size); });
     marksList.textContent = '';
     marksEmpty.hidden = marks.size > 0;
     for (const { t, i } of markedEntries()) {
@@ -2207,9 +2684,10 @@ async function readAnyFile(file, opts) {
     const s = sentences[currentIndex];
     if (!s) return;
     const ok = await copyText(s.text);
-    copyBtn.textContent = ok ? '✓ Kopyalandı' : 'Kopyalanamadı';
+    copyBtn.querySelector('.lbl').textContent = ok ? 'Kopyalandı' : 'Kopyalanamadı';
+    copyBtn.querySelector('use').setAttribute('href', ok ? '#i-check' : '#i-copy');
     flash(copyBtn);
-    setTimeout(() => { copyBtn.textContent = '⧉ Kopyala'; }, 1400);
+    setTimeout(() => { copyBtn.querySelector('.lbl').textContent = 'Kopyala'; copyBtn.querySelector('use').setAttribute('href', '#i-copy'); }, 1400);
   }
 
   // ---------- Sesler ----------
@@ -2256,10 +2734,13 @@ async function readAnyFile(file, opts) {
   }
 
   // ---------- Görünüm ----------
+  const darkMQ = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
   function currentBase() {
     if (settings.theme === 'custom' && settings.custom) return settings.custom;
+    if (settings.theme === 'auto') return themeById(darkMQ && !darkMQ.matches ? 'parchment' : 'seslioku');
     return themeById(settings.theme) || THEMES[0];
   }
+  if (darkMQ && darkMQ.addEventListener) darkMQ.addEventListener('change', () => { if (settings.theme === 'auto') applyAppearance(); });
   function applyAppearance() {
     const base = currentBase();
     const t = deriveTheme(base);
@@ -2276,6 +2757,8 @@ async function readAnyFile(file, opts) {
     st.setProperty('--align', settings.align);
     document.body.classList.toggle('justify', settings.align === 'justify');
     st.colorScheme = isLightColor(t.bg) ? 'light' : 'dark';
+    const tc = document.querySelector('meta[name=theme-color]');
+    if (tc) tc.setAttribute('content', t.bg);
     bgColor.value = base.bg; textColor.value = base.text; accentColor.value = base.accent; wordColor.value = base.word;
     if (![...fontFamily.options].some(o => o.value === settings.font)) {
       const o = document.createElement('option');
@@ -2299,8 +2782,16 @@ async function readAnyFile(file, opts) {
   function renderSwatches() {
     const box = $('themeSwatches');
     box.textContent = '';
-    const list = THEMES.concat(settings.custom ? [{ id: 'custom', name: 'Özel', ...settings.custom }] : []);
-    for (const th of list) {
+    const k = themeById('seslioku'), p = themeById('parchment');
+    const extra = [{ id: 'auto', name: 'Sisteme uy (açık/koyu)', bg: k.bg, text: p.bg, accent: k.accent, word: p.accent }];
+    if (settings.custom) extra.push({ id: 'custom', name: 'Özel', ...settings.custom });
+    const groups = [['Koyu temalar', THEMES.filter(t => !isLightColor(t.bg))], ['Açık temalar', THEMES.filter(t => isLightColor(t.bg))], ['Diğer', extra]];
+    for (const [title, list] of groups) {
+      const g = document.createElement('div'); g.className = 'swatch-group';
+      const h = document.createElement('div'); h.className = 'sub'; h.textContent = title;
+      const grid = document.createElement('div'); grid.className = 'swatches';
+      g.append(h, grid); box.appendChild(g);
+      for (const th of list) {
       const b = document.createElement('button');
       b.type = 'button';
       b.className = 'swatch' + (settings.theme === th.id ? ' sel' : '');
@@ -2312,7 +2803,8 @@ async function readAnyFile(file, opts) {
       for (const c of [th.text, th.accent, th.word]) { const i = document.createElement('i'); i.style.background = c; dots.appendChild(i); }
       b.append(name, dots);
       b.addEventListener('click', () => { settings.theme = th.id; saveSettings(); applyAppearance(); });
-      box.appendChild(b);
+      grid.appendChild(b);
+      }
     }
   }
   function onCustomColor() {
@@ -2324,46 +2816,59 @@ async function readAnyFile(file, opts) {
 
   // ---------- Ekrana sığdırma ----------
   // Arayüz ölçeğini (--ui) metin alanına yeterli yer kalacak ve hiçbir düğme taşmayacak şekilde ayarlar.
-  const wrap = $('wrap');
+  const wrap = $('wrap'), mainEl = $('main');
   let fitting = false, fitQueued = false;
   function textArea() { return isReading() ? readerView : editor; }
   function overflowing() {
     const area = textArea();
     const minArea = Math.max(70, Math.min(220, window.innerHeight * 0.22));
-    return wrap.scrollHeight > wrap.clientHeight + 1 || area.clientHeight < minArea;
+    return mainEl.scrollHeight > mainEl.clientHeight + 1 || area.clientHeight < minArea;
   }
   function fitUI() {
-    if (fitting) return;
-    if (fitQueued) return;
+    if (fitting || fitQueued) return;
     fitQueued = true;
     requestAnimationFrame(() => {
       fitQueued = false; fitting = true;
+      applyLayoutClasses();
       const root = document.documentElement.style;
-      const bodies = document.querySelectorAll('details.panel[open] .panel-body');
-      bodies.forEach(b => { b.style.maxHeight = ''; });
-      let s = window.innerWidth >= 1400 && window.innerHeight >= 900 ? 1.08 : 1;
+      let s = window.innerWidth >= 1500 && window.innerHeight >= 900 ? 1.06 : 1;
       root.setProperty('--ui', String(s));
-      const shrinkPanel = min => {
-        if (!bodies.length) return;
-        let h = Math.min(...[...bodies].map(b => b.clientHeight));
-        while (overflowing() && h > min) { h = Math.max(min, h - 20); bodies.forEach(b => { b.style.maxHeight = h + 'px'; }); }
-      };
-      // 1) Önce açık panel kısılır (panelin içi kendi içinde kayar), düğmeler büyük kalır.
-      shrinkPanel(150);
-      // 2) Yetmezse bütün arayüz orantılı küçülür.
-      while (overflowing() && s > 0.6) { s = Math.round((s - 0.04) * 100) / 100; root.setProperty('--ui', String(s)); }
-      // 3) Çok küçük pencerelerde panel biraz daha kısılır.
-      shrinkPanel(50);
+      while (overflowing() && s > 0.62) { s = Math.round((s - 0.04) * 100) / 100; root.setProperty('--ui', String(s)); }
       fitting = false;
     });
   }
   window.addEventListener('resize', fitUI);
   if (window.ResizeObserver) new ResizeObserver(fitUI).observe(document.body);
-  document.querySelectorAll('details.panel').forEach(d => d.addEventListener('toggle', () => {
-    // Aynı anda tek panel açık kalsın; ekran alanı metne kalsın.
-    if (d.open) document.querySelectorAll('details.panel[open]').forEach(o => { if (o !== d) o.open = false; });
+
+  // ---------- Ayar çekmecesi ----------
+  const drawer = $('drawer');
+  let drawerView = '';
+  function openDrawer(view) {
+    drawerView = view || drawerView || 'voice';
+    document.querySelectorAll('.view').forEach(v => v.classList.toggle('sel', v.dataset.view === drawerView));
+    document.querySelectorAll('#drawerTabs button').forEach(b => b.classList.toggle('sel', b.dataset.view === drawerView));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('sel', b.dataset.view === drawerView));
+    document.body.classList.add('drawer-open');
+    $('menuBtn').setAttribute('aria-expanded', 'true');
+    const tab = document.querySelector(`#drawerTabs button[data-view="${drawerView}"]`);
+    if (tab && tab.scrollIntoView) tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    if (drawerView === 'history') renderHistory();
     fitUI();
+  }
+  function closeDrawer() {
+    document.body.classList.remove('drawer-open');
+    $('menuBtn').setAttribute('aria-expanded', 'false');
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.toggle('sel', !b.dataset.view));
+    fitUI();
+  }
+  const drawerOpen = () => document.body.classList.contains('drawer-open');
+  document.querySelectorAll('.nav-item').forEach(b => b.addEventListener('click', () => {
+    if (!b.dataset.view || (drawerOpen() && drawerView === b.dataset.view)) closeDrawer(); else openDrawer(b.dataset.view);
   }));
+  document.querySelectorAll('#drawerTabs button').forEach(b => b.addEventListener('click', () => openDrawer(b.dataset.view)));
+  $('menuBtn').addEventListener('click', () => (drawerOpen() ? closeDrawer() : openDrawer()));
+  $('drawerClose').addEventListener('click', closeDrawer);
+  $('backdrop').addEventListener('click', closeDrawer);
 
   // ---------- Olaylar ----------
   // Fareyle basılan düğmeler odağı ve metin seçimini çalmasın (Seçili metni oku bu sayede çalışır).
@@ -2444,17 +2949,31 @@ async function readAnyFile(file, opts) {
 
   // ---------- Düzen (masaüstü / mobil, simgeli düğmeler) ----------
   const layoutSelect = $('layoutSelect'), optIcons = $('optIcons');
+  function applyLayoutClasses() {
+    const w = window.innerWidth;
+    const mobile = settings.layout === 'mobile' || (settings.layout !== 'desktop' && (w <= 760 || (w <= 900 && window.innerHeight <= 520)));
+    const b = document.body.classList;
+    if (b.contains('mobile-layout') !== mobile) {
+      b.toggle('mobile-layout', mobile);
+      if (!isActive()) statusEl.textContent = defaultStatus();
+    }
+    b.toggle('compact', mobile || w < 1000);
+    // Üst çubuk sığmıyorsa düğme yazıları gizlenir (logo hiçbir zaman sıkışmaz).
+    const top = document.querySelector('.topbar');
+    b.remove('tight-top');
+    if (!mobile && top && top.scrollWidth > top.clientWidth + 1) b.add('tight-top');
+  }
   function applyLayout() {
-    document.body.classList.toggle('mobile-layout', settings.layout === 'mobile');
+    applyLayoutClasses();
     document.body.classList.toggle('icons-only', !!settings.iconsOnly);
-    layoutSelect.value = settings.layout === 'mobile' ? 'mobile' : 'desktop';
+    layoutSelect.value = ['auto', 'desktop', 'mobile'].includes(settings.layout) ? settings.layout : 'auto';
     optIcons.checked = !!settings.iconsOnly;
     if (!isActive()) statusEl.textContent = defaultStatus();
     fitUI();
   }
   layoutSelect.addEventListener('change', () => {
     settings.layout = layoutSelect.value; saveSettings(); applyLayout();
-    setStatus(settings.layout === 'mobile' ? 'Mobil düzen açık. Okuma düğmeleri artık en altta.' : 'Masaüstü düzeni açık.', 3000);
+    setStatus(settings.layout === 'mobile' ? 'Mobil düzen açık. Okuma düğmeleri artık en altta.' : settings.layout === 'desktop' ? 'Masaüstü düzeni açık.' : 'Düzen ekran boyutuna göre seçilecek.', 3000);
   });
   optIcons.addEventListener('change', () => { settings.iconsOnly = optIcons.checked; saveSettings(); applyLayout(); });
 
@@ -2515,6 +3034,9 @@ async function readAnyFile(file, opts) {
   viewBtn.addEventListener('click', toggleView);
   copyBtn.addEventListener('click', copyCurrent);
   $('clearBtn').addEventListener('click', clearText);
+  $('clearBtnM').addEventListener('click', () => { closeDrawer(); clearText(); });
+  $('helpBtnM').addEventListener('click', () => openDialog(helpModal));
+  $('aboutBtnM').addEventListener('click', () => openDialog(aboutModal));
 
   // ---------- Klavye kısayolları ----------
   const TEXT_INPUT_TYPES = new Set(['text', 'number', 'search', 'email', 'url', 'password', 'tel']);
@@ -2537,6 +3059,7 @@ async function readAnyFile(file, opts) {
     if ((e.ctrlKey || e.metaKey) && !e.altKey && !e.shiftKey && (e.key === 'o' || e.key === 'O')) {
       e.preventDefault(); fileInput.click(); return;
     }
+    if (e.key === 'Escape' && drawerOpen() && !typingTarget(e.target)) { e.preventDefault(); closeDrawer(); return; }
     if (e.key === 'Escape') {
       e.preventDefault();
       if (isActive() || isReading()) stopAll(true);   // okuma → düzenleme
@@ -2552,7 +3075,7 @@ async function readAnyFile(file, opts) {
       e.preventDefault(); togglePlay(); return;
     }
     if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
-      if (tag === 'INPUT') return;                       // kaydırıcılar oklarla değişsin
+      if (tag === 'INPUT' || el.closest && el.closest('.tabs')) return;                       // kaydırıcılar oklarla değişsin
       e.preventDefault(); e.key === 'ArrowLeft' ? goPrev() : goNext(); return;
     }
     if (e.repeat) return;
@@ -2654,6 +3177,162 @@ async function readAnyFile(file, opts) {
     renderMarks(); updateInfo();
   });
 
+  // ---------- Ses kaynağı (tarayıcı / Azure) ----------
+  const azVoice = $('azVoice'), azRegion = $('azRegion'), azKeyEl = $('azKey'), azStatus = $('azStatus');
+  AZ_VOICES.forEach(([v, n]) => { const o = document.createElement('option'); o.value = v; o.textContent = n; azVoice.appendChild(o); });
+  function applyEngineUI() {
+    document.querySelectorAll('#engineSeg button').forEach(b => b.classList.toggle('sel', b.dataset.engine === settings.engine));
+    $('azBox').hidden = settings.engine !== 'azure';
+    $('webVoiceBox').hidden = settings.engine === 'azure';
+    azVoice.value = settings.azVoice; azRegion.value = settings.azRegion || ''; azKeyEl.value = azKeyValue;
+    if (settings.engine === 'azure' && !azKeyValue) azStatus.textContent = 'Anahtar girilene kadar tarayıcının sesleri kullanılır.';
+  }
+  document.querySelectorAll('#engineSeg button').forEach(b => b.addEventListener('click', () => {
+    settings.engine = b.dataset.engine; saveSettings(); applyEngineUI(); liveRestart();
+  }));
+  azVoice.addEventListener('change', () => { settings.azVoice = azVoice.value; saveSettings(); liveRestart(); });
+  azRegion.addEventListener('change', () => { settings.azRegion = azRegion.value.trim().toLowerCase(); saveSettings(); azStatus.textContent = ''; });
+  azKeyEl.addEventListener('change', () => { azKeyValue = azKeyEl.value.trim(); LS.set('kbAzKey', azKeyValue); azStatus.textContent = ''; });
+  $('azTestBtn').addEventListener('click', async () => {
+    azKeyValue = azKeyEl.value.trim(); LS.set('kbAzKey', azKeyValue);
+    settings.azRegion = azRegion.value.trim().toLowerCase(); saveSettings();
+    if (!azKeyValue || !settings.azRegion) { azStatus.textContent = 'Önce bölgeyi ve anahtarı gir.'; return; }
+    azStatus.textContent = 'Sınanıyor…';
+    unlockAudio();
+    const was = settings.engine; settings.engine = 'azure';
+    try {
+      const url = await azFetch('Merhaba, ben Seslioku. Azure bağlantısı çalışıyor.');
+      azStatus.textContent = '✓ Bağlantı çalışıyor.';
+      if (!isActive()) { azAudio.onended = azAudio.ontimeupdate = azAudio.onplay = azAudio.onerror = null; azAudio.src = url; azAudio.play().catch(() => {}); }
+    } catch (e) { azStatus.textContent = '✗ ' + (e && e.message ? e.message : 'Bağlantı kurulamadı.'); }
+    settings.engine = was;
+  });
+  const optBg = $('optBg');
+  optBg.addEventListener('change', () => { settings.bgPlay = optBg.checked; saveSettings(); if (!settings.bgPlay) keepAliveStop(); else if (isPlaying()) keepAliveStart(); });
+
+  // ---------- Okuma geçmişi ----------
+  const HIST_KEY = 'kbHistory', HIST_MAX = 12, HIST_TEXT_MAX = 400000;
+  const loadHistory = () => { const h = parse(LS.get(HIST_KEY, '[]'), []); return Array.isArray(h) ? h : []; };
+  function saveHistory(h) {
+    // Toplam boyut sınırlı tutulur; yer kalmazsa en eski kayıtların metinleri bırakılır (ad ve konum kalır).
+    for (let i = h.length - 1; i > 0 && JSON.stringify(h).length > 2000000; i--) delete h[i].text;
+    for (let i = h.length - 1; i >= -1; i--) {
+      if (LS.set(HIST_KEY, JSON.stringify(h))) return;
+      if (i < 0) break;
+      if (h[i].text) delete h[i].text;
+    }
+  }
+  function textId(t) {
+    let x = 2166136261;
+    const n = Math.min(t.length, 4000);
+    for (let i = 0; i < n; i++) { x ^= t.charCodeAt(i); x = Math.imul(x, 16777619); }
+    return (x >>> 0).toString(36) + '-' + t.length.toString(36);
+  }
+  let histCurrent = LS.get('kbHistCurrent', ''), histTimer = null;
+  function historyAdd(text, name) {
+    if (!text || !text.trim()) return;
+    const id = textId(text);
+    const h = loadHistory().filter(e => e.id !== id);
+    const old = loadHistory().find(e => e.id === id);
+    const words = countWords(text);
+    h.unshift({
+      id, name: name || (old && old.name) || (text.trim().split(/\n/)[0].slice(0, 60) + (text.trim().length > 60 ? '…' : '')),
+      words, count: sentences.length, index: currentIndex, date: Date.now(),
+      text: text.length <= HIST_TEXT_MAX ? text : undefined
+    });
+    histCurrent = id; LS.set('kbHistCurrent', id);
+    saveHistory(h.slice(0, HIST_MAX));
+    if (drawerOpen() && drawerView === 'history') renderHistory();
+  }
+  function historyTouch() {
+    clearTimeout(histTimer);
+    histTimer = setTimeout(() => {
+      if (!histCurrent || !editor.value) return;
+      const h = loadHistory(), e = h.find(x => x.id === histCurrent);
+      if (!e) return;
+      if (textId(editor.value) !== histCurrent) {          // metin elle düzenlendi: kayıt güncellenir
+        const id = textId(editor.value);
+        Object.assign(e, { id, words: countWords(editor.value), text: editor.value.length <= HIST_TEXT_MAX ? editor.value : undefined });
+        histCurrent = id; LS.set('kbHistCurrent', id);
+        saveHistory(h);
+      }
+      const pos = loadPos();
+      pos[histCurrent] = { index: currentIndex, count: sentences.length, date: Date.now() };
+      LS.set('kbHistPos', JSON.stringify(pos));
+    }, 1500);
+  }
+  const loadPos = () => parse(LS.get('kbHistPos', '{}'), {}) || {};
+  function renderHistory() {
+    const pos = loadPos();
+    const h = loadHistory().map(e => Object.assign({}, e, pos[e.id] || {})).sort((a, b) => b.date - a.date);
+    const list = $('historyList');
+    list.textContent = '';
+    $('historyEmpty').hidden = h.length > 0;
+    for (const e of h) {
+      const li = document.createElement('li');
+      li.className = 'hist-item' + (e.id === histCurrent ? ' cur' : '');
+      const t = document.createElement('div'); t.className = 't'; t.textContent = e.name; t.title = e.name;
+      const m = document.createElement('div'); m.className = 'm';
+      const d = new Date(e.date);
+      m.textContent = `${d.toLocaleDateString('tr-TR', { day: 'numeric', month: 'short' })} ${d.toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' })} · ${(e.words || 0).toLocaleString('tr-TR')} kelime · cümle ${(e.index || 0) + 1}/${e.count || '?'}` + (e.text ? '' : ' · metin saklanmadı');
+      const acts = document.createElement('div'); acts.className = 'acts';
+      const open = document.createElement('button'); open.type = 'button'; open.textContent = e.id === histCurrent ? 'Açık' : 'Aç';
+      open.disabled = !e.text || e.id === histCurrent;
+      open.addEventListener('click', () => {
+        const idx = e.index || 0;
+        replaceText(e.text, { docName: e.name, index: idx, message: `“${e.name}” geri getirildi; ${idx + 1}. cümleden devam.`, read: true });
+        renderHistory();
+        if (document.body.classList.contains('mobile-layout')) closeDrawer();
+      });
+      const del = document.createElement('button'); del.type = 'button'; del.className = 'soft'; del.title = 'Geçmişten kaldır'; del.setAttribute('aria-label', 'Geçmişten kaldır');
+      del.innerHTML = '<svg class="ic"><use href="#i-x"/></svg>';
+      del.addEventListener('click', () => { saveHistory(loadHistory().filter(x => x.id !== e.id)); renderHistory(); });
+      acts.append(open, del);
+      const bar = document.createElement('div'); bar.className = 'bar';
+      const fill = document.createElement('i'); fill.style.width = `${e.count ? Math.min(100, ((e.index || 0) + 1) / e.count * 100) : 0}%`;
+      bar.appendChild(fill);
+      li.append(t, acts, m, bar);
+      list.appendChild(li);
+    }
+  }
+  $('historyClearBtn').addEventListener('click', async () => {
+    if (!loadHistory().length || !(await askConfirm('Okuma geçmişi silinsin mi? Açık metin yerinde kalır.', 'Geçmişi sil'))) return;
+    LS.set(HIST_KEY, '[]'); renderHistory();
+  });
+
+  // ---------- Yedekleme ----------
+  $('exportBtn').addEventListener('click', () => {
+    const data = {
+      app: 'seslioku', version: APP_VERSION, date: new Date().toISOString(),
+      settings, dict: LS.get('mo3Dict', DEFAULT_DICT), marks: [...marks],
+      text: editor.value, index: currentIndex, docName: LS.get('mo4DocName', ''), history: loadHistory()
+    };
+    const blob = new Blob([JSON.stringify(data)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `seslioku-yedek-${new Date().toISOString().slice(0, 10)}.json`;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+    setStatus('Yedek dosyası indirildi.', 3000);
+  });
+  $('importBtn').addEventListener('click', () => $('importInput').click());
+  $('importInput').addEventListener('change', async () => {
+    const f = $('importInput').files[0];
+    $('importInput').value = '';
+    if (!f) return;
+    let d;
+    try { d = JSON.parse(await f.text()); } catch (_) { d = null; }
+    if (!d || d.app !== 'seslioku') { setStatus('Bu dosya bir Seslioku yedeği değil.', 5000); return; }
+    if (!(await askConfirm('Yedek geri yüklensin mi? Bu tarayıcıdaki ayarlar, sözlük, işaretler, geçmiş ve açık metin yedektekilerle değiştirilir.', 'Geri yükle'))) return;
+    rememberUndo();
+    if (d.settings) LS.set('mo4Settings', JSON.stringify(Object.assign({}, d.settings, { v5: true })));
+    if (typeof d.dict === 'string') LS.set('mo3Dict', d.dict);
+    if (Array.isArray(d.marks)) LS.set('mo3Marks', JSON.stringify(d.marks));
+    if (Array.isArray(d.history)) LS.set(HIST_KEY, JSON.stringify(d.history));
+    if (typeof d.text === 'string') { LS.set('darkReaderText', d.text); LS.set('darkReaderIndex', String(d.index || 0)); LS.set('mo4DocName', d.docName || ''); }
+    location.reload();
+  });
+
   // ---------- Başlangıç ----------
   buildFontList();
   applyLayout();
@@ -2661,6 +3340,10 @@ async function readAnyFile(file, opts) {
   sentPause.value = settings.sentPause; paraPause.value = settings.paraPause;
   optRoman.checked = !!settings.roman; optAbbr.checked = !!settings.abbr;
   optLong.checked = !!settings.longOn; longMax.value = settings.longMax; optFootnotes.checked = !!settings.footnotes;
+  optBg.checked = settings.bgPlay !== false;
+  applyEngineUI();
+  setupMediaSession();
+  $('aboutVersion').textContent = APP_VERSION;
   $('rateValue').textContent = `${fmt(rate.value, 2).replace(/0$/, '')}×`;
   $('pitchValue').textContent = fmt(pitch.value, 2).replace(/0$/, '');
   $('sentPauseValue').textContent = `${sentPause.value} ms`;
@@ -2689,7 +3372,35 @@ async function readAnyFile(file, opts) {
   fitUI();
 
   // Sınama için dışarıya açılan küçük bir arayüz (konsoldan kullanılabilir).
-  window.MetinOkuyucu = { loadFiles, replaceText, undoReplace, fitUI, version: '4.0' };
+  if (editor.value && !loadHistory().some(e => e.id === textId(editor.value))) historyAdd(editor.value, LS.get('mo4DocName', ''));
+  window.Seslioku = window.MetinOkuyucu = { loadFiles, replaceText, undoReplace, fitUI, openDrawer, closeDrawer, version: APP_VERSION };
+
+  // Başka bir uygulamadan "Paylaş → Seslioku" ile gelen metin ya da dosya.
+  (async () => {
+    const q = new URLSearchParams(location.search);
+    if (!q.has('shared')) return;
+    history.replaceState(null, '', location.pathname);
+    try {
+      const c = await caches.open('seslioku-share');
+      const files = [];
+      for (const req of await c.keys()) {
+        if (!/shared-file-/.test(req.url)) continue;
+        const r = await c.match(req);
+        files.push(new File([await r.blob()], decodeURIComponent(r.headers.get('X-File-Name') || 'dosya'), { type: r.headers.get('Content-Type') || '' }));
+      }
+      const metaRes = await c.match('shared-meta');
+      const meta = metaRes ? await metaRes.json() : {};
+      for (const k of await c.keys()) await c.delete(k);
+      if (files.length) { loadFiles(files); return; }
+      const t = tidyText([meta.text, meta.url].filter(Boolean).join('\n'));
+      if (t) replaceText(t, { docName: meta.title || '', message: `Paylaşılan metin yüklendi: ${countWords(t).toLocaleString('tr-TR')} kelime.` });
+    } catch (_) {}
+  })();
+
+  // Ana ekrana eklenince çevrimdışı çalışma için servis çalışanı (yalnızca https/localhost).
+  if ('serviceWorker' in navigator && /^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)) {
+    window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+  }
 })();
 </script>
 </body>
