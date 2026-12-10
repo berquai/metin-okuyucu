@@ -1,6 +1,6 @@
 // Seslioku servis çalışanı: çevrimdışı çalışma ve "Paylaş → Seslioku" desteği.
 // Yeni sürüm yayımlarken CACHE adını artır.
-const CACHE = 'seslioku-v5.3.0';
+const CACHE = 'seslioku-v5.3.1';
 const SHARE = 'seslioku-share';
 const SHELL = [
   './', 'index.html', 'manifest.webmanifest', 'favicon.ico',

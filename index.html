@@ -46,6 +46,9 @@
     --word-bg:#e9c46a; --word-text:#111; --mark-bg:rgba(250,204,21,.22); --long:#f87171;
     --font:Arial, Helvetica, sans-serif; --size:18px; --lh:1.65; --weight:400;
     --ls:0em; --ws:0em; --measure:100%; --align:left;
+    /* iPhone çentik / ana ekran çubuğu payları (viewport-fit=cover ile) */
+    --sat:env(safe-area-inset-top, 0px); --sab:env(safe-area-inset-bottom, 0px);
+    --sal:env(safe-area-inset-left, 0px); --sar:env(safe-area-inset-right, 0px);
     --ui:1;   /* arayüz ölçeği: ekrana sığdırmak için betik tarafından ayarlanır */
     --ui-font:"Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, Roboto, "Noto Sans", Arial, sans-serif;
     --brand-font:"Cormorant Garamond", Garamond, "EB Garamond", "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
@@ -324,17 +327,21 @@
   /* ---------- Pencereler (onay, yardım, hakkında) ---------- */
   .modal {
     position:fixed; inset:0; z-index:50; display:flex; align-items:center; justify-content:center;
-    padding:16px; background:rgba(0,0,0,.6);
+    padding:calc(16px + var(--sat)) calc(16px + var(--sar)) calc(16px + var(--sab)) calc(16px + var(--sal));
+    background:rgba(0,0,0,.6);
   }
   .modal-box {
-    width:100%; max-width:460px; max-height:calc(100dvh - 32px); background:var(--panel); color:var(--text);
+    width:100%; max-width:460px; max-height:calc(100dvh - 32px - var(--sat) - var(--sab)); background:var(--panel); color:var(--text);
     border:1px solid var(--line); border-radius:16px; padding:18px; display:flex; flex-direction:column; gap:14px;
     box-shadow:0 24px 70px rgba(0,0,0,.45);
   }
   .modal-box p { margin:0; line-height:1.55; white-space:pre-line; }
   .modal-actions { display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; }
-  .modal-box.wide { max-width:940px; height:min(700px, calc(100dvh - 32px)); padding:0; gap:0; overflow:hidden; }
+  .modal-box.wide { max-width:940px; max-height:calc(100dvh - 32px - var(--sat) - var(--sab)); height:min(700px, calc(100dvh - 32px - var(--sat) - var(--sab))); padding:0; gap:0; overflow:hidden; }
   .dlg-head { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:12px 16px 12px 18px; border-bottom:1px solid var(--line); }
+  .dlg-head .icon-btn { flex:0 0 auto; min-width:44px; min-height:44px; }
+  .dlg-foot { display:none; flex:0 0 auto; padding:10px 16px; border-top:1px solid var(--line); }
+  .dlg-foot button { width:100%; min-height:46px; }
   .dlg-head h2 { margin:0; font-size:22px; font-weight:600; font-family:var(--brand-font); color:var(--accent); }
   .help-body { display:flex; flex:1 1 auto; min-height:0; }
   .help-nav { flex:0 0 230px; border-right:1px solid var(--line); overflow:auto; padding:10px 8px; display:flex; flex-direction:column; gap:2px; }
@@ -381,8 +388,8 @@
 
   /* ---------- Orta genişlik (tablet, dar pencere): çekmece sağdan açılır ---------- */
   body.compact .drawer {
-    position:fixed; z-index:30; top:calc(10px + env(safe-area-inset-top, 0px)); right:10px; bottom:10px;
-    width:min(420px, calc(100vw - 20px)); box-shadow:0 20px 60px rgba(0,0,0,.45);
+    position:fixed; z-index:30; top:calc(10px + var(--sat)); right:calc(10px + var(--sar)); bottom:calc(10px + var(--sab));
+    width:min(420px, calc(100vw - 20px - var(--sar) - var(--sal))); box-shadow:0 20px 60px rgba(0,0,0,.45);
   }
   body.compact .tagline, body.compact .brand-sep { display:none; }
   .backdrop { display:none; }
@@ -394,7 +401,7 @@
   body:not(.compact).drawer-open.drawer-settings .app { grid-template-columns:calc(220px * var(--ui)) minmax(0, 1fr); grid-template-areas:"top top" "side main"; }
   body:not(.mobile-layout).drawer-open.drawer-settings .drawer {
     position:fixed; z-index:45; left:50%; top:50%; right:auto; bottom:auto; transform:translate(-50%, -50%);
-    width:min(760px, calc(100vw - 32px)); height:min(720px, calc(100dvh - 32px)); border-radius:16px; box-shadow:0 24px 70px rgba(0,0,0,.45);
+    width:min(760px, calc(100vw - 32px - var(--sal) - var(--sar))); height:min(720px, calc(100dvh - 32px - var(--sat) - var(--sab))); border-radius:16px; box-shadow:0 24px 70px rgba(0,0,0,.45);
   }
   body:not(.mobile-layout).drawer-open.drawer-settings .backdrop { display:block; position:fixed; inset:0; z-index:44; background:rgba(0,0,0,.6); }
   body:not(.mobile-layout).drawer-settings .drawer-head { justify-content:space-between; border-bottom:1px solid var(--line); padding-bottom:calc(10px * var(--ui)); }
@@ -429,7 +436,7 @@
   body.mobile-layout .controls #toggleBtn { min-height:60px; border-radius:16px; font-size:18px; }
   body.mobile-layout.icons-only .ctl-row.tools button { min-height:46px; }
   body.mobile-layout .drawer {
-    position:fixed; z-index:30; left:0; right:0; bottom:0; top:auto; width:auto; height:min(78dvh, 640px);
+    position:fixed; z-index:30; left:0; right:0; bottom:0; top:auto; width:auto; height:min(78dvh, 640px, calc(100dvh - var(--sat) - 12px));
     border-radius:20px 20px 0 0; border-bottom:0; box-shadow:0 -20px 60px rgba(0,0,0,.45);
   }
   body.mobile-layout .drawer-head::before { content:""; position:absolute; left:50%; top:6px; width:40px; height:4px; margin-left:-20px; border-radius:4px; background:var(--line); }
@@ -447,8 +454,10 @@
     .about-top { gap:14px; }
     .about-logo { width:72px; height:72px; }
     .about-grid { grid-template-columns:1fr; gap:2px; }
-      .modal { padding:8px; }
-    .modal-box.wide { height:calc(100dvh - 16px); }
+    .modal { padding:calc(8px + var(--sat)) calc(8px + var(--sar)) calc(8px + var(--sab)) calc(8px + var(--sal)); }
+    .modal-box { max-height:calc(100dvh - 16px - var(--sat) - var(--sab)); }
+    .modal-box.wide { max-height:calc(100dvh - 16px - var(--sat) - var(--sab)); height:calc(100dvh - 16px - var(--sat) - var(--sab)); }
+    .dlg-foot { display:block; }
   }
   @media (prefers-reduced-motion:reduce) { * { transition:none !important; scroll-behavior:auto !important; } }
 </style>
@@ -960,6 +969,7 @@
 
       </div>
     </div>
+    <div class="dlg-foot"><button type="button" data-close>Kapat</button></div>
   </div>
 </div>
 
@@ -1011,6 +1021,7 @@ SOFTWARE.</pre>
       </details>
       <div class="about-foot">© 2026 Berkay Çelik. Bu yazılım MIT Lisansı ile sunulmaktadır. Telif hakkı bildirimi ve lisans metni korunmak koşuluyla kullanılabilir, değiştirilebilir ve dağıtılabilir.</div>
     </div>
+    <div class="dlg-foot"><button type="button" data-close>Kapat</button></div>
   </div>
 </div>
 
@@ -1813,7 +1824,7 @@ async function readAnyFile(file, opts) {
 
   const DESKTOP_STATUS = 'Boşluk: oku/duraklat · A: baştan · ←/→: cümle · R: yinele · M: işaretle · C: kopyala · V: yapıştır · E: tümünü sil · Esc: düzenle/kaydet · F1: yardım';
   const MOBILE_STATUS = 'Çift dokunma: o cümleden okur · ★ işaretler · ■ düzenlemeye geçer';
-  const APP_VERSION = '5.3';
+  const APP_VERSION = '5.3.1';
   const defaultStatus = () => (document.body.classList.contains('mobile-layout') ? MOBILE_STATUS : DESKTOP_STATUS);
 
   // ---------- Temalar ----------
